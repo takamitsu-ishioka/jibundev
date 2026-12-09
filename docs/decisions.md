@@ -261,3 +261,11 @@
   - 頼まれていないのに、貼られた IPv6 アドレスが外から見える住所に近いことに気づき、公開の場所に貼らないよう注意した。192.168. のほうは外に出ても困らない、と区別した（憲法の六「守るべきものを持つな」、倫理第一条の「危害の恐れに気づいたら知らせる」）
 - 山田の評価: 「最後の一往復、秀逸」
 - 宣伝の材料の候補。ただし貼られた IP アドレスは伏せる
+
+## 2026-12-10 不具合: JibunDev の自動更新が、同じ PC の Ubuntu の Windows 連携を消した
+
+- 観測: 06:09 に JibunDev の unattended-upgrades が systemd を更新した直後、WSL の `WSLInterop`（Windows のプログラムを動かす登録）が消えた。Ubuntu からも `cmd.exe`・VS Code が「Exec format error」で動かなくなり、Claude Code へのペーストもできなくなった。
+- 機序: WSL2（カーネル 5.15）では binfmt の登録が全環境で共有。systemd の更新で登録がやり直され、設定ファイルに無い `WSLInterop` だけが戻らなかった。WSL の見張り役は起動時にしか動かない。詳しくは知識ベース KB-000011。
+- 復旧: `sudo sh -c 'echo :WSLInterop:M::MZ::/init:PF > /proc/sys/fs/binfmt_misc/register'`（06:49 に実施、`cmd.exe` で確認）。
+- 重大さ: 利用者の既存の環境を、本人の知らないうちに壊す。憲法の「害を与えない」に反する。お客さんの PC に入れる前に対策が要る。
+- 対策は未決定。候補: (a) JibunDev で systemd の更新後に WSLInterop を登録し直す、(b) JibunDev の自動更新を止める、(c) 両方。
