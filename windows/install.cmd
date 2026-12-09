@@ -1,5 +1,6 @@
 @echo off
 rem JibunDev インストーラー（Windows 側の薄いラッパー）
+rem   0. 料金と利用条件を短く示す（OK だけ）
 rem   1. Windows の Linux 機能（WSL 2）が使えるか確かめ、無ければ有効にする（管理者・再起動が要る）
 rem   2. 専用の Linux 環境「JibunDev」を作る（既存の環境には触れない）
 rem   3. その中でリポジトリを取得し、make build を実行する
@@ -14,6 +15,16 @@ if not "%~1"=="" set "REPO=%~1"
 set "BASE=%LOCALAPPDATA%\JibunDev"
 set "IMAGE_DIR=https://releases.ubuntu.com/noble"
 set "WSL=%SystemRoot%\System32\wsl.exe"
+
+rem ---- 0. 料金と利用条件（OK だけの画面。チェックボックスは無い。詳しくは docs/terms.md）----
+set "NOTICE=%TEMP%\jibundev_notice.vbs"
+> "%NOTICE%" echo t = "JibunDev は、使ってみて役に立ったと思ったら 9,800 円をお支払いください。" ^& vbCrLf ^& "役に立たなければ無料です。期限も機能の制限もありません。" ^& vbCrLf ^& "代金の受け付けは 2027 年 4 月 1 日からです。" ^& vbCrLf ^& vbCrLf
+>> "%NOTICE%" echo t = t ^& "AI（Claude）の利用料は別で、Claude の有料プランが必要です。" ^& vbCrLf ^& vbCrLf
+>> "%NOTICE%" echo t = t ^& "改変・再配布は自由です。クレジット（作者: 山田喜三郎）を残してください。" ^& vbCrLf ^& vbCrLf
+>> "%NOTICE%" echo t = t ^& "詳しく知りたい方は Claude Code に質問してください。"
+>> "%NOTICE%" echo MsgBox t, 64, "JibunDev"
+cscript //nologo "%NOTICE%"
+del "%NOTICE%" >nul 2>&1
 
 echo.
 echo ==== JibunDev のインストール ====
