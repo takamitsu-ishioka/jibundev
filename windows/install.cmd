@@ -56,7 +56,8 @@ if not exist "%BASE%" mkdir "%BASE%"
 curl.exe -fsSL -o "%BASE%\SHA256SUMS" "%IMAGE_DIR%/SHA256SUMS" || goto :fail_download
 set "IMAGE="
 set "SUM="
-for /f "tokens=1,2" %%a in ('findstr /r /c:"wsl-amd64\.wsl$" "%BASE%\SHA256SUMS"') do (
+rem 行末は LF だけなので、findstr の $ は使えない。最後の行（最新の版）が残る
+for /f "tokens=1,2" %%a in ('findstr /c:"wsl-amd64.wsl" "%BASE%\SHA256SUMS"') do (
   set "SUM=%%a"
   set "IMAGE=%%b"
 )
