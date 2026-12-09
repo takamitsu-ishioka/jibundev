@@ -15,7 +15,7 @@ if [ "$#" -ne 1 ]; then
   exit 1
 fi
 REPO_DIR="$(cd "$1" && pwd)"
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$REPO_DIR/bin:$HOME/.local/bin:$PATH"
 fail=0
 item() { if eval "$2" >/dev/null 2>&1; then printf '%s\tok\n' "$1"; else printf '%s\tNG\n' "$1"; fail=1; fi; }
 
@@ -24,8 +24,16 @@ item make           'command -v make'
 item claude         'command -v claude'
 item constitution   'grep -qxF "@$REPO_DIR/constitution/CLAUDE.md" "$HOME/.claude/CLAUDE.md"'
 item precedents     'ls "$REPO_DIR"/precedents/[0-9]*.md'
-item browser        '[ -x "$REPO_DIR/bin/browser.sh" ]'
-item launcher       '[ -x "$REPO_DIR/bin/claude_launch.sh" ]'
+item tools_readme   '[ -f "$REPO_DIR/bin/README.md" ]'
+# 道具ごとの検査: .sh は実行できて文法が正しく、PATH から見つかる。.py は実行許可が無く、文法が正しい
+for f in "$REPO_DIR"/bin/*.sh; do
+  n="$(basename "$f")"
+  item "tool:$n" "[ -x '$f' ] && bash -n '$f' && [ \"\$(command -v '$n')\" = '$f' ]"
+done
+for f in "$REPO_DIR"/bin/*.py; do
+  n="$(basename "$f")"
+  item "tool:$n" "[ ! -x '$f' ] && python3 -I -c 'import sys; compile(open(sys.argv[1], encoding=\"utf-8\").read(), sys.argv[1], \"exec\")' '$f'"
+done
 item path           'grep -qF "export PATH=\"$REPO_DIR/bin:" "$HOME/.bashrc"'
 item work_dir       '[ -d "$HOME/work" ]'
 

@@ -1,0 +1,38 @@
+# JibunDev 標準の道具
+
+端末を開くと、ここにある道具をそのまま使えます（PATH に入っています）。
+端末と Claude Code は別のソフトウェアです。端末を開き、その中で `claude_launch.sh` で Claude Code を起動します。
+一つの道具は一つの仕事だけをします。どれも、引数なしで動かすと使い方を表示します。
+
+| 道具 | 何をするか | 必要なもの |
+|---|---|---|
+| `claude_launch.sh` | Claude Code を起動する（`today` / `resume` / `new` / 会話番号 / 題名） | Claude Code |
+| `claude_session_list.sh` | 会話の一覧を出す（`tsv` か `json`） | python3 |
+| `claude_session_resolve.sh` | 会話番号か題名から、会話を一つに決める（`claude_launch.sh` が使う） | python3 |
+| `claude_session_today_find.sh` | 今日このフォルダーで話した会話を探す（`claude_launch.sh` が使う） | python3 |
+| `claude_session_to_markdown.sh` | 会話を Markdown にして画面に出す。保存は `>` で行う | python3 |
+| `browser.sh` | URL やファイルを、Windows の既定のブラウザーで開く | Windows 側のブラウザー |
+| `vscode.sh` | Windows 側の VS Code で、ファイルやフォルダーを開く | Windows 版の VS Code |
+
+`.py` は、同じ名前の `.sh` の中身です。`claude_session_list.py` は、会話の探し方をほかの 3 つの `.py` と共有しています。
+
+## 使い方の例
+
+```bash
+claude_launch.sh today
+claude_session_list.sh tsv
+claude_session_to_markdown.sh 55bfa3fa-0ced-4daf-97ff-92a3b666a5ce > _sessions/first.md
+browser.sh https://example.com
+vscode.sh ~/work
+```
+
+## 注意
+
+- `claude_launch.sh` は、いつも Remote Control を付けて起動します。会話は claude.ai（Web・スマホ）からも見たり続けたりできます（自分のアカウントでログインしたときだけ）。
+- 書き出した会話には個人情報が入ります。保存先は、名前が `_` で始まるフォルダーにして、git の履歴に入れないでください（`.gitignore` に `_*` が要ります）。
+- `browser.sh` にファイルのパスを渡すと、`file://wsl.localhost/<環境名>/...` の URL に直して開きます。この形の URL が開けるかは、まだ試していません。
+- 秘密（パスワード・鍵・トークン）は、どの道具にも入っていません。設定ファイルも要りません。
+
+## 由来
+
+山田喜三郎が普段使っている道具を、誰の PC でも動くように直した版です。元の版から外したもの: 山田専用の決め打ち（パス・お客さんや仕事の名前）、Codex 用の道具。
