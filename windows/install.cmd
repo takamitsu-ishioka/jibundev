@@ -82,7 +82,7 @@ del "%BASE%\%IMAGE%"
 rem ---- 3. 中身を組み立てる ----
 rem wsl.exe は -- の後ろを既定のシェルで解釈し直すので、$0 などは外側で展開されてしまう。値は cmd の変数で埋め込む
 echo [3/4] 中身を組み立てています...
-"%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "command -v git >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" || goto :fail
+"%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "{ command -v git >/dev/null && command -v make >/dev/null; } || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" || goto :fail
 
 rem ---- 4. 起動用のファイル ----
 set "DESKTOP="
