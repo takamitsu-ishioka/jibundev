@@ -285,3 +285,16 @@
   - 結果: rc=0。更新の途中で systemd-binfmt が登録を全部やり直し、1 秒後に WSL の見張り役が `WSLInterop-late` を戻した。道具の wsl_interop_fix.sh は「ok」と判定し、足し直す必要はなかった。Ubuntu からも cmd.exe が動くことを確かめた。
   - 06:09 の自動更新では見張り役が戻さなかった。理由は未確認。戻るときと戻らないときがあるので、更新のあとで確かめる作りは要る。
   - 道具の直し: 設定ファイルの扱いを聞かれて止まらないよう、apt-get に DEBIAN_FRONTEND=noninteractive と --force-confdef / --force-confold を付けた（利用者が変えていない設定は新しい版、変えた設定は今のまま）。
+
+## 2026-12-10 配布・入門書・事例集・QA をサーバーなしで始める。JibunDev ghost は別に設計する
+
+- 山田の提案: AWS EC2 を新たに作る。目的は配布、入門書、事例集、QA、JibunDev ghost。
+- 整理: 1〜4 は「置いておけば読める」もので、サーバーは要らない。サーバーを持てば守るべきものが増える（憲法の六、判例 003）。要るのは ghost だけ。
+- 山田の判断: 「1〜4 はサーバーなしで始めてください」。
+  - 配布: GitHub Releases の v0.1.0 に install.cmd を置いた（`releases/latest/download/install.cmd` で取れ、リポジトリのものと同一であることを確かめた）。
+  - 入門書・事例集: GitHub Pages（main の根）。表紙は紹介用の `index.md`（README は作る側のためのものなので別にした）。https://takamitsu-ishioka.github.io/jibundev/ 。判例の一覧をリンクにした。
+  - QA: GitHub Discussions を有効にした。
+- JibunDev ghost の目的（山田が確認）: 買う前の人が、JibunDev が自分の困りごとに効くかを AI に相談できること。
+  - 未決定。詰めること: 誰が何を聞きに来るか、AI に道具を持たせるか（読むだけか）、誰の契約でいくらまで払うか。
+  - 懸念: Ghost（tmux + SSH）をそのままインターネットに開けると、知らない人に端末を渡すことになる。個人の Claude の契約を他人に使わせるのは利用規約に触れるおそれ（未確認）。API の鍵を公開のサーバーに置くのは AWS の件と同じ形。
+  - サーバーが要ると決まったら、starship.jp とは別の EC2 にする（束ねない）。
