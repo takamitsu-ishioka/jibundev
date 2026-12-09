@@ -109,6 +109,8 @@ set "LNK_TARGET=%BASE%\JibunDev.cmd"
 set "LNK_ARGS="
 set "WT="
 for /f "delims=" %%w in ('where wt.exe 2^>nul') do if not defined WT set "WT=%%w"
+rem PATH に WindowsApps が無い起動のしかた（WSL から実行した等）でも見つける
+if not defined WT if exist "%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe" set "WT=%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe"
 if defined WT (
   if not exist "%WT_FRAGMENT%" mkdir "%WT_FRAGMENT%"
   copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\terminal_fragment.json" "%WT_FRAGMENT%\jibundev.json" >nul 2>&1
