@@ -1,12 +1,12 @@
 @echo off
 rem JibunDev インストーラー（Windows 側の薄いラッパー）
-rem   0. 料金と利用条件を短く示す（OK だけ）
+rem   0. 料金と利用条件を短く示す（OK とキャンセルだけ）
 rem   1. Windows の Linux 機能（WSL 2）が使えるか確かめ、無ければ有効にする（管理者・再起動が要る）
 rem   2. 専用の Linux 環境「JibunDev」を作る（既存の環境には触れない）
 rem   3. その中でリポジトリを取得し、make build を実行する
 rem   4. デスクトップにアイコン付きのショートカット「JibunDev」を置く
 rem usage: install.cmd [repo]   （repo を省くと公開リポジトリを使う。試験用に git bundle のパスも可）
-rem exit code: 0 成功 / 1 失敗 / 2 管理者での実行か再起動が必要
+rem exit code: 0 成功 / 1 失敗 / 2 管理者での実行か再起動が必要 / 3 取りやめた
 setlocal EnableExtensions
 set "DISTRO=JibunDev"
 set "LINUX_USER=jibun"
@@ -16,15 +16,21 @@ set "BASE=%LOCALAPPDATA%\JibunDev"
 set "IMAGE_DIR=https://releases.ubuntu.com/noble"
 set "WSL=%SystemRoot%\System32\wsl.exe"
 
-rem ---- 0. 料金と利用条件（OK だけの画面。チェックボックスは無い。詳しくは docs/terms.md）----
+rem ---- 0. 料金と利用条件（OK とキャンセルだけの画面。チェックボックスは無い。詳しくは docs/terms.md）----
 set "NOTICE=%TEMP%\jibundev_notice.vbs"
 > "%NOTICE%" echo t = "JibunDev は、使ってみて役に立ったと思ったら 9,800 円をお支払いください。" ^& vbCrLf ^& "役に立たなければ無料です。期限も機能の制限もありません。" ^& vbCrLf ^& "代金の受け付けは 2027 年 4 月 1 日からです。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "AI（Claude）の利用料は別で、Claude の有料プランが必要です。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "改変・再配布は自由です。クレジット（作者: 山田喜三郎）を残してください。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "詳しく知りたい方は Claude Code に質問してください。"
->> "%NOTICE%" echo MsgBox t, 64, "JibunDev"
+rem 1 = OK、2 = キャンセル（閉じるボタンもキャンセル扱い）
+>> "%NOTICE%" echo WScript.Quit MsgBox(t, 65, "JibunDev")
 cscript //nologo "%NOTICE%"
+set "ANSWER=%errorlevel%"
 del "%NOTICE%" >nul 2>&1
+if not "%ANSWER%"=="1" (
+  echo 取りやめました。何も変更していません。
+  exit /b 3
+)
 
 echo.
 echo ==== JibunDev のインストール ====
