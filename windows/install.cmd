@@ -21,6 +21,7 @@ set "NOTICE=%TEMP%\jibundev_notice.vbs"
 > "%NOTICE%" echo t = "JibunDev は、使ってみて役に立ったと思ったら 9,800 円をお支払いください。" ^& vbCrLf ^& "役に立たなければ無料です。期限も機能の制限もありません。" ^& vbCrLf ^& "代金の受け付けは 2027 年 4 月 1 日からです。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "AI（Claude）の利用料は別で、Claude の有料プランが必要です。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "改変・再配布は自由です。クレジット（作者: 山田喜三郎）を残してください。" ^& vbCrLf ^& vbCrLf
+>> "%NOTICE%" echo t = t ^& "JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。" ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "詳しく知りたい方は Claude Code に質問してください。"
 rem 1 = OK、2 = キャンセル（閉じるボタンもキャンセル扱い）
 >> "%NOTICE%" echo WScript.Quit MsgBox(t, 65, "JibunDev")
