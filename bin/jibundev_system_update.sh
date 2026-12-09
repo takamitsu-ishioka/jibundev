@@ -74,7 +74,8 @@ if $CONFIRM; then
 fi
 
 log "upgrading (sudo apt-get upgrade)"
-sudo apt-get upgrade -y -qq
+# 途中で設定ファイルの扱いを聞かれても止まらないよう、今の設定を残す側を選ぶ
+sudo DEBIAN_FRONTEND=noninteractive apt-get -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold upgrade -y -qq
 log "upgrade finished"
 
 log "checking WSLInterop"

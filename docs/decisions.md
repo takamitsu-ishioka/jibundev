@@ -281,3 +281,7 @@
     - 最初は apply で必ず y/N を聞く作りにしたが、AI が許可を得て動かすと入力する人がいないので止まった（JibunDev で試して判明）。山田の決まり（--confirm）に合わせ、apply と打つこと・許可を出すことをヒトの判断とし、--confirm のときだけ直前に聞くよう直した。
     - JibunDev で check を試した: 40 件、systemd .19 を含むと知らせた。apply は、更新そのものが危険な行為なので試していない（山田の判断待ち）。
   - 検査に `wsl_interop` を足した。憲法の二から、二つの道具を指した。
+- 同日 07:21、山田の許可を得て、この PC の JibunDev で `jibundev_system_update.sh apply` を動かした（40 件、systemd .18 → .19 を含む）。
+  - 結果: rc=0。更新の途中で systemd-binfmt が登録を全部やり直し、1 秒後に WSL の見張り役が `WSLInterop-late` を戻した。道具の wsl_interop_fix.sh は「ok」と判定し、足し直す必要はなかった。Ubuntu からも cmd.exe が動くことを確かめた。
+  - 06:09 の自動更新では見張り役が戻さなかった。理由は未確認。戻るときと戻らないときがあるので、更新のあとで確かめる作りは要る。
+  - 道具の直し: 設定ファイルの扱いを聞かれて止まらないよう、apt-get に DEBIAN_FRONTEND=noninteractive と --force-confdef / --force-confold を付けた（利用者が変えていない設定は新しい版、変えた設定は今のまま）。
