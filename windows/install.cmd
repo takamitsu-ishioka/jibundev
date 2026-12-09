@@ -85,6 +85,7 @@ echo [3/4] 中身を組み立てています...
 "%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "{ command -v git >/dev/null && command -v make >/dev/null; } || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" || goto :fail
 
 rem ---- 4. 起動用のファイルとアイコン ----
+rem 端末と Claude Code は別のソフトウェアなので束ねない。ショートカットは ~/work の端末を開くだけ
 rem 起動用の .cmd には絵を付けられないので、本体は %BASE% に置き、デスクトップにはアイコン付きのショートカット（.lnk）を置く
 rem .lnk はバッチだけでは作れないので、Windows に最初から入っている VBScript（cscript）に作らせる
 set "DESKTOP="
@@ -93,9 +94,8 @@ if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"
 if not exist "%BASE%" mkdir "%BASE%"
 (
   echo @echo off
-  echo rem JibunDev を起動する（AI との対話を始める）
-  echo "%WSL%" -d %DISTRO% --cd ~/work -- bash -lic claude
-  echo pause
+  echo rem JibunDev の端末を開く（Claude Code は端末の中で claude_launch.sh で起動する）
+  echo "%WSL%" -d %DISTRO% --cd ~/work
 ) > "%BASE%\JibunDev.cmd"
 rem アイコンはリポジトリの中にある。取れなければ cmd の絵で代用する（起動には影響しない）
 set "ICON=%BASE%\JibunDev.ico"
@@ -116,7 +116,7 @@ if defined WT (
   copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\terminal_fragment.json" "%WT_FRAGMENT%\jibundev.json" >nul 2>&1
   set "LNK_TARGET=%WT%"
   rem 引数は VBScript へ 1 つの値として渡すので、中に引用符を入れない（識別子と wsl.exe のパスに空白は無い）
-  set "LNK_ARGS=-p %WT_PROFILE% %WSL% -d %DISTRO% --cd ~/work -- bash -lic claude"
+  set "LNK_ARGS=-p %WT_PROFILE% %WSL% -d %DISTRO% --cd ~/work"
 )
 > "%BASE%\shortcut.vbs" echo Set a = WScript.Arguments
 >> "%BASE%\shortcut.vbs" echo Set l = CreateObject("WScript.Shell").CreateShortcut(a(0))
@@ -133,7 +133,8 @@ if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
 echo [4/4] デスクトップに「JibunDev」を置きました。
 echo.
 echo ==== 完了 ====
-echo デスクトップの「JibunDev」をダブルクリックして始めてください。
+echo デスクトップの「JibunDev」をダブルクリックすると、端末が開きます。
+echo 端末で  claude_launch.sh today  と打つと、AI（Claude Code）との対話が始まります。
 echo 最初の 1 回だけ、ブラウザで Claude へのログインを求められます（Claude の有料プランが必要です）。
 pause
 exit /b 0

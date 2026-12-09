@@ -13,6 +13,7 @@
 | `windows/install.cmd` | Windows 用インストーラー（薄いラッパー） |
 | `windows/uninstall.cmd` | アンインストーラー |
 | `linux/` | Linux 側の構築・検査スクリプト |
+| `bin/` | 標準の道具（PATH に入る）。`claude_launch.sh`（Claude Code の起動）、`browser.sh`、`vscode.sh`、`claude_session_to_markdown.sh` |
 | `Makefile` | `make build`（構築）と `make check`（検査） |
 | `docs/decisions.md` | 探索の木（採用・棄却・保留とその理由） |
 
@@ -21,6 +22,7 @@
 1. 利用者が `windows/install.cmd` をダウンロードして実行する。
 2. インストーラーが専用の Linux 環境（名前: JibunDev）を作る。利用者の既存の環境には触れない。
 3. その中で、このリポジトリを取得して `make build` を実行する。
-4. デスクトップに「JibunDev」のショートカットを置く。最初の起動で Claude Code へのログインを案内する。
+4. デスクトップに「JibunDev」のショートカットを置く。開くのは `~/work` の端末だけ（端末と Claude Code は束ねない）。
+5. 利用者は端末で `claude_launch.sh today` と打って Claude Code を始める。最初の 1 回だけログインを求められる。
 
 アンインストールは `windows/uninstall.cmd`。JibunDev の環境だけを消す。

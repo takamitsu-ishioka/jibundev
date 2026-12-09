@@ -3,7 +3,8 @@
 #   1. 基本ツール（git, make, curl）を入れる（無ければ）
 #   2. Claude Code を公式の方法で入れる（無ければ）
 #   3. ~/.claude/CLAUDE.md から、このリポジトリの憲法を読み込ませる（@ による読み込み）
-#   4. Windows のブラウザでログインできるようにする（BROWSER）
+#   4. 標準の道具（<repo>/bin）を PATH に足し、Windows のブラウザでログインできるようにする（BROWSER）
+#      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
 set -euo pipefail
@@ -35,7 +36,9 @@ CONSTITUTION="$REPO_DIR/constitution/CLAUDE.md"
 
 CLAUDE_MD="$HOME/.claude/CLAUDE.md"
 IMPORT_LINE="@$CONSTITUTION"
-BROWSER_SCRIPT="$HOME/.local/bin/jibundev_browser_open.sh"
+TOOLS_DIR="$REPO_DIR/bin"
+BROWSER_SCRIPT="$TOOLS_DIR/browser.sh"
+OLD_BROWSER_SCRIPT="$HOME/.local/bin/jibundev_browser_open.sh"  # 以前の版が置いたもの
 WORK_DIR="$HOME/work"
 BASHRC="$HOME/.bashrc"
 MARK_BEGIN="# >>> jibundev >>>"
@@ -44,6 +47,7 @@ MARK_END="# <<< jibundev <<<"
 {
   echo "$BASENAME: repo:         $REPO_DIR"
   echo "$BASENAME: constitution: $CLAUDE_MD (adds: $IMPORT_LINE)"
+  echo "$BASENAME: tools:        $TOOLS_DIR (added to PATH)"
   echo "$BASENAME: browser:      $BROWSER_SCRIPT"
   echo "$BASENAME: bashrc:       $BASHRC (block between jibundev markers)"
   echo "$BASENAME: work dir:     $WORK_DIR"
@@ -88,26 +92,24 @@ else
   fi
 fi
 
-# 4. ブラウザ（Windows 側で開く）と PATH
+# 4. 標準の道具・ブラウザ・案内（~/.bashrc の jibundev の印の間を、毎回書き直す）
 if ! $DRY_RUN; then
-  mkdir -p "$(dirname "$BROWSER_SCRIPT")"
-  cat > "$BROWSER_SCRIPT" <<'S'
-#!/bin/bash
-# URL を Windows の既定のブラウザで開く（Claude Code のログイン用）
-# explorer.exe は & や % を含む長い URL を URL と見なさず、「ドキュメント」フォルダーを開いてしまう
-exec /mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler "$1"
-S
-  chmod +x "$BROWSER_SCRIPT"
+  rm -f "$OLD_BROWSER_SCRIPT"
   touch "$BASHRC"
-  if ! grep -qxF "$MARK_BEGIN" "$BASHRC"; then
-    printf '\n%s\nexport PATH="$HOME/.local/bin:$PATH"\nexport BROWSER="%s"\n%s\n' \
-      "$MARK_BEGIN" "$BROWSER_SCRIPT" "$MARK_END" >> "$BASHRC"
-  fi
+  # 印の間を消してから書き直す（以前の版の中身を残さない）
+  sed -i "/^$MARK_BEGIN\$/,/^$MARK_END\$/d" "$BASHRC"
+  cat >> "$BASHRC" <<B
+$MARK_BEGIN
+export PATH="$TOOLS_DIR:\$HOME/.local/bin:\$PATH"
+export BROWSER="$BROWSER_SCRIPT"
+case \$- in *i*) echo "JibunDev: Claude Code を始めるには  claude_launch.sh today  （使い方は claude_launch.sh --help）" ;; esac
+$MARK_END
+B
 fi
-log "4/5 browser and PATH: ok"
+log "4/5 tools, browser and PATH: ok"
 
 # 5. 作業用フォルダー
 run mkdir -p "$WORK_DIR"
 log "5/5 work dir: ok"
 
-echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude" >&2
+echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2
