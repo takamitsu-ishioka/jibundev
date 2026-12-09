@@ -100,14 +100,31 @@ if not exist "%BASE%" mkdir "%BASE%"
 rem アイコンはリポジトリの中にある。取れなければ cmd の絵で代用する（起動には影響しない）
 set "ICON=%BASE%\JibunDev.ico"
 copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\JibunDev.ico" "%ICON%" >nul 2>&1 || set "ICON=%SystemRoot%\System32\cmd.exe"
+rem Windows ターミナルがあれば、JibunDev の設定（フォント・タブのアイコン）で開く
+rem 設定は利用者の settings.json を書き換えず、追加設定（fragment）として置く。中身は UTF-8 なのでリポジトリから複写する
+rem JibunDev の環境の識別子は、名前「JibunDev」から計算で決まる（どの PC でも同じ）
+set "WT_PROFILE={f3222918-c339-5bdc-bf33-d2692b7ff553}"
+set "WT_FRAGMENT=%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev"
+set "LNK_TARGET=%BASE%\JibunDev.cmd"
+set "LNK_ARGS="
+set "WT="
+for /f "delims=" %%w in ('where wt.exe 2^>nul') do if not defined WT set "WT=%%w"
+if defined WT (
+  if not exist "%WT_FRAGMENT%" mkdir "%WT_FRAGMENT%"
+  copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\terminal_fragment.json" "%WT_FRAGMENT%\jibundev.json" >nul 2>&1
+  set "LNK_TARGET=%WT%"
+  rem 引数は VBScript へ 1 つの値として渡すので、中に引用符を入れない（識別子と wsl.exe のパスに空白は無い）
+  set "LNK_ARGS=-p %WT_PROFILE% %WSL% -d %DISTRO% --cd ~/work -- bash -lic claude"
+)
 > "%BASE%\shortcut.vbs" echo Set a = WScript.Arguments
 >> "%BASE%\shortcut.vbs" echo Set l = CreateObject("WScript.Shell").CreateShortcut(a(0))
 >> "%BASE%\shortcut.vbs" echo l.TargetPath = a(1)
 >> "%BASE%\shortcut.vbs" echo l.IconLocation = a(2)
 >> "%BASE%\shortcut.vbs" echo l.WorkingDirectory = a(3)
+>> "%BASE%\shortcut.vbs" echo l.Arguments = a(4)
 >> "%BASE%\shortcut.vbs" echo l.Description = "JibunDev"
 >> "%BASE%\shortcut.vbs" echo l.Save
-cscript //nologo "%BASE%\shortcut.vbs" "%DESKTOP%\JibunDev.lnk" "%BASE%\JibunDev.cmd" "%ICON%,0" "%BASE%" || goto :fail
+cscript //nologo "%BASE%\shortcut.vbs" "%DESKTOP%\JibunDev.lnk" "%LNK_TARGET%" "%ICON%,0" "%BASE%" "%LNK_ARGS%" || goto :fail
 del "%BASE%\shortcut.vbs"
 rem 以前の版はデスクトップに .cmd を直接置いていた
 if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"

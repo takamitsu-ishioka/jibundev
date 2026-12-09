@@ -1,0 +1,9 @@
+{
+  "profiles": [
+    {
+      "updates": "{f3222918-c339-5bdc-bf33-d2692b7ff553}",
+      "icon": "%LOCALAPPDATA%\\JibunDev\\JibunDev.ico",
+      "font": { "face": "UD デジタル 教科書体 N", "size": 14 }
+    }
+  ]
+}

@@ -16,6 +16,8 @@ if errorlevel 2 (
 "%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
 if "%errorlevel%"=="0" "%WSL%" --unregister %DISTRO% || exit /b 1
 if exist "%BASE%" rmdir /s /q "%BASE%"
+rem Windows ターミナルの追加設定（フォント・タブのアイコン）
+if exist "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev" rmdir /s /q "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev"
 set "DESKTOP="
 for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"
 if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"

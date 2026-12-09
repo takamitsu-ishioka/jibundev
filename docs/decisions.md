@@ -97,3 +97,14 @@
 - 端末のタブのアイコンはペンギンではない（Windows ターミナルの設定が要る。アイコンの案 C）
 - 日本語の文字の間が広く見える（端末のフォントの問題か。未調査）
 - 起動時に auto mode になっていた。JibunDev の設定ではない（`linux/`・`constitution/` に該当なし）。Claude Code の初期値か。利用者にとって安全な既定値かは要検討
+
+## 2026-12-09 端末のフォントを山田の MSYS2 端末に揃える
+
+- 観測: JibunDev の端末では日本語の文字の間が広く見えた。山田が普段使う MSYS2 の端末（mintty）は `.minttyrc` で「UD デジタル 教科書体 N」14pt にしてある（以前「変な文字」だったので変えた）
+- Windows ターミナルの settings.json にはフォントの指定が無く、JibunDev は既定の見た目で開いていた（起動用 .cmd から開くと、JibunDev のプロファイルは使われない）
+- 決定:
+  - 利用者の settings.json は書き換えず、追加設定（fragment、`windows/terminal_fragment.json`）を `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev\` に置く。フォントとタブのアイコンを JibunDev のプロファイルに足す
+  - プロファイルの識別子は、WSL の環境名から計算で決まる（Ubuntu・JibunDev とも、この PC の値と計算値が一致）
+  - Windows ターミナルがあれば、ショートカットは `wt.exe -p <識別子> wsl.exe …` を直接起動する。無ければ今までどおり .cmd
+  - fragment は日本語を含むので UTF-8 のままリポジトリに置き、インストーラーは複写するだけ（cmd の echo では文字コードが崩れる）
+- 未確認: UD デジタル 教科書体 N が等幅か（Claude Code の罫線がずれないか）。fragment の icon で環境変数が展開されるか
