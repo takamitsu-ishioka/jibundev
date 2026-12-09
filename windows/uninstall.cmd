@@ -35,4 +35,6 @@ rem 以前の版はデスクトップに .cmd を直接置いていた
 if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
 echo 削除しました。
 pause
+rem 一時フォルダーに写した自分なら、最後に自分を消す（(goto) で読み込みを終えてから del が動く）
+if /i "%~f0"=="%TEMP%\jibundev_uninstall.cmd" (goto) 2>nul & del "%~f0"
 exit /b 0
