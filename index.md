@@ -1,5 +1,7 @@
 # JibunDev（自分デブ）
 
+### すべての人の、すべての知的生産の支援
+
 <img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
 
 **いま使っている道具に満足していないあなたが、AI と相談しながら、その不便をなくす道具を自分で作るための環境です。**
