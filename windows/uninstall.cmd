@@ -14,7 +14,7 @@ if errorlevel 2 (
   exit /b 3
 )
 "%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
-if not errorlevel 1 "%WSL%" --unregister %DISTRO% || exit /b 1
+if "%errorlevel%"=="0" "%WSL%" --unregister %DISTRO% || exit /b 1
 if exist "%BASE%" rmdir /s /q "%BASE%"
 set "DESKTOP="
 for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"

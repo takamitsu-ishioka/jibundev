@@ -27,7 +27,8 @@ if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" (
 
 rem ---- 1. WSL 2 ----
 "%WSL%" --status >nul 2>&1
-if errorlevel 1 (
+rem wsl.exe は失敗時に負の値（-1）を返すことがあり、if errorlevel 1 では拾えない
+if not "%errorlevel%"=="0" (
   net session >nul 2>&1
   if errorlevel 1 (
     echo [お願い] 最初の 1 回だけ、Windows の機能を有効にする必要があります。
@@ -46,7 +47,7 @@ echo [1/4] Windows の機能: OK
 
 rem ---- 2. 専用の環境 ----
 "%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
-if not errorlevel 1 (
+if "%errorlevel%"=="0" (
   echo [2/4] 専用の環境: 作成済み（作り直すときは、先に uninstall.cmd を実行してください）
   goto :build
 )
