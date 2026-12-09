@@ -6,6 +6,13 @@ setlocal EnableExtensions
 set "DISTRO=JibunDev"
 set "BASE=%LOCALAPPDATA%\JibunDev"
 set "WSL=%SystemRoot%\System32\wsl.exe"
+set "UNKEY=HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\JibunDev"
+rem 「インストールされているアプリ」から動くと、自分は %BASE% の中にいる。最後にそのフォルダーを消すので、
+rem 一時フォルダーに写した自分に引き継ぐ（call を付けないので、ここへは戻らない）
+if /i not "%~dp0"=="%BASE%\" goto :main
+copy /y "%~f0" "%TEMP%\jibundev_uninstall.cmd" >nul
+"%TEMP%\jibundev_uninstall.cmd"
+:main
 echo JibunDev を削除します。JibunDev の中で作ったファイルも、すべて消えます。
 echo 残したいファイルがあれば、先に別の場所へコピーしてください。
 choice /c YN /m "本当に削除しますか"
@@ -16,6 +23,8 @@ if errorlevel 2 (
 "%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
 if "%errorlevel%"=="0" "%WSL%" --unregister %DISTRO% || exit /b 1
 if exist "%BASE%" rmdir /s /q "%BASE%"
+rem 「インストールされているアプリ」の登録
+reg delete "%UNKEY%" /f >nul 2>&1
 rem Windows ターミナルの追加設定（フォント・タブのアイコン）
 if exist "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev" rmdir /s /q "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\JibunDev"
 set "DESKTOP="

@@ -147,12 +147,28 @@ cscript //nologo "%BASE%\shortcut.vbs" "%DESKTOP%\JibunDev.lnk" "%LNK_TARGET%" "
 del "%BASE%\shortcut.vbs"
 rem 以前の版はデスクトップに .cmd を直接置いていた
 if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
+rem Windows の「インストールされているアプリ」に登録する（その人の分だけ。管理者の許可は要らない）
+rem アンインストーラーは %BASE% に写しておき、一覧の「アンインストール」から動くようにする
+copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\uninstall.cmd" "%BASE%\uninstall.cmd" >nul 2>&1 || goto :fail
+set "VER=unknown"
+for /f "delims=" %%v in ('"%WSL%" -d %DISTRO% -u %LINUX_USER% -- git -C /home/%LINUX_USER%/jibundev rev-parse --short HEAD 2^>nul') do set "VER=%%v"
+set "UNKEY=HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\JibunDev"
+reg add "%UNKEY%" /f /v DisplayName /t REG_SZ /d "JibunDev" >nul || goto :fail
+reg add "%UNKEY%" /f /v DisplayIcon /t REG_SZ /d "%ICON%" >nul
+reg add "%UNKEY%" /f /v DisplayVersion /t REG_SZ /d "%VER%" >nul
+reg add "%UNKEY%" /f /v Publisher /t REG_SZ /d "山田喜三郎（石岡隆光）" >nul
+reg add "%UNKEY%" /f /v URLInfoAbout /t REG_SZ /d "https://takamitsu-ishioka.github.io/jibundev/" >nul
+reg add "%UNKEY%" /f /v InstallLocation /t REG_SZ /d "%BASE%" >nul
+reg add "%UNKEY%" /f /v UninstallString /t REG_SZ /d "\"%BASE%\uninstall.cmd\"" >nul || goto :fail
+reg add "%UNKEY%" /f /v NoModify /t REG_DWORD /d 1 >nul
+reg add "%UNKEY%" /f /v NoRepair /t REG_DWORD /d 1 >nul
 echo [4/4] デスクトップに「JibunDev」を置きました。
 echo.
 echo ==== 完了 ====
 echo デスクトップの「JibunDev」をダブルクリックすると、端末が開きます。
 echo 端末で  claude_launch.sh today  と打つと、AI（Claude Code）との対話が始まります。
 echo 最初の 1 回だけ、ブラウザで Claude へのログインを求められます（Claude の有料プランが必要です）。
+echo やめるときは、Windows の「設定 → アプリ → インストールされているアプリ → JibunDev」からアンインストールできます。
 pause
 exit /b 0
 
