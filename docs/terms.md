@@ -11,7 +11,7 @@
 
 ## AI の利用料
 
-- JibunDev の中で働く AI は Claude Code です。Claude の有料プランが必要です。その料金は JibunDev の代金とは別で、Anthropic に払います。
+- JibunDev の中で働く AI は Claude Code です。Claude の有料プランが必要です（作者は一番安い Pro を使っています）。その料金は JibunDev の代金とは別で、Anthropic に払います。
 
 ## 利用条件（ライセンス）
 
