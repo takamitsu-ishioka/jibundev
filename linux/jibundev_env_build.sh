@@ -94,7 +94,8 @@ if ! $DRY_RUN; then
   cat > "$BROWSER_SCRIPT" <<'S'
 #!/bin/bash
 # URL を Windows の既定のブラウザで開く（Claude Code のログイン用）
-exec /mnt/c/Windows/explorer.exe "$1"
+# explorer.exe は & や % を含む長い URL を URL と見なさず、「ドキュメント」フォルダーを開いてしまう
+exec /mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler "$1"
 S
   chmod +x "$BROWSER_SCRIPT"
   touch "$BASHRC"
