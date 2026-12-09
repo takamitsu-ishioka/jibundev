@@ -162,3 +162,12 @@
   - `~/.bashrc` の jibundev の印の間は、構築のたびに書き直す（以前の版の中身を残さない）
 - 気づいたこと: 山田の `~/bin/agent_session_to_markdown.sh` は 2026-10-23 の commit（cef1c6c）以来壊れている（存在しない関数を呼ぶ）。山田は使っていない。直すか消すかは未決定
 - 注意: claude_launch.sh は常に --remote-control を付ける。会話は claude.ai からも見られる。利用者に知らせる
+
+## 2026-12-09 標準の道具も束ねない（前言撤回）
+
+- 山田の決定: 「前言撤回。2 もバラしてください。codex 系は無駄に認知負荷を上げそうなので JibunDev から排除」
+- 撤回したもの: claude_session_to_markdown に相乗りさせた list と、claude_launch.py に 3 部品をまとめた 1 ファイル化
+- 決定: 山田の ~/bin/claude/ と同じ分け方にする。claude_launch.sh / claude_session_list / claude_session_resolve / claude_session_today_find / claude_session_to_markdown。会話の探し方（claude_session_list.py）は 4 つの .py が import して共有する（共有せざるを得ないもの）
+- 元の版との比較: 一覧（tsv・json）、特定（3 通り、失敗も含む）、今日の会話（2 フォルダー）は同じ。書き出しは制御用の文字列を取り除いた 17 行だけ違う
+- Codex 系は入れない（agent_session_to_markdown.sh も入れない）
+- 同日、CLAUDE.md（日英）の設計思想に「束ねるな」が加わった

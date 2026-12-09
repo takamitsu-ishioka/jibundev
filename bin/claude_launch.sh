@@ -7,16 +7,17 @@
 #
 # mode is exactly one of:
 #   today                  resume today's session for this directory if one
-#                           exists (matched by the directory recorded in the
-#                           session log), otherwise start a new one.
+#                           exists (deterministic, via claude_session_today_find.sh),
+#                           otherwise start a new one.
 #   resume | -              resume any existing session via claude's own
 #                           interactive session picker (-r). "-" is an alias
 #                           for "resume", not a distinct mode.
 #   new [session_name]     start a brand-new session; prompts for a name if
 #                           not given.
 #   <session_id>|<title_regex>
-#                           resume that specific session directly (must match
-#                           exactly one session; see claude_session_to_markdown.sh list).
+#                           resume that specific session directly (via
+#                           claude_session_resolve.sh; must match exactly one
+#                           session).
 #
 # Anything after a literal "--" is passed through to claude as-is (e.g. -p
 # 'prompt'), in addition to whatever the mode above launches with.
@@ -87,7 +88,7 @@ fi
 
 case "$mode" in
   today)
-    today_session_id=$(python3 -I "$SCRIPT_DIR/claude_launch.py" today "$(pwd)")
+    today_session_id=$("$SCRIPT_DIR/claude_session_today_find.sh" "$(pwd)")
     if [ -n "$today_session_id" ]; then
       exec claude --resume "$today_session_id" --remote-control "$session_name" "$@"
     else
@@ -105,7 +106,7 @@ case "$mode" in
     exec claude --remote-control "$session_name" -n "$new_name" "$@"
     ;;
   *)
-    if ! resolved_session_id=$(python3 -I "$SCRIPT_DIR/claude_launch.py" resolve "$mode"); then
+    if ! resolved_session_id=$("$SCRIPT_DIR/claude_session_resolve.sh" "$mode"); then
       usage "'$mode' に一致するセッションが見つかりません（詳細は上記メッセージ参照）"
     fi
     exec claude --resume "$resolved_session_id" --remote-control "$session_name" "$@"

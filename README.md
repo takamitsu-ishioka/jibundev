@@ -13,7 +13,7 @@
 | `windows/install.cmd` | Windows 用インストーラー（薄いラッパー） |
 | `windows/uninstall.cmd` | アンインストーラー |
 | `linux/` | Linux 側の構築・検査スクリプト |
-| `bin/` | 標準の道具（PATH に入る）。`claude_launch.sh`（Claude Code の起動）、`browser.sh`、`vscode.sh`、`claude_session_to_markdown.sh` |
+| `bin/` | 標準の道具（PATH に入る）。一つの道具は一つの仕事だけ。`claude_launch.sh`（Claude Code の起動）、`claude_session_*.sh`（会話の一覧・特定・今日の会話・Markdown への書き出し）、`browser.sh`、`vscode.sh` |
 | `Makefile` | `make build`（構築）と `make check`（検査） |
 | `docs/decisions.md` | 探索の木（採用・棄却・保留とその理由） |
 
