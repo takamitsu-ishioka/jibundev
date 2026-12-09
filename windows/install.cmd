@@ -3,7 +3,7 @@ rem JibunDev ƒCƒ“ƒXƒg[ƒ‰[iWindows ‘¤‚Ì”–‚¢ƒ‰ƒbƒp[j
 rem   1. Windows ‚Ì Linux ‹@”\iWSL 2j‚ªg‚¦‚é‚©Šm‚©‚ßA–³‚¯‚ê‚Î—LŒø‚É‚·‚éiŠÇ—ÒEÄ‹N“®‚ª—v‚éj
 rem   2. ê—p‚Ì Linux ŠÂ‹«uJibunDevv‚ğì‚éiŠù‘¶‚ÌŠÂ‹«‚É‚ÍG‚ê‚È‚¢j
 rem   3. ‚»‚Ì’†‚ÅƒŠƒ|ƒWƒgƒŠ‚ğæ“¾‚µAmake build ‚ğÀs‚·‚é
-rem   4. ƒfƒXƒNƒgƒbƒv‚É‹N“®—p‚ÌuJibunDev.cmdv‚ğ’u‚­
+rem   4. ƒfƒXƒNƒgƒbƒv‚ÉƒAƒCƒRƒ“•t‚«‚ÌƒVƒ‡[ƒgƒJƒbƒguJibunDevv‚ğ’u‚­
 rem usage: install.cmd [repo]   irepo ‚ğÈ‚­‚ÆŒöŠJƒŠƒ|ƒWƒgƒŠ‚ğg‚¤BŒ±—p‚É git bundle ‚ÌƒpƒX‚à‰Âj
 rem exit code: 0 ¬Œ÷ / 1 ¸”s / 2 ŠÇ—Ò‚Å‚ÌÀs‚©Ä‹N“®‚ª•K—v
 setlocal EnableExtensions
@@ -84,16 +84,33 @@ rem wsl.exe ‚Í -- ‚ÌŒã‚ë‚ğŠù’è‚ÌƒVƒFƒ‹‚Å‰ğß‚µ’¼‚·‚Ì‚ÅA$0 ‚È‚Ç‚ÍŠO‘¤‚Å“WŠJ‚³‚ê‚
 echo [3/4] ’†g‚ğ‘g‚İ—§‚Ä‚Ä‚¢‚Ü‚·...
 "%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "{ command -v git >/dev/null && command -v make >/dev/null; } || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" || goto :fail
 
-rem ---- 4. ‹N“®—p‚Ìƒtƒ@ƒCƒ‹ ----
+rem ---- 4. ‹N“®—p‚Ìƒtƒ@ƒCƒ‹‚ÆƒAƒCƒRƒ“ ----
+rem ‹N“®—p‚Ì .cmd ‚É‚ÍŠG‚ğ•t‚¯‚ç‚ê‚È‚¢‚Ì‚ÅA–{‘Ì‚Í %BASE% ‚É’u‚«AƒfƒXƒNƒgƒbƒv‚É‚ÍƒAƒCƒRƒ“•t‚«‚ÌƒVƒ‡[ƒgƒJƒbƒgi.lnkj‚ğ’u‚­
+rem .lnk ‚Íƒoƒbƒ`‚¾‚¯‚Å‚Íì‚ê‚È‚¢‚Ì‚ÅAWindows ‚ÉÅ‰‚©‚ç“ü‚Á‚Ä‚¢‚é VBScripticscriptj‚Éì‚ç‚¹‚é
 set "DESKTOP="
 for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"
 if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"
+if not exist "%BASE%" mkdir "%BASE%"
 (
   echo @echo off
   echo rem JibunDev ‚ğ‹N“®‚·‚éiAI ‚Æ‚Ì‘Î˜b‚ğn‚ß‚éj
   echo "%WSL%" -d %DISTRO% --cd ~/work -- bash -lic claude
   echo pause
-) > "%DESKTOP%\JibunDev.cmd"
+) > "%BASE%\JibunDev.cmd"
+rem ƒAƒCƒRƒ“‚ÍƒŠƒ|ƒWƒgƒŠ‚Ì’†‚É‚ ‚éBæ‚ê‚È‚¯‚ê‚Î cmd ‚ÌŠG‚Å‘ã—p‚·‚éi‹N“®‚É‚Í‰e‹¿‚µ‚È‚¢j
+set "ICON=%BASE%\JibunDev.ico"
+copy /y "\\wsl$\%DISTRO%\home\%LINUX_USER%\jibundev\windows\JibunDev.ico" "%ICON%" >nul 2>&1 || set "ICON=%SystemRoot%\System32\cmd.exe"
+> "%BASE%\shortcut.vbs" echo Set a = WScript.Arguments
+>> "%BASE%\shortcut.vbs" echo Set l = CreateObject("WScript.Shell").CreateShortcut(a(0))
+>> "%BASE%\shortcut.vbs" echo l.TargetPath = a(1)
+>> "%BASE%\shortcut.vbs" echo l.IconLocation = a(2)
+>> "%BASE%\shortcut.vbs" echo l.WorkingDirectory = a(3)
+>> "%BASE%\shortcut.vbs" echo l.Description = "JibunDev"
+>> "%BASE%\shortcut.vbs" echo l.Save
+cscript //nologo "%BASE%\shortcut.vbs" "%DESKTOP%\JibunDev.lnk" "%BASE%\JibunDev.cmd" "%ICON%,0" "%BASE%" || goto :fail
+del "%BASE%\shortcut.vbs"
+rem ˆÈ‘O‚Ì”Å‚ÍƒfƒXƒNƒgƒbƒv‚É .cmd ‚ğ’¼Ú’u‚¢‚Ä‚¢‚½
+if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
 echo [4/4] ƒfƒXƒNƒgƒbƒv‚ÉuJibunDevv‚ğ’u‚«‚Ü‚µ‚½B
 echo.
 echo ==== Š®—¹ ====

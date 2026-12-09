@@ -19,6 +19,8 @@ if exist "%BASE%" rmdir /s /q "%BASE%"
 set "DESKTOP="
 for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"
 if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"
+if exist "%DESKTOP%\JibunDev.lnk" del "%DESKTOP%\JibunDev.lnk"
+rem 以前の版はデスクトップに .cmd を直接置いていた
 if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
 echo 削除しました。
 pause
