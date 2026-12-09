@@ -102,7 +102,7 @@ if ! $DRY_RUN; then
 $MARK_BEGIN
 export PATH="$TOOLS_DIR:\$HOME/.local/bin:\$PATH"
 export BROWSER="$BROWSER_SCRIPT"
-case \$- in *i*) echo "JibunDev: Claude Code を始めるには  claude_launch.sh today  （使い方は claude_launch.sh --help）" ;; esac
+case \$- in *i*) echo "JibunDev: Claude Code を始めるには  claude_launch.sh today  （使い方は claude_launch.sh --help）"; echo "  指示より相談、相談より困りごとの説明。" ;; esac
 $MARK_END
 B
 fi
