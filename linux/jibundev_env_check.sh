@@ -36,6 +36,7 @@ for f in "$REPO_DIR"/bin/*.py; do
 done
 item path           'grep -qF "export PATH=\"$REPO_DIR/bin:" "$HOME/.bashrc"'
 item work_dir       '[ -d "$HOME/work" ]'
+item auto_update_off "! systemctl is-enabled apt-daily.timer && ! systemctl is-enabled apt-daily-upgrade.timer && ! dpkg-query -W -f '\${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'"
 
 if [ "$fail" -eq 0 ]; then
   echo "$BASENAME: all ok. Next: cd ~/work && claude_launch.sh today" >&2

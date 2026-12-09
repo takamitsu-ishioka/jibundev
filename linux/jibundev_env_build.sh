@@ -6,6 +6,7 @@
 #   4. 標準の道具（<repo>/bin）を PATH に足し、Windows のブラウザでログインできるようにする（BROWSER）
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
+#   6. 自動更新を止める（更新はヒトが決めたときにだけ行う。docs/decisions.md 2026-12-10）
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
 set -euo pipefail
 
@@ -61,28 +62,28 @@ run() { if $DRY_RUN; then echo "  would run: $*" >&2; else "$@"; fi; }
 missing=()
 for c in git make curl; do command -v "$c" >/dev/null || missing+=("$c"); done
 if [ "${#missing[@]}" -gt 0 ]; then
-  log "1/5 installing: ${missing[*]}"
+  log "1/6 installing: ${missing[*]}"
   run sudo apt-get update -qq
   run sudo apt-get install -y -qq "${missing[@]}" ca-certificates
 else
-  log "1/5 basic tools: ok"
+  log "1/6 basic tools: ok"
 fi
 
 # 2. Claude Code（公式のインストーラー。再配布はしない）
 export PATH="$HOME/.local/bin:$PATH"
 if command -v claude >/dev/null; then
-  log "2/5 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
+  log "2/6 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
 else
-  log "2/5 installing Claude Code (official installer)"
+  log "2/6 installing Claude Code (official installer)"
   if $DRY_RUN; then echo "  would run: curl -fsSL https://claude.ai/install.sh | bash" >&2
   else curl -fsSL https://claude.ai/install.sh | bash; fi
 fi
 
 # 3. 憲法の読み込み
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$IMPORT_LINE" "$CLAUDE_MD"; then
-  log "3/5 constitution: ok"
+  log "3/6 constitution: ok"
 else
-  log "3/5 adding the constitution to $CLAUDE_MD"
+  log "3/6 adding the constitution to $CLAUDE_MD"
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$CLAUDE_MD")"
     if [ ! -f "$CLAUDE_MD" ]; then
@@ -106,10 +107,26 @@ case \$- in *i*) echo "JibunDev: Claude Code を始めるには  claude_launch.s
 $MARK_END
 B
 fi
-log "4/5 tools, browser and PATH: ok"
+log "4/6 tools, browser and PATH: ok"
 
 # 5. 作業用フォルダー
 run mkdir -p "$WORK_DIR"
-log "5/5 work dir: ok"
+log "5/6 work dir: ok"
+
+
+# 6. 自動更新を止める
+#    自動更新は、確かめた環境と動いている環境を知らないうちに別物にする。
+#    実例: 2026-12-10 に systemd の自動更新が WSLInterop を消し、同じ PC の別の環境の Windows 連携まで壊した。
+for t in apt-daily.timer apt-daily-upgrade.timer; do
+  if systemctl is-enabled "$t" >/dev/null 2>&1 || systemctl is-active "$t" >/dev/null 2>&1; then
+    log "6/6 stopping $t"
+    run sudo systemctl disable --now "$t"
+  fi
+done
+if dpkg-query -W -f '${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'; then
+  log "6/6 removing unattended-upgrades"
+  run sudo apt-get remove -y -qq unattended-upgrades
+fi
+log "6/6 automatic updates: off"
 
 echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2

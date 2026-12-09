@@ -269,3 +269,8 @@
 - 復旧: `sudo sh -c 'echo :WSLInterop:M::MZ::/init:PF > /proc/sys/fs/binfmt_misc/register'`（06:49 に実施、`cmd.exe` で確認）。
 - 重大さ: 利用者の既存の環境を、本人の知らないうちに壊す。憲法の「害を与えない」に反する。お客さんの PC に入れる前に対策が要る。
 - 対策は未決定。候補: (a) JibunDev で systemd の更新後に WSLInterop を登録し直す、(b) JibunDev の自動更新を止める、(c) 両方。
+- 2026-12-10 山田の判断: 「私は『自動更新』が嫌いです。Windows のも。CrowdStrike のも。ウソの境界を増やすことだから。」→ 案のうち 1（自動更新を止める）だけを入れる。
+  - 構築の手順に「6. 自動更新を止める」を足した（apt-daily と apt-daily-upgrade の予約を止め、unattended-upgrades を外す）。検査に auto_update_off を足した。
+  - この PC の JibunDev で実行して確かめた: 予約 0 件、unattended-upgrades なし、auto_update_off は ok。
+  - 入れなかったもの（決まっていない）: 手動の更新の道具（更新後に WSLInterop を足し直す）、検査の WSLInterop 項目、憲法の「AI は自分の判断で更新しない」。
+  - 残る危険: 利用者の Ubuntu 自身の自動更新でも同じことが起きる（この PC の Ubuntu は systemd .19 が配られていて、まだ入っていない）。手で systemd を更新したときも同じ。
