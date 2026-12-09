@@ -16,6 +16,8 @@ Windows 用のメールソフト『電信八号』で、第 5 回フリーソフ
 JibunDev は、私の作業環境と考え方を、AI ごと配れる形にしたものです。
 
 - 連絡先: [y.kisaburo@gmail.com](mailto:y.kisaburo@gmail.com)
+- X（Twitter）: [@kisaburo_y](https://twitter.com/kisaburo_y)
+- note: [https://note.com/kisaburo_y](https://note.com/kisaburo_y)
 - 詳しい経歴: [https://www.starship.jp/](https://www.starship.jp/)
 
 ## 始める
