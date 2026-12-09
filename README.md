@@ -1,0 +1,26 @@
+# JibunDev（自分で開発）
+
+いま使っている道具に満足していないヒトが、AI と対話しながら、その不便をなくす道具を自分で作れるようにする。
+
+この README は作る側のためのもの。潜在顧客に見せる紹介ページは別に作る（実現手段は当面見せない）。
+
+## 構成
+
+| 場所 | 中身 |
+|---|---|
+| `constitution/CLAUDE.md` | 憲法。AI に与える世界モデル・倫理・行動原則 |
+| `precedents/` | 判例集。探索・比較・判断・失敗の記録 |
+| `windows/install.cmd` | Windows 用インストーラー（薄いラッパー） |
+| `windows/uninstall.cmd` | アンインストーラー |
+| `linux/` | Linux 側の構築・検査スクリプト |
+| `Makefile` | `make build`（構築）と `make check`（検査） |
+| `docs/decisions.md` | 探索の木（採用・棄却・保留とその理由） |
+
+## インストールの流れ
+
+1. 利用者が `windows/install.cmd` をダウンロードして実行する。
+2. インストーラーが専用の Linux 環境（名前: JibunDev）を作る。利用者の既存の環境には触れない。
+3. その中で、このリポジトリを取得して `make build` を実行する。
+4. デスクトップに「JibunDev」のショートカットを置く。最初の起動で Claude Code へのログインを案内する。
+
+アンインストールは `windows/uninstall.cmd`。JibunDev の環境だけを消す。

@@ -1,0 +1,111 @@
+@echo off
+rem JibunDev インストーラー（Windows 側の薄いラッパー）
+rem   1. Windows の Linux 機能（WSL 2）が使えるか確かめ、無ければ有効にする（管理者・再起動が要る）
+rem   2. 専用の Linux 環境「JibunDev」を作る（既存の環境には触れない）
+rem   3. その中でリポジトリを取得し、make build を実行する
+rem   4. デスクトップに起動用の「JibunDev.cmd」を置く
+rem usage: install.cmd [repo]   （repo を省くと公開リポジトリを使う。試験用に git bundle のパスも可）
+rem exit code: 0 成功 / 1 失敗 / 2 管理者での実行か再起動が必要
+setlocal EnableExtensions
+set "DISTRO=JibunDev"
+set "LINUX_USER=jibun"
+set "REPO=https://github.com/takamitsu-ishioka/jibundev.git"
+if not "%~1"=="" set "REPO=%~1"
+set "BASE=%LOCALAPPDATA%\JibunDev"
+set "IMAGE_DIR=https://releases.ubuntu.com/noble"
+set "WSL=%SystemRoot%\System32\wsl.exe"
+
+echo.
+echo ==== JibunDev のインストール ====
+echo 必要な部品をインターネットから取得して組み立てます。10～20 分ほどかかります。
+echo.
+
+if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" (
+  echo [中止] このパソコンの種類（%PROCESSOR_ARCHITECTURE%）には、まだ対応していません。
+  exit /b 1
+)
+
+rem ---- 1. WSL 2 ----
+"%WSL%" --status >nul 2>&1
+if errorlevel 1 (
+  net session >nul 2>&1
+  if errorlevel 1 (
+    echo [お願い] 最初の 1 回だけ、Windows の機能を有効にする必要があります。
+    echo このファイルを右クリックして「管理者として実行」を選び、もう一度実行してください。
+    pause
+    exit /b 2
+  )
+  echo [1/4] Windows の機能を有効にしています...
+  "%WSL%" --install --no-distribution
+  echo.
+  echo [お願い] パソコンを再起動してから、このファイルをもう一度実行してください。
+  pause
+  exit /b 2
+)
+echo [1/4] Windows の機能: OK
+
+rem ---- 2. 専用の環境 ----
+"%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
+if not errorlevel 1 (
+  echo [2/4] 専用の環境: 作成済み（作り直すときは、先に uninstall.cmd を実行してください）
+  goto :build
+)
+echo [2/4] 専用の環境を作っています...
+if not exist "%BASE%" mkdir "%BASE%"
+curl.exe -fsSL -o "%BASE%\SHA256SUMS" "%IMAGE_DIR%/SHA256SUMS" || goto :fail_download
+set "IMAGE="
+set "SUM="
+for /f "tokens=1,2" %%a in ('findstr /r /c:"wsl-amd64\.wsl$" "%BASE%\SHA256SUMS"') do (
+  set "SUM=%%a"
+  set "IMAGE=%%b"
+)
+if not defined IMAGE goto :fail_download
+set "IMAGE=%IMAGE:~1%"
+echo       取得: %IMAGE%
+curl.exe -fL --progress-bar -o "%BASE%\%IMAGE%" "%IMAGE_DIR%/%IMAGE%" || goto :fail_download
+set "GOT="
+for /f "skip=1 delims=" %%h in ('certutil -hashfile "%BASE%\%IMAGE%" SHA256') do if not defined GOT set "GOT=%%h"
+set "GOT=%GOT: =%"
+if /i not "%GOT%"=="%SUM%" (
+  echo [中止] 取得したファイルが壊れています（照合値が一致しません）。もう一度実行してください。
+  del "%BASE%\%IMAGE%"
+  exit /b 1
+)
+"%WSL%" --import %DISTRO% "%BASE%\disk" "%BASE%\%IMAGE%" --version 2 || goto :fail
+del "%BASE%\%IMAGE%"
+"%WSL%" -d %DISTRO% -u root -- sh -c "id %LINUX_USER% >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo %LINUX_USER%; echo '%LINUX_USER% ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/%LINUX_USER%; chmod 440 /etc/sudoers.d/%LINUX_USER%; grep -q '^default=%LINUX_USER%' /etc/wsl.conf 2>/dev/null || printf '[user]\ndefault=%LINUX_USER%\n' >> /etc/wsl.conf" || goto :fail
+"%WSL%" --terminate %DISTRO% >nul 2>&1
+
+:build
+rem ---- 3. 中身を組み立てる ----
+echo [3/4] 中身を組み立てています...
+"%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "command -v git >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q \"$0\" ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" "%REPO%" || goto :fail
+
+rem ---- 4. 起動用のファイル ----
+set "DESKTOP="
+for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"
+if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"
+(
+  echo @echo off
+  echo rem JibunDev を起動する（AI との対話を始める）
+  echo "%WSL%" -d %DISTRO% --cd ~/work -- bash -lic claude
+  echo pause
+) > "%DESKTOP%\JibunDev.cmd"
+echo [4/4] デスクトップに「JibunDev」を置きました。
+echo.
+echo ==== 完了 ====
+echo デスクトップの「JibunDev」をダブルクリックして始めてください。
+echo 最初の 1 回だけ、ブラウザで Claude へのログインを求められます（Claude の有料プランが必要です）。
+pause
+exit /b 0
+
+:fail_download
+echo [中止] インターネットから部品を取得できませんでした。接続を確かめて、もう一度実行してください。
+pause
+exit /b 1
+
+:fail
+echo [中止] 組み立ての途中で失敗しました。もう一度実行すると、続きから再開します。
+echo 直らなければ、この画面の写真を添えてお問い合わせください。
+pause
+exit /b 1

@@ -1,0 +1,25 @@
+@echo off
+rem JibunDev アンインストーラー: 専用の Linux 環境「JibunDev」と、その中のファイルをすべて消す。
+rem Windows の機能（WSL）と、ほかの Linux 環境には触れない。
+rem exit code: 0 削除した / 1 失敗 / 3 取りやめた
+setlocal EnableExtensions
+set "DISTRO=JibunDev"
+set "BASE=%LOCALAPPDATA%\JibunDev"
+set "WSL=%SystemRoot%\System32\wsl.exe"
+echo JibunDev を削除します。JibunDev の中で作ったファイルも、すべて消えます。
+echo 残したいファイルがあれば、先に別の場所へコピーしてください。
+choice /c YN /m "本当に削除しますか"
+if errorlevel 2 (
+  echo 取りやめました。
+  exit /b 3
+)
+"%WSL%" -d %DISTRO% -u root -- true >nul 2>&1
+if not errorlevel 1 "%WSL%" --unregister %DISTRO% || exit /b 1
+if exist "%BASE%" rmdir /s /q "%BASE%"
+set "DESKTOP="
+for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul ^| findstr /i "Desktop"') do call set "DESKTOP=%%b"
+if not defined DESKTOP set "DESKTOP=%USERPROFILE%\Desktop"
+if exist "%DESKTOP%\JibunDev.cmd" del "%DESKTOP%\JibunDev.cmd"
+echo 削除しました。
+pause
+exit /b 0
