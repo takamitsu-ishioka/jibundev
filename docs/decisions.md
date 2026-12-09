@@ -273,4 +273,5 @@
   - 構築の手順に「6. 自動更新を止める」を足した（apt-daily と apt-daily-upgrade の予約を止め、unattended-upgrades を外す）。検査に auto_update_off を足した。
   - この PC の JibunDev で実行して確かめた: 予約 0 件、unattended-upgrades なし、auto_update_off は ok。
   - 入れなかったもの（決まっていない）: 手動の更新の道具（更新後に WSLInterop を足し直す）、検査の WSLInterop 項目、憲法の「AI は自分の判断で更新しない」。
+  - 同日、山田の論理: 「更新はたいてい複雑化 / 複雑化とは段差を増やすこと / バグは段差に湧くので更新は危険も増やす / 危険な行為はヒトが判断するべき」→ 憲法の二に「ソフトウェアの更新」を許可の対象として足し、「AI は自分の判断で更新しない」を入れた。CLAUDE.md の番外「段差」にも系として入れた。手動の更新の道具と WSLInterop の検査は、まだ入れていない。
   - 残る危険: 利用者の Ubuntu 自身の自動更新でも同じことが起きる（この PC の Ubuntu は systemd .19 が配られていて、まだ入っていない）。手で systemd を更新したときも同じ。
