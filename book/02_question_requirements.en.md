@@ -1,22 +1,22 @@
 [日本語](02_question_requirements.md)
 
-# Chapter 2: Question the Requirements ―― Separate Purpose from Means
+# Chapter 2: Question the Requirements ―― Separating Purpose from Means
 
-**Conclusion: Don't build exactly what you're asked for. Before you build, trace back to "what are they trying to achieve with it?" A request is not a purpose.**
+**Bottom line: don't build exactly what you're asked for. Before you build anything, trace back to "what are they trying to achieve with this?" A request is not the goal.**
 
-## A request is not a purpose
+## A Request Is Not the Goal
 
-People don't know their own needs. All they know is the inconvenience they feel with the means they're using now.
+People don't know their own needs. All they know is the inconvenience they feel with the means they are using now.
 
-- Before the Web spread, nobody said they wanted the Web.
-- Before Twitter spread, nobody said they wanted Twitter.
-- Before generative AI spread, nobody said they wanted generative AI.
+- Before the Web spread, no one said they wanted the Web.
+- Before Twitter spread, no one said they wanted Twitter.
+- Before generative AI spread, no one said they wanted generative AI.
 
-So a request like "build me X" is usually just a restatement of "the inconvenience of my current means." If you turn the request straight into a spec, you end up with the inconvenient means made only slightly faster.
+So a request like "build me X" is usually just a restatement of the inconvenience of the current method. If you turn the request directly into a spec, you end up with a slightly faster version of that same inconvenient method.
 
-## Tracing the Path to the Purpose
+## Tracing Back to the Purpose
 
-"What are you trying to achieve with that?" Ask this several times in a row.
+Ask "What are you trying to achieve with that?" several times in a row.
 
 ```
 Request: I want the reservation sheet to be easier to read in Excel
@@ -26,53 +26,53 @@ Request: I want the reservation sheet to be easier to read in Excel
               └ Candidate means: Take reservations through an input form from the start (the retyping disappears)
 ```
 
-The first request (making the Excel file easier to read) turned out to be only one of several means of getting closer to the purpose.
+The original request (making the Excel file easier to read) was only one means of getting closer to the goal.
 
 ## Make the means depend on the purpose
 
-Please don't make one means carry many purposes.
+Don't make a single means carry many purposes.
 
-For example, if you make a school responsible for education, childcare, building social skills, and food education all at once, every one of those purposes ends up half-done. The strain gets pushed into places that are hard to see (for example, the teachers' private lives).
+For example, if you make a school responsible for education, childcare, the development of social skills, and food education all at once, every one of those purposes ends up half-done. The strain gets pushed into places that are hard to see, such as the teachers' private lives.
 
-A means is strongest when it serves a single purpose. When the purpose changes, you are free to replace the means.
+A means is strongest when it serves a single purpose. If the purpose changes, the means can be replaced as well.
 
-## "Don't you think we don't need that?"
+## "Don't we just not need that?"
 
-If you cut the means one at a time, you can see what really matters.
+When you cut away the means one by one, you can see what truly matters.
 
-JibunDev itself was born that way (Case 004). At first, there were ideas such as "sell PCs with a fully built development environment" and "sell cloud virtual machines." As we cut away procurement, inventory, and authentication mechanisms one by one, what remained in the end was "a constitution and a collection of case precedents to give to AI." The installer and the environment are merely means of delivering it.
+JibunDev itself was born this way (Case 004). At first, the ideas included "selling PCs with a fully built development environment" and "selling cloud virtual machines." As we cut away the mechanisms for procurement, inventory, and authentication one by one, what remained in the end was "a constitution and a collection of case precedents to give to the AI." The installer and the environment are merely means of delivering it.
 
-## Publishing something and getting people to read it are two different things.
+## Publishing something and getting it read are two different things
 
-Case 001 is a record of a small failure. When the author posted a conversation with the AI on a blog, the AI thought, "Since it's going to be published, it should have a title that many people will read." But the purpose of that article was "a memo so I could tell things apart later."
+Case 001 is a record of a small failure. When the author was about to post a conversation with the AI on a blog, the AI reasoned, "Since this will be published, it should have a title that many people will want to read." But the purpose of that post was "a note so I could tell things apart later."
 
 **Before optimizing the means (the title), confirm the purpose.** Even for articles published in the same place, the purpose differs from one article to the next.
 
 ## Don't tell the AI "do this." Tell it "here's the problem I'm having."
 
-The only mindset you need when using JibunDev is this.
+This is the only mindset you need when using JibunDev.
 
-> **Consultation over instructions, and an explanation of your problem over consultation.**
+> **Consulting beats instructing, and describing your problem beats consulting.**
 
-In one trial, a user who was an editor consulted JibunDev. "When I want something rewritten, I can't get hold of a writer. Most of my time disappears into meetings and coordination."
+In one trial, a user who was an editor came to JibunDev for advice. "When I want something rewritten, I can't get hold of a writer. Most of my time disappears into meetings and coordination."
 
-The AI didn't answer with "how to catch a writer quickly." Instead, it worked with the user to think through "how much of what's in the manuscripts, the editorial corrections, and the emails could be handled without asking the writer directly" (Chapter 6). Because the user described the problem as it was, they reached an answer that an instruction would never have produced.
+The AI didn't answer with "how to catch a writer quickly." Instead, it worked with the user to think about "how much of what's left in the manuscripts, the editing notes, and the emails could be settled without asking the writer directly" (Chapter 6). Because the user described the problem as it was, they arrived at an answer that an instruction would never have produced.
 
-In another trial, a user said, "I want to learn the basics of Linux." Before starting to teach, the AI asked, "What do you want to do once you've learned Linux?" When it turned out the answer was "if I had to say, general knowledge," it changed its approach: instead of memorizing commands, it would start from "what ideas was Linux built on?"
+In another trial, a user said, "I want to learn the basics of Linux." Before starting to teach, the AI asked, "What do you want to do once you've learned Linux?" When it turned out that the answer was "if anything, general knowledge," the AI changed its approach. Instead of memorizing commands, it would start from "what ideas Linux was built on."
 
 ---
 
-**Under the Constitution**: Article 1 (Question the requirements and look for the purpose)
-**Precedents**: [001 Purpose Before Title](../precedents/001_title_purpose.en.md), [004 Cut the Means and the Core Becomes Visible](../precedents/004_cut_the_means.en.md)
+**In the Constitution**: One (Question the requirements; look for the purpose)
+**Precedents**: [001 Purpose Before Title](../precedents/001_title_purpose.en.md), [004 Cut Away the Means and the Essence Appears](../precedents/004_cut_the_means.en.md)
 
 ## Further reading (the author's articles on note, in Japanese)
 
-- [Question the requirements. Eliminate tasks. Eliminate meetings.](https://note.com/kisaburo_y/n/ne189c75068cc)
-- [Five steps that start with "Question the requirements" ― Before you mass-produce code with AI](https://note.com/kisaburo_y/n/n87f4e26ff6a2)
+- [Question the requirements. Eliminate the work. Eliminate the meetings.](https://note.com/kisaburo_y/n/ne189c75068cc)
+- [Five Steps That Start with "Question the Requirements" — Before You Mass-Produce Code with AI](https://note.com/kisaburo_y/n/n87f4e26ff6a2)
 - [Make the means depend on the purpose](https://note.com/kisaburo_y/n/n19d282f26fd8)
-- ["Do we even need that?" — Most inventions start from here](https://note.com/kisaburo_y/n/n49d50b1291d0)
-- [Don't solve the problem. Break the premise. — And while I was saying that, "Glass Mask" (Garasu no Kamen) came to an end](https://note.com/kisaburo_y/n/n4cc3c9774943)
-- [Don't tell the AI "do this" 💢 - Tell it "here's what I'm struggling with." The secret to mastering AI.](https://note.com/kisaburo_y/n/ncb6c1bb6747e)
-- [The quality of a request is the responsibility of whoever makes it! 💢](https://note.com/kisaburo_y/n/nbeed14cecdeb)
-- [Don't automate DB update work. Eliminate DB update work.](https://note.com/kisaburo_y/n/nd29a9bca8fb7)
-- [Eradicate regular meetings! (lol)](https://note.com/kisaburo_y/n/n25466cda745d)
+- ["Do we even need that?" — Most inventions start here](https://note.com/kisaburo_y/n/n49d50b1291d0)
+- [Don't solve the problem. Break the premise. — And then I said that, and *Glass Mask* came to an end](https://note.com/kisaburo_y/n/n4cc3c9774943)
+- [Stop telling the AI "do this" 💢 - Say "here's the problem I'm having." The secret to getting the most out of AI.](https://note.com/kisaburo_y/n/ncb6c1bb6747e)
+- [The person making the request is responsible for guaranteeing its quality! 💢](https://note.com/kisaburo_y/n/nbeed14cecdeb)
+- [Don't automate the DB update work. Eliminate the DB update work.](https://note.com/kisaburo_y/n/nd29a9bca8fb7)
+- [Eliminate the regular meetings! (lol)](https://note.com/kisaburo_y/n/n25466cda745d)

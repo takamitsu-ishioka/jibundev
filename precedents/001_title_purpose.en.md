@@ -1,27 +1,27 @@
 [日本語](001_title_purpose.md)
 
-# Precedent 001: Before Thinking of an Article's Title, Confirm the Article's Purpose
+# Precedent 001: Before Thinking About an Article's Title, Confirm the Article's Purpose
 
 ## Problem
 
-The user decided to post a conversation with an AI on their blog and asked the AI for title ideas.
+A user decided to post a conversation with an AI on their blog, and asked the AI to suggest ideas for a title.
 
 ## Premise
 
-- AI's implicit assumption: because the article will be published, it must be meant for an unspecified, general readership (not verified)
-- Actual purpose: a memo for myself. It's enough that I can later tell what I was thinking about in that dialogue
+- The AI's implicit assumption: since it will be published, it must be an article meant for a broad, unspecified audience (never verified)
+- Actual purpose: A personal memo. It is enough if, later on, I can tell what the conversation was about and what I was thinking.
 
 ## Candidates
 
-| Candidates | Decision | Reason |
+| Candidate | Verdict | Reason |
 |---|---|---|
-| Generic proposition that attracts readers' interest (AI recommendations) | Rejected | Does not fit the purpose of the memo |
-| A title that expresses one's own specific problem | Adopted | Makes it possible to tell the contents apart later |
+| A general proposition that would catch readers' interest (the AI's recommendation) | Rejected | Does not fit the purpose of the memo |
+| A title that expresses my own specific problem | Adopted | Lets me tell what's inside later |
 
 ## Result
 
-The AI admitted that its evaluation criteria were wrong. Another article it published the same day in the same place was meant to be shown to other people. Even when the publishing venue is the same, the purpose differs from article to article.
+The AI admitted that its evaluation criteria had been wrong. Another article published the same day in the same place had been meant to be shown to other people. Even when the publishing venue is the same, the purpose differs from article to article.
 
 ## Norm
 
-**Confirm the purpose before you optimize the means.** Publishing something is not the same as getting other people to read it.
+**Confirm the purpose before optimizing the means.** Publishing something and getting others to read it are not the same thing.

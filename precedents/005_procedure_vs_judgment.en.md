@@ -4,17 +4,17 @@
 
 ## Problem
 
-I built a tool that breaks text down into a logic tree. When I gave it a long document, the AI got the bracket matching wrong and produced a broken tree.
+I built a tool that breaks text down into a tree of logic. When I handed a long document to the AI, it got the bracket pairing wrong and produced a broken tree.
 
 ## Candidates
 
-| Candidates | Judgment | Reason |
+| Candidate | Judgment | Reason |
 |---|---|---|
-| Have the AI write parentheses more carefully | Rejected | We would keep entrusting a task that is done wrongly at random to a probabilistic tool |
-| Pass it paragraph by paragraph and make the tree shallower | Adopted (partially) | Mistakes decreased, but it is not a fundamental solution |
-| The AI answers in a table, and a program builds the brackets | Adopted | Bracket errors disappeared, and the inspection can now also detect words the AI added that are not in the original text |
+| Have the AI write brackets more carefully | Rejected | It would keep entrusting a task that is prone to probabilistic errors to a probabilistic tool |
+| Pass the text in paragraph by paragraph and keep the tree shallow | Partially adopted | Mistakes decreased, but it is not a fundamental solution |
+| The AI answers in a table, and the program builds the brackets | Adopted | Bracket errors disappeared, and the check can now also catch words the AI added that are not in the original text |
 
 ## Norm
 
-- **Anything that can be written as a fixed procedure (assembly, inspection, aggregation) goes to the program; only what can't be (judgments of meaning) goes to the AI.**
-- Check the AI's output with a program before passing it on to the next step.
+- **Whatever can be written as a fixed procedure (assembly, inspection, aggregation) goes to the program; only what cannot be written that way (judgments about meaning) goes to the AI.**
+- Inspect the AI's output with a program before passing it to the next step.
