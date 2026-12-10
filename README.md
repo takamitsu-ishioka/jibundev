@@ -14,6 +14,7 @@
 | `windows/uninstall.cmd` | アンインストーラー |
 | `linux/` | Linux 側の構築・検査スクリプト |
 | `bin/` | 標準の道具（PATH に入る）。一つの道具は一つの仕事だけ。`claude_launch.sh`（Claude Code の起動）、`claude_session_*.sh`（会話の一覧・特定・今日の会話・Markdown への書き出し）、`browser.sh`、`vscode.sh` |
+| `tools/` | 作る側の道具。`jibundev_icon_build.sh`（アイコン）、`glossary_terms_check.sh`（英語版に、対訳表 `docs/glossary.json` で「使わない訳」とした言葉がないかを探す） |
 | `Makefile` | `make build`（構築）と `make check`（検査） |
 | `docs/decisions.md` | 探索の木（採用・棄却・保留とその理由） |
 | `docs/terms.md` | 料金と利用条件。AI が質問に答えるときに読む。インストールの最初の画面はこれを短くしたもの |

@@ -21,7 +21,7 @@ This book puts that philosophy into words meant for humans to read. If the const
 - [Prologue: Why Are There So Many Useless Jobs in the World?](00_introduction.en.md)
 - [Chapter 1: The World You See Is Not Reality Itself](01_world_model.en.md)
 - [Chapter 2: Question the Requirements — Separate Purpose from Means](02_question_requirements.en.md)
-- [Chapter 3: Distribution — Don't Bundle Things Together](03_distributed.en.md)
+- [Chapter 3: Distributed — Don't Bundle](03_distributed.en.md)
 - [Chapter 4: Autonomy — Decide Your Own Affairs Yourself](04_autonomous.en.md)
 - [Chapter 5: Recursion — Don't Solve the Problem Yourself](05_recursive.en.md)
 - [Chapter 6: Parallelism — Don't Wait for What Doesn't Need Waiting](06_parallel.en.md)

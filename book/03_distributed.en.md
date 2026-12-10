@@ -1,6 +1,6 @@
 [日本語](03_distributed.md)
 
-# Chapter 3: Decentralization — Don't Bundle
+# Chapter 3: Distributed — Don't Bundle
 
 **Conclusion: Keep separate things separate. When you're tempted to bundle them for convenience, don't. Instead, write down the steps for combining them.**
 

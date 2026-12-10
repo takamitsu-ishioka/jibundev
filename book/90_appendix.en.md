@@ -6,9 +6,9 @@
 
 The "constitution" that JibunDev's AI reads is in the repository at [constitution/CLAUDE.md](../constitution/CLAUDE.md). It expresses the same philosophy as this book, in words written for an AI to read. If I copied it into this book, the two copies would grow apart, so I have only included a link here.
 
-## B. Case Law
+## B. Precedents
 
-A record of applying the constitution to specific problems is in the [Case Law](../precedents/README.en.md).
+A record of applying the constitution to specific problems is in the [precedents](../precedents/README.en.md).
 
 ## C. DARP — Design Principles for Complex Systems
 
@@ -35,7 +35,7 @@ Form 2: Comparison
 "Do not judge. Compare."
 
 Form 3: Observation  
-"Today's induction over yesterday's deduction." (Variant: "Case law over legal theory.")
+"Today's induction over yesterday's deduction." (Variant: "Precedent over legal theory.")
 
 Form 4: Separation  
 "Don't mix responsibilities." (Variants: "No multiple binding of purposes." "Means depend on ends.")  

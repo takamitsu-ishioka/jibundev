@@ -370,3 +370,4 @@
 - 切り替え: 日本語のサイトのページ（index・入門書）の先頭に [English]、英語版の先頭に [日本語]。AI が読む文書（terms・判例）の日本語版には付けていない（AI の読む中身を変えないため）。
 - 英語版の紹介ページに「JibunDev 本体は今は日本語だけ」と明記した。
 - 未決: 英語の題名（"Executable Philosophy" は訳の結果。山田が決める）。英訳は校閲していない。
+- 同日、用語の表 docs/glossary.json（重要な用語だけ。使う訳と使わない訳）と検査 tools/glossary_terms_check.sh を作った。translate.sh は変えない（訳した後に検査する）。見つかったずれ 2 種類（Decentralization、case law）を直した。使わない訳を見つけたときだけ表に足す。

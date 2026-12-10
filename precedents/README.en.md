@@ -1,6 +1,6 @@
 [日本語](README.md)
 
-# Case Law Collection
+# Precedents
 
 This is a record of applying the constitution to concrete problems. It preserves not only the conclusions but also the process that led to them (candidates, what was adopted or rejected, and why).
 

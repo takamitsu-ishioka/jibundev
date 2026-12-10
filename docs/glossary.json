@@ -1,0 +1,14 @@
+{
+  "_about": "英語版（*.en.md）の重要な用語だけの対訳表。en が使う訳、avoid が使わない訳。tools/glossary_terms_check.sh が avoid を探す。使わない訳を見つけたときだけ足す",
+  "憲法": {"en": "constitution", "avoid": []},
+  "判例": {"en": "precedent", "avoid": ["case law"]},
+  "分散": {"en": "Distributed", "avoid": ["Decentralization", "Decentralized"]},
+  "自律": {"en": "Autonomous", "avoid": []},
+  "再帰": {"en": "Recursive", "avoid": []},
+  "並列": {"en": "Parallel", "avoid": []},
+  "一次情報": {"en": "primary information", "avoid": ["primary data"]},
+  "二次情報": {"en": "secondary information", "avoid": ["secondary data"]},
+  "世界モデル": {"en": "world model", "avoid": []},
+  "束ねるな": {"en": "Don't bundle", "avoid": []},
+  "愚行権": {"en": "right to folly", "avoid": []}
+}
