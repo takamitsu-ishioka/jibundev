@@ -23,6 +23,7 @@ JibunDev は、私の作業環境と考え方を、AI ごと配れる形にし�
 - X（Twitter）: [@kisaburo_y](https://twitter.com/kisaburo_y)
 - note: [https://note.com/kisaburo_y](https://note.com/kisaburo_y)
 - 詳しい経歴: [https://www.starship.jp/](https://www.starship.jp/)
+- サービスメニュー・プロフィール: [こちら](services.html)
 
 ## 作者から一言
 
