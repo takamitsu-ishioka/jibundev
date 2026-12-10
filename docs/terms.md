@@ -21,7 +21,7 @@
 
 ## 危険について
 
-- JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。
+- 作者（山田喜三郎）の言葉:「JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。」
 - 主な理由（2026-12-10 時点で分かっているもの）
   - JibunDev の中の AI は、許可を求めずに作業を進める設定（Claude Code の auto mode）で動きます。AI は Windows 側のファイル（`/mnt/c` の下）も読み書きできます。
   - JibunDev は、Windows の中で Linux を動かす機能（WSL）を使います。同じ PC のほかの Linux の環境と、中心部分を共有しています。実際に、JibunDev の更新が、同じ PC の別の Linux の環境から Windows のプログラムを動かせなくしたことがあります（今は、自動更新を止め、更新のあとで確かめる道具を入れています）。

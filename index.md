@@ -33,7 +33,7 @@ JibunDev との共同開発は、例えるなら Zorac との共同開発と同�
 ## 始める
 
 - **ダウンロード**: [最新版のインストーラー（install.cmd）](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
-- **JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。**
+- 作者の言葉: **「JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。」**
 - 必要なもの（ダウンロードの前に確かめてください）
   - **Windows 11**、または **Windows 10 バージョン 2004（ビルド 19041）以降**。Windows 7・8 では動きません
     - 版の確かめ方: キーボードで Windows キーと R を押し、`winver` と打って Enter
