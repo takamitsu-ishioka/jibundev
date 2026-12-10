@@ -1,0 +1,11 @@
+<!-- JibunDev: ページの中のリンクは別タブで開く（ページ内の見出しへの移動とメールは除く） -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h.charAt(0) === '#' || h.indexOf('mailto:') === 0) return;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+});
+</script>
