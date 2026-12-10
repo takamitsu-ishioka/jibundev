@@ -14,9 +14,9 @@ You don't need to be able to write programs. Rather than giving the AI orders, j
 
 ## About the Creator
 
-**Kisaburo Yamada (real name: Takamitsu Ishioka)**. A programmer born in 1957.
-He started out in machine translation research and development and has been making software for more than 40 years.
-His Windows email client "Denshin Hachigo" won a prize at the 5th Freeware Grand Prize.
+**Kisaburo Yamada (real name: Takamitsu Ishioka)**. I am a programmer, born in 1957.
+I started out in machine translation research and development, and I have been making software for more than 40 years.
+My Windows email client "Denshin Hachigo" won an award at the 5th Free Software Grand Prize (フリーソフトウェア大賞) in Japan.
 JibunDev packages my working environment and way of thinking in a form that can be distributed together with the AI.
 
 - Contact: [y.kisaburo@gmail.com](mailto:y.kisaburo@gmail.com)
