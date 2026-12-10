@@ -12,13 +12,13 @@ The first edition of this book was also written by an AI (Claude). That, too, is
 
 Thank you.
 
-And to my teachers.
+And to those I learned from.
 
-- **Professor John McCarthy**. He coined the term "artificial intelligence" and created Lisp. This book can call AI a "non-biological intelligence" because that term has grown over 70 years (Chapter 8).
-- **Professor Douglas McIlroy**. He invented the UNIX pipe and summed up the philosophy as "Write programs that do one thing and do it well. Write programs to work together." This book's "build small, combine small" is a paraphrase of that (Chapter 3).
-- **Professor Ken Thompson and Professor Dennis Ritchie**. They created UNIX. Their way of building tools that treat the user as a capable adult is the very foundation of JibunDev (Chapters 3 and 4).
-- **Professor Isaac Asimov**. He wrote the "Three Laws of Robotics." The "Ethics" in JibunDev's constitution is based on these Three Laws (Chapter 4).
-- **Professor James P. Hogan**. In the *Giants* series (*Inherit the Stars* and its sequels), he portrayed the artificial intelligence Zorac. It was thanks to Zorac that I could imagine AI not as a tool but as an intellectual partner (Chapter 8).
+- **John McCarthy**. He coined the term "artificial intelligence" and created Lisp. This book can call AI a "non-biological intelligence" because that term has grown over 70 years (Chapter 8).
+- **Douglas McIlroy**. He invented the UNIX pipe and summed up the philosophy as "Write programs that do one thing and do it well. Write programs to work together." This book's "build small, combine small" is a paraphrase of that (Chapter 3).
+- **Ken Thompson and Dennis Ritchie**. They created UNIX. Their way of building tools that treat the user as a capable adult is the very foundation of JibunDev (Chapters 3 and 4).
+- **Isaac Asimov**. He wrote the "Three Laws of Robotics." The "Ethics" in JibunDev's constitution is based on these Three Laws (Chapter 4).
+- **James P. Hogan**. In the *Giants* series (*Inherit the Stars* and its sequels), he portrayed the artificial intelligence Zorac. It was thanks to Zorac that I could imagine AI not as a tool but as an intellectual partner (Chapter 8).
 
 Thank you very much.
 
