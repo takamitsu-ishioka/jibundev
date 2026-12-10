@@ -4,7 +4,7 @@
 
 著: 山田喜三郎（石岡隆光）
 
-> この版は、AI（Claude）が作者の憲法・判例・記事をもとに一気に書き上げた**校閲前の版**です。作者が公開してから校閲します。間違いや分かりにくいところがあれば、[掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)で教えてください。
+> この版は、AI（Claude）が作者の憲法・判例・記事をもとに一気に書き上げた**校閲前の版**です。間違いや分かりにくいところがあれば、[掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)で教えてください。
 
 ## この本について
 
