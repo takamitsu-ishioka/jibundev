@@ -1,58 +1,58 @@
 [日本語](10_make_your_tools.md)
 
-# Chapter 10: Build Your Own Tools
+# Chapter 10: Make Your Own Tools
 
-**Conclusion: The best programs are written by the people who have the problem, for themselves. Until now, many people couldn't write them. Thanks to AI, now they can.**
+**Conclusion: The best person to write a program is the one who has the problem, writing it for themselves. In the past, many people couldn't write one. Thanks to AI, now you can.**
 
-## You aren't "using" your computer. You're being "used" by it.
+## You aren't "using" your computer. It is "using" you.
 
-Off-the-shelf apps are made by someone imagining how "most people will probably use this." Your work differs from that imagination somewhere. Where it differs, you fill the gap by bending the way you work to fit the app.
+Off-the-shelf apps are built by someone imagining, "Most people will probably use it like this." Your work differs from that imagination somewhere. In the places where it differs, you are the one filling the gap by bending the way you work to fit the app.
 
-That isn't using a computer. It's being used by one.
+That means you aren't using the computer; the computer is using you.
 
-## Business experts write their own programs
+## Business experts write it themselves
 
 The person who knows a job best is the person who does it. Until now, that person explained the job to a programmer, and the programmer built the tool.
 
-That handoff of explanation is a big step down (Chapter 1). What couldn't be put into words, and what was misunderstood, turn directly into bugs.
+That handoff of explanations is a big step up in difficulty (Chapter 1). Whatever couldn't be put into words, and whatever was misunderstood, turns directly into bugs.
 
-If the person can build it themselves, that step disappears. AI is a skilled partner that writes the program for someone who can't. All you have to do is say "what's troubling me," use what comes out, and say "this part is wrong."
+If the person themselves can build it, that gap disappears. AI is a skilled partner that writes the code on behalf of someone who can't program. All they have to do is talk about "what's giving them trouble," then use what comes out and say, "this part is wrong."
 
 ## Don't document knowledge. Make knowledge executable.
 
-Even if you write how you work into a procedure manual, it's useless if no one reads it. Even if it's read, a human has to carry it out by hand every time.
+Even if you write how to do the work in a procedure document, it's useless if no one reads it. Even if it is read, a person will have to carry it out by hand every time.
 
-Instead, turn the procedure directly into a program that runs. A program is both the manual and the worker.
+Instead, turn the procedure straight into a program that runs. The program is both the procedure document and the worker.
 
-The JibunDev constitution is built on the same idea. The author's 40 years of thinking is not only a book for humans to read (this book), but is also written as a "constitution" for AI to read and carry out. Knowledge has changed from something you read into something that runs.
+JibunDev's constitution is built on the same idea. I wrote the author's 40 years of thinking not only as a book for people to read (this book), but also as a "constitution" for an AI to read and carry out. Knowledge went from something you read to something that runs.
 
-## The author's case
+## In the author's case
 
-The author built the email client he wanted himself. That was "Denshin Hachigo," which won a prize at the 5th Free Software Grand Prize. For over 40 years, he has kept building his own work tools as well.
+The author built the email client they wanted for themselves. That software is "Denshin Hachigo," which won a prize at the 5th Free Software Grand Prix. For more than 40 years, they have also kept making their own tools for work.
 
-JibunDev is also the author's own working environment and way of thinking, packaged in a form that can be handed out, AI included.
+JibunDev is also something the author made by turning their own work environment and way of thinking into a form that can be distributed, AI included.
 
-## How to start with JibunDev
+## Getting Started with JibunDev
 
-1. Tell the AI about your trouble just as it is (consultation rather than instructions, and a description of the problem rather than consultation).
-2. The AI confirms the purpose and builds a small tool.
-3. Try it, and tell it what's different.
-4. The tool stays as files in your folder, along with a history of changes.
+1. Tell the AI what is troubling you, just as it is (rather than giving instructions, consult the AI; rather than consulting it, explain what's troubling you).
+2. The AI confirms your goal and builds a small tool.
+3. Try it out, then tell the AI what's different from what you wanted.
+4. The tools stay in your folder as files, and the history of changes is kept too.
 
 You don't need to build a big app. Start with a tool that removes one small daily inconvenience.
 
 ---
 
-**In the constitution**: Article 1 (Doubt the request, and look for the purpose), Article 5 (Build small, and combine small things)
+**In the Constitution**: Article 1 (Question the request, find the purpose), Article 5 (Build small, combine small)
 
-## Read more (the author's note articles)
+## Further reading (the author's articles on note, in Japanese)
 
-- [プログラムはユーザーが書くものである](https://note.com/kisaburo_y/n/n665731457a51)
-- [DARP 応用編3 - プログラムはユーザーが自分のために書くべきもの](https://note.com/kisaburo_y/n/nf08ce3351cbf)
-- [プログラムは、業務玄人が自分で書く](https://note.com/kisaburo_y/n/n95e983de323f)
-- [アプリはユーザーが作る時代へ——家電量販店のラジオで聞いたソフトウェア開発の未来](https://note.com/kisaburo_y/n/ndb6a502798d6)
-- [四方千両得 - 改善要望書を書く人に、開発環境を渡してみる](https://note.com/kisaburo_y/n/n512dcc1b1600)
-- [あなたはコンピューターを「使っ」ていない。「使われ」ている。](https://note.com/kisaburo_y/n/nd4542a4a1c7e)
-- [業務システムは、もう作るな（笑）](https://note.com/kisaburo_y/n/nf67cb6d4fc62)
-- [知識を文書化するな💢 知識を実行可能にせよ💢](https://note.com/kisaburo_y/n/nb295a69db258)
-- [哲学をコードとして再利用する](https://note.com/kisaburo_y/n/n7ca885e74a20)
+- [Programs are written by users](https://note.com/kisaburo_y/n/n665731457a51)
+- [DARP Advanced Part 3 - Programs should be written by users for themselves](https://note.com/kisaburo_y/n/nf08ce3351cbf)
+- [Programs should be written by the business experts themselves](https://note.com/kisaburo_y/n/n95e983de323f)
+- [The age of users building their own apps: the future of software development I heard on the radio at an electronics retailer](https://note.com/kisaburo_y/n/ndb6a502798d6)
+- [Shihō Senryō-toku: Handing a Development Environment to the Person Who Writes Improvement Requests](https://note.com/kisaburo_y/n/n512dcc1b1600)
+- [You aren't "using" your computer. You're being "used" by it.](https://note.com/kisaburo_y/n/nd4542a4a1c7e)
+- [Stop building business systems already (lol)](https://note.com/kisaburo_y/n/nf67cb6d4fc62)
+- [Stop documenting knowledge 💢 Make knowledge executable 💢](https://note.com/kisaburo_y/n/nb295a69db258)
+- [Reusing Philosophy as Code](https://note.com/kisaburo_y/n/n7ca885e74a20)

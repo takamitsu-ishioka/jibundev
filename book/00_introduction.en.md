@@ -1,78 +1,78 @@
 [日本語](00_introduction.md)
 
-# Prologue: Why Are There So Many Wasteful Jobs in the World?
+# Prologue: Why Are There So Many Pointless Jobs in the World?
 
-**Conclusion: Most wasteful work arises because, instead of doing the work of "building a system," people keep moving their hands by hand every single time.**
+**Conclusion: Many pointless jobs arise because people keep doing things by hand every time, instead of doing the work of "building a system."**
 
-## Work Means Building Systems That Reduce Work
+## Work means building a system that reduces work.
 
-Suppose there is a person at a small shop who re-enters reservations taken by phone into Excel every night.
+Suppose there is a person at a small shop who retypes the reservations taken by phone into Excel every night.
 
-If you take this person's problem to be "re-entering is slow," the answer becomes "typing practice" or "tools that speed up input."
-But what you really want to get rid of may be the "re-entering" itself. If reservations are taken through an input form from the start, the re-entering disappears.
+If you take this person's trouble to be "retyping is slow," the answer becomes "keyboard practice" or "a tool that speeds up typing."
+But what they really want to get rid of may be the "retyping" itself. If reservations are taken through an input form from the start, the retyping disappears.
 
-| Way of seeing it | Answer | Amount of work |
+| Perspective | Answer | Amount of work |
 |---|---|---|
-| Make re-entering faster | Practice, input assistance | Decreases a little |
-| Eliminate re-entering | Receive reservations as data from the start | Disappears |
+| Speed up retyping | Practice and input assistance | Reduced slightly |
+| Eliminate retyping | Receive reservations as data from the start | Disappears |
 
-In this book, "work" means the latter. **Work means building systems that reduce work.** When you notice you are repeating the same task, that is your cue to build a system.
+The "work" in this book means the latter. **Work means building a system that reduces work.** When you notice you're repeating the same task, that's your cue to build a system.
 
-## Don't Make Things Convenient. Eliminate Inconvenience.
+## Don't make things convenient. Eliminate inconveniences.
 
-Adding "convenient features" usually makes a system more complex. As it becomes more complex, the joints between parts increase. Bugs sprout at those joints (Chapter 1).
+Adding "convenient features" usually makes a system more complicated. The more complicated it gets, the more joints there are between parts. Defects spring up at those joints (Chapter 1).
 
-So the first question to ask is not "What should we add to make it convenient?" but "What is the source of the inconvenience, and can we eliminate it?"
+So the first question to ask is not "What can we add to make this convenient?" but "What is the source of the inconvenience, and can we get rid of it?"
 
-## Externalizing Computational Cost: Covering the Protector's Convenience with the User's Labor
+## Externalizing computational cost: filling the convenience of the protector with the labor of the user
 
-Even while I was writing this book, something like this happened.
+While I was writing this book, something like this happened.
 
-The author publishes conversations with an AI (ChatGPT) and turns them into articles. However, only the images the AI drew during the conversations cannot be extracted by machine. This is because the service uniformly prohibits extraction by machines. As a result, the author saves the images by hand, one at a time.
+The author publishes conversations with an AI (ChatGPT) and turns them into articles. However, the images the AI drew during those conversations are the one thing that can't be extracted by machine. The service blanket-prohibits extraction by machine. As a result, the author saves the images by hand, one at a time.
 
-The dialogue between the author and ChatGPT organized this in the language of sets.
+I organized the conversation between the author and ChatGPT using the language of sets.
 
 - A: Harmful extraction
-- B: Extraction by machine
+- B: Mechanical extraction
 
-What they want to protect against is A. But because A is hard to identify, they prohibit B wholesale. Then the work for the part that is included in B but is not A (for example, the author using his own conversations himself) is pushed onto the user as manual labor.
+What you want to protect is A. But because A is hard to tell apart, B is banned wholesale. As a result, the work for the parts that fall under B but are not A (such as an author using their own conversations) gets pushed onto users as manual human labor.
 
-> **Don't fill the error caused by set approximation with the user's labor.**
+> **Do not fill the error caused by approximating a set with the labor of users.**
 
-This manual labor does not appear in the service's books. So no force arises to eliminate it. Most of the wasteful work in the world takes this form.
+This manual work does not appear in the service's books. So there is no force pushing to eliminate it. Many of the pointless jobs in the world take this form.
 
 ## How to Use This Book
 
-- You may read from any chapter.
-- You may start using JibunDev without reading it. The AI inside JibunDev has already read the same way of thinking (the Constitution) as this book. If you talk about what troubles you, the way of thinking will come to you.
-- At the end of each chapter, I have added the corresponding **Constitution articles** and **precedents**, as well as the **author's articles** for those who want to read more.
+- You can start reading from any chapter.
+- You can start using JibunDev without reading this book. The AI inside JibunDev has already read the same way of thinking (the constitution) that this book is based on. If you tell it what's troubling you, that way of thinking will come to you.
+- At the end of each chapter, I've added the corresponding **constitutional article**, **court precedents**, and **the author's articles** for those who want to read more.
 
-This book is an entrance for humans to read. The entrance for AI to read the same philosophy is the "Constitution." The two write the same thing in different words.
+This book is an entry point for humans to read. The "Constitution" is an entry point to the same philosophy, made for AI to read. The two write the same thing in different words.
 
-## ⚠️ Warning: JibunDev Has the "Freedom to Break Things"
+## ⚠️ Warning: JibunDev gives you the "freedom to break things"
 
-The AI inside JibunDev creates and changes files together with you, inside your PC. Things may not always go well.
+The AI in JibunDev creates and changes files together with you, right on your PC. Sometimes things don't go well.
 
-- Words from the author (Kisaburo Yamada): **"JibunDev is about as dangerous as Windows Update. If you are worried, please install it on a dedicated PC."**
-- If it breaks, try fixing it. Fixing it is one of the best ways to learn.
-- If you can no longer fix it, uninstall and reinstall. Note, however, that reinstalling only restores what is inside JibunDev.
+- A word from the author (Kisaburo Yamada): **"JibunDev is about as dangerous as Windows Update. If you're worried, install it on a dedicated PC."**
+- If it breaks, try fixing it. Fixing things is one of the best ways to learn.
+- If you can't fix it, uninstall and reinstall it. Note, though, that reinstalling only restores what's inside JibunDev.
 
-| Where it broke | Does reinstalling restore it? |
+| Where it broke | Whether reinstalling restores it |
 |---|---|
-| Inside JibunDev (settings, tools) | Yes. However, files you created inside JibunDev will also be erased, so copy anything you want to keep somewhere else first |
-| Windows-side files that the AI changed outside JibunDev | No |
-| Effects on other Linux environments (WSL) on the same PC | No (this actually happened on 2026-12-10) |
+| Inside JibunDev (settings, tools) | Restored. However, files you created inside JibunDev will also be deleted, so copy anything you want to keep to another location first. |
+| Windows-side files that the AI changed outside JibunDev | They cannot be restored |
+| Impact on other Linux environments (WSL) on the same PC | They cannot be restored (it actually happened on 2026-12-10) |
 
-So if the AI tries to change a file outside JibunDev, take a breath before giving permission.
+So if the AI tries to change files outside JibunDev, take a breath before you give it permission.
 
 ---
 
-## Read More (the Author's note Articles)
+## Further reading (the author's articles on note, in Japanese)
 
-- [Work Means Building Systems That Reduce Work](https://note.com/kisaburo_y/n/na0425827d8a5)
-- [Before Making Work Faster, Reduce Work 💢](https://note.com/kisaburo_y/n/n17e2f1bb1c4d)
-- [Don't Make Things Convenient 💢 Eliminate Inconvenience 💢: The Absurdity of Supporting Work That Shouldn't Exist in the First Place](https://note.com/kisaburo_y/n/n5ecfa80b1dbf)
-- [What Did Microsoft Take from Humanity? The Negative Externalities of an IT Industry That Forces Users into Trial and Error, as Seen from ChatGPT's Voice Settings](https://note.com/kisaburo_y/n/na3ca377ffe84)
-- [Don't Regulate Negative Externalities. Put Them on the Market.](https://note.com/kisaburo_y/n/n68fc583d9acb)
-- [AI Is a "Brain Training Machine"](https://note.com/kisaburo_y/n/n7bf8e1ede970)
+- [Work is about creating mechanisms that reduce work.](https://note.com/kisaburo_y/n/na0425827d8a5)
+- [Before you speed up your work, cut your work down 💢](https://note.com/kisaburo_y/n/n17e2f1bb1c4d)
+- [Don't make it convenient 💢 Eliminate the inconvenience 💢——The absurdity of supporting work that shouldn't need to exist in the first place](https://note.com/kisaburo_y/n/n5ecfa80b1dbf)
+- [What did Microsoft take from humanity? The negative externalities of an IT industry that forces users into trial and error, as seen through ChatGPT's voice settings](https://note.com/kisaburo_y/n/na3ca377ffe84)
+- [Don't regulate negative externalities. Put them on the market.](https://note.com/kisaburo_y/n/n68fc583d9acb)
+- [AI is a "brain gym machine"](https://note.com/kisaburo_y/n/n7bf8e1ede970)
 - [Humans! Master the "Distributed Autonomous Recursive Parallel Fist"!](https://note.com/kisaburo_y/n/ne578670f3782)

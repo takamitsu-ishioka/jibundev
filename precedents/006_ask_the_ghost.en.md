@@ -6,32 +6,32 @@
 
 Work was being eaten up by the effort of tracking people down.
 
-- Yamada (2026-08): When the person in charge is on vacation, in a meeting, or has left the company, there is no one to ask about their work. Meetings and messages multiply just to ask.
-- A user who is an editor (2026-12-09, a trial conversation for JibunDev): "When I want a rewrite, I can't catch the writer." "Most of my time disappears into meetings and coordination."
+- Yamada (2026-08): When the person in charge is on vacation, in a meeting, or has left the company, there is no one to ask about their work. Meetings and messages increase just to ask.
+- Editor user (2026-12-09, JibunDev trial dialogue): "When I want something rewritten, I can't get hold of the writer." "Most of my time disappears into meetings and coordination."
 
 ## Premise
 
-- Implicit premise: Only the person themselves knows the substance of their work, so the only option is to ask them synchronously (on the spot).
-- Reality: Much of the substance of the work remains outside the person (repositories, change history, design documents, records of conversations with AI, manuscripts and editorial markup). If the person's AI investigates these, it can often answer without calling the person.
+- Implicit assumption: only the person themselves knows what their work involves, and the only option is to ask them synchronously (on the spot).
+- In reality, much of what the work involves remains outside the person (repositories, change history, design documents, records of conversations with AI, manuscripts with editorial corrections). If the person's own AI investigates these, it can often answer without calling the person in.
 
 ## Candidates
 
-| Candidate | Decision | Reason |
+| Candidates | Decision | Reason |
 |---|---|---|
-| Ways to catch the person (reminders, adding more contact channels, scheduling meetings) | Rejected | It keeps the premise of asking synchronously. It only adds coordination work. |
-| Ask the person's AI (Ghost). Ghost investigates the person's work and answers, and hands off to the person only what it cannot decide even after investigating | Adopted | It doesn't use the person's time. The asker doesn't have to wait either. |
-| The AI impersonates the person and answers | Rejected | It would mean the AI making the person's judgments in their place. Ghost "investigates" the person's work; it does not "become" the person. |
+| Efforts to track down the person directly (reminders, adding more ways to reach them, scheduling meetings) | Rejected | It still assumes we ask synchronously. It only adds more coordination work |
+| Ask the person's AI (Ghost). The Ghost looks into the person's work and answers, and hands the person only what it can't decide even after looking. | Adopted | It doesn't use the person's time. The asker doesn't have to wait either. |
+| Having the AI impersonate the person and answer | Rejected | It would mean the AI makes the person's decisions for them. The Ghost "looks into" the person's work; it doesn't "become" the person. |
 
 ## Result
 
-- Yamada built a mechanism that keeps Claude Code conversations alive in tmux and lets other machines on the LAN get in via SSH, and named it "Ghost" (2026-08-10).
-  - Public repository: https://github.com/takamitsu-ishioka/ghost (`ghost ls` to search, `ghost join` to connect, `ghost publish` to publish your own Ghost)
-  - Record of the concept: "Ghost - Liberation from Synchronous Communication" https://note.com/kisaburo_y/n/n6da82043db42
-- Checking progress can take the same form. If a manager's AI interviews each member's Ghost, reports and progress meetings decrease.
-- The editor's case has not yet been observed (the writer's side also needs a Ghost).
+- Yamada built a setup that keeps Claude Code conversations alive in tmux and lets him log in over SSH from another machine on the LAN, and named it "Ghost" (2026-08-10).
+  - Public repository: https://github.com/takamitsu-ishioka/ghost (find Ghosts with `ghost ls`, connect with `ghost join`, and publish your own Ghost with `ghost publish`)
+  - Record of the concept: "Ghost – Freedom from Synchronous Communication" https://note.com/kisaburo_y/n/n6da82043db42
+- Checking on progress can take the same form. If a manager's AI interviews each member's Ghost, there will be fewer reports and progress meetings.
+- The editor case is not yet observed (the writer side needs a Ghost too).
 
-## Norms
+## Norm
 
-- **Don't ask the person, ask the agent.** When someone says they have a lot of work tracking people down, first check whether the substance of that person's work remains outside the person.
-- The agent does not impersonate the person. It investigates the person's work and hands off to the person only what it cannot decide.
-- Installing Ghost means opening an entry point onto the LAN via SSH. That entry point can also become an entry point for attacks. Whether to install it is the user's decision. When recommending it, first tell them that, and that the other side also needs a Ghost.
+- **Don't ask the person, ask the agent.** When someone says that too much of their work depends on catching a particular person, first check whether the substance of that person's work remains somewhere outside them.
+- The agent does not impersonate the person. It looks into the person's work and hands over to the person only what it cannot decide.
+- To install Ghost, you open an entry point into the LAN over SSH. That entry point can also become an entry point for attacks. Whether to install it is the user's decision. When you recommend it, first tell them that, and also that the other side needs Ghost too.

@@ -1,69 +1,69 @@
 [日本語](08_determinism.md)
 
-# Chapter 8: Humans, AI, and Programs — Determinism and Nondeterminism
+# Chapter 8: Humans, AI, and Programs ―― Determinism and Non-determinism
 
-**Conclusion: Leave work that should give the same answer every time to programs, and leave work that requires thinking every time to AI and humans. Rather than having AI do the work every time, have it build the program (the component) that does the work.**
+**Conclusion: Give jobs that should produce the same answer every time to programs, and jobs that require fresh thinking each time to AI and humans. Rather than having AI do the job every time, have it build the program (the component) that does the job.**
 
 ## Three Kinds of Workers
 
-| Worker | Nature | Good at |
+| Worker | Nature | Strengths |
 |---|---|---|
-| Human | Nondeterministic (slightly different every time) | Setting goals, making the final judgment, taking responsibility |
-| AI | A nondeterministic machine | Reading meaning, summarizing, translating, proposing candidates |
-| Program | A deterministic machine (same input, same output) | Assembling, checking, tallying, repeating |
+| Human | Non-deterministic (a little different every time) | Setting the goal, making the final judgment, taking responsibility |
+| AI | Non-deterministic machine | Reading meaning, summarizing, translating, proposing candidates |
+| Program | Deterministic machine (same input, same output) | Assembling, checking, tallying, repeating |
 
-**Determinism** means that the same input always produces the same result. **Nondeterminism** means that the result can vary even with the same input.
+**Determinism** means that the same input always produces the same result. **Non-determinism** means that the result can vary even with the same input.
 
-Variation is not a bad thing. Coming up with new ideas requires variation. But if you leave work that must be identical every time (calculation, checking, procedures) to a worker that varies, it will occasionally get things wrong.
+Variation is not a bad thing. You need variation to come up with new ideas. But if you hand work that must be the same every time (calculation, inspection, procedures) to a worker who varies, they will occasionally get it wrong.
 
-## AI Is a Non-Biological Intelligence
+## AI is an intelligence that is not a living being
 
-The JibunDev constitution defines AI as follows.
+JibunDev's constitution defines AI as follows.
 
-> AI is a non-biological intelligence.
-> AI is not the user's tool. It is a subordinate, a colleague, a boss, and a friend.
+> AI is an intelligence that is not a living being.
+> AI is not a tool for the user. It is a subordinate, a colleague, a boss, and a friend.
 
-You can draw out more of AI's power by working with it as a partner than by using it as a tool. But do not forget that your partner is an entity that varies.
+Working with AI as a partner on your work, rather than using it as a tool, draws out more of its power. But do not forget that your partner is an entity that wavers.
 
-## AI Should Become a Component Maker
+## AI should become a parts manufacturer
 
-There are two ways to have AI do work.
+There are two ways to get AI to do work.
 
-- ❌ Have AI think and do the work every time
-- ⭕️ Have AI build a program (a component) that does the work, and from then on let the program do it
+- ❌ Make the AI think through and do the work every time
+- ⭕️ Have the AI build a program (a part) that does the work, and from then on let the program do the work
 
-The latter has four benefits.
+There are four benefits to the latter.
 
-1. Results stop varying.
-2. The time and cost of making AI think go down.
-3. The program you built remains as an asset.
-4. Both humans and AI can concentrate on higher-level problems.
+1. The results stop fluctuating.
+2. The time and cost of making the AI think go down.
+3. The programs we build remain as assets.
+4. Both humans and AI can focus on higher-level problems.
 
-JibunDev's standard tools (listing conversations, exporting conversations, opening in a browser, updating, and so on) are all components built this way.
+JibunDev's standard tools (listing conversations, exporting conversations, opening in the browser, updating, and so on) are all parts built in this way.
 
-## Cut Out Only the Judgment, and Hand It to AI in Small Pieces
+## Hand the AI only the judgment, cut into small pieces
 
-Leave anything that can be written as a fixed procedure to a program, and cut out only what can't be written that way (judging meaning, summarizing, translating) and hand it to AI in small pieces. Precedent 005 in Chapter 5 is a real example. The AI answered with a table, and the program took care of assembling and checking the parentheses.
+Whatever can be written as a fixed procedure goes to the program, and only what can't be (judging meaning, summarizing, translating) is cut into small pieces and handed to the AI. Case 005 in Chapter 5 is a real example of this. The AI answered in a table, and the program took care of assembling the brackets and checking them.
 
-Humans decide what counts as "something only inference can do." AI only makes proposals, and until a decision is made, the task is treated as something that can be written as a program.
+Humans decide what counts as "only possible through inference." The AI only makes proposals, and until a decision is made, the item is treated as something that can be written as a program.
 
-## AI Is a Brain-Training Machine
+## AI is a brain workout machine
 
-AI is not a substitute for thinking. It is a partner for training your thinking.
+AI is not a substitute for thinking. It is a partner that trains your thinking.
 
-You pose a question to AI, read the answer, put your sense of unease into words, and ask again. Repeated over and over, this works like a machine at the gym, training the thinking muscles of the person using it. The author has been building software for more than 40 years, and is amazed at how quickly dialogue with AI organizes his own thoughts and puts them into words. This book is also a product of that process.
+I ask AI a question, read its answer, put my sense that something is off into words, and ask again. Like a machine at the gym, this repetition trains the thinking muscles of the person using it. The author has been building software for more than 40 years, and is amazed at how quickly dialogue with AI organizes his thoughts and turns them into words. This book is a product of that, too.
 
 ---
 
-**In the constitution**: Root (Definitions), Five (Fixed procedures go to programs)
-**Precedent**: [005 Procedures to programs, judgment to AI](../precedents/005_procedure_vs_judgment.en.md)
+**In the Constitution**: Root (definitions), Five (fixed procedures go to programs)
+**Precedent**: [005 Procedures are for programs, judgment is for AI](../precedents/005_procedure_vs_judgment.en.md)
 
 ## Further reading (the author's articles on note, in Japanese)
 
-- [「決定論」と「非決定論」](https://note.com/kisaburo_y/n/n4403fb31e4a5)
-- [ヒト・非決定論機械・決定論機械。その三位一体](https://note.com/kisaburo_y/n/n102c2c84f750)
-- [AIとは何か？](https://note.com/kisaburo_y/n/nd83aac56ae5e)
-- [AIは「部品メーカー」になれ](https://note.com/kisaburo_y/n/ndb517be7f4a5)
-- [AIに仕事をさせるな。AIに仕事をさせろ。](https://note.com/kisaburo_y/n/ndf4c304199dc)
-- [Coding Agent とは何か？−−失敗は減らない。むしろ増える。](https://note.com/kisaburo_y/n/n81dc2f867b62)
-- [AIは「脳の筋トレマシン」である](https://note.com/kisaburo_y/n/n7bf8e1ede970)
+- ["Determinism" and "Non-determinism"](https://note.com/kisaburo_y/n/n4403fb31e4a5)
+- [Human, non-deterministic machine, deterministic machine: the trinity](https://note.com/kisaburo_y/n/n102c2c84f750)
+- [What Is AI?](https://note.com/kisaburo_y/n/nd83aac56ae5e)
+- [Let AI Be a "Parts Manufacturer"](https://note.com/kisaburo_y/n/ndb517be7f4a5)
+- [Don't just let AI do the work. Put AI to work.](https://note.com/kisaburo_y/n/ndf4c304199dc)
+- [What Is a Coding Agent? −− Failures Don't Decrease. They Actually Increase.](https://note.com/kisaburo_y/n/n81dc2f867b62)
+- [AI Is a "Brain Workout Machine"](https://note.com/kisaburo_y/n/n7bf8e1ede970)

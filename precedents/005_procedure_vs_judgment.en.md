@@ -1,20 +1,20 @@
 [日本語](005_procedure_vs_judgment.md)
 
-# Precedent 005: Procedures Go to Programs, Judgment Goes to AI
+# Precedent 005: Procedures Belong to Programs, Judgment Belongs to AI
 
 ## Problem
 
-We built a tool that breaks text down into a tree of logic. When we gave a long document to an AI, it got the parentheses wrong, and the resulting tree was broken.
+I built a tool that breaks text down into a logic tree. When I gave it a long document, the AI got the bracket matching wrong and produced a broken tree.
 
 ## Candidates
 
-| Candidate | Decision | Reason |
+| Candidates | Judgment | Reason |
 |---|---|---|
-| Have the AI write parentheses more carefully | Rejected | We would keep entrusting work that it gets wrong by chance to a tool that works by chance |
-| Pass it one paragraph at a time and make the tree shallower | Adopted (in part) | Mistakes decreased, but it is not a fundamental solution |
-| The AI answers in a table, and a program builds the parentheses | Adopted | Parenthesis errors disappeared, and checks could also catch cases where the AI added words that were not in the original text |
+| Have the AI write parentheses more carefully | Rejected | We would keep entrusting a task that is done wrongly at random to a probabilistic tool |
+| Pass it paragraph by paragraph and make the tree shallower | Adopted (partially) | Mistakes decreased, but it is not a fundamental solution |
+| The AI answers in a table, and a program builds the brackets | Adopted | Bracket errors disappeared, and the inspection can now also detect words the AI added that are not in the original text |
 
-## Norms
+## Norm
 
-- **Whatever can be written as a fixed procedure (assembly, checking, tallying) goes to the program; only what cannot (judgment of meaning) goes to the AI.**
+- **Anything that can be written as a fixed procedure (assembly, inspection, aggregation) goes to the program; only what can't be (judgments of meaning) goes to the AI.**
 - Check the AI's output with a program before passing it on to the next step.

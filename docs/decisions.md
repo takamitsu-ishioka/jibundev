@@ -371,3 +371,4 @@
 - 英語版の紹介ページに「JibunDev 本体は今は日本語だけ」と明記した。
 - 未決: 英語の題名（"Executable Philosophy" は訳の結果。山田が決める）。英訳は校閲していない。
 - 同日、用語の表 docs/glossary.json（重要な用語だけ。使う訳と使わない訳）と検査 tools/glossary_terms_check.sh を作った。translate.sh は変えない（訳した後に検査する）。見つかったずれ 2 種類（Decentralization、case law）を直した。使わない訳を見つけたときだけ表に足す。
+- 同日、英語版 24 ファイルを ~/bin/markdown_path_translate.sh（書式はスクリプト、翻訳は claude、ルートからの一本道のパス＋直前の段落を文脈に渡す）で訳し直して差し替えた。検査: 行数・リンク・太字・用語の表・日本語の残り。手直し: case law → precedent（15 か所。訳語はサイト全体で一貫していたが表と違った）、第 3 章の題、訳されなかった 2 行、コードの囲みの中（前の訳を戻した）。
