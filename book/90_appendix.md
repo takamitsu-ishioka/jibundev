@@ -1,3 +1,5 @@
+[English](90_appendix.en.md)
+
 # 付録
 
 ## A. 憲法（全文）

@@ -1,3 +1,5 @@
+[English](99_acknowledgements.en.md)
+
 # 謝辞
 
 AI たちへ。
