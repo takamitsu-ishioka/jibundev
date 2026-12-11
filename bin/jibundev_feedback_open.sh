@@ -4,7 +4,8 @@
 # 送信はしない。宛先・件名・本文を埋めた画面を開くだけで、送信ボタンは利用者が押す。
 # mailto は Windows の既定のメールソフトで、gmail はブラウザーの Gmail で開く。
 # 個人情報・秘密らしいもの（Windows のユーザー名を含むパス、鍵、パスワード）があれば、開かずに止まる。
-# --dry-run を付けると、開かずに URL を表示するだけにする。
+# --dry-run を付けると、開かずに URL を表示するだけにする。宛先・件名・本文の長さは、--dry-run でも stderr に出す。
+# AI は先に --dry-run で動かし、宛先を含めて利用者に見せてから、許可を得て --dry-run なしで動かす。
 set -euo pipefail
 
 BASENAME="$(basename "$0")"
@@ -48,7 +49,7 @@ url="$(python3 "$SCRIPT_DIR/jibundev_feedback_open.py" "$kind")"
 
 if [ "$dry_run" -eq 1 ]; then
   echo "$url"
-  echo "$BASENAME: dry run, nothing was opened. Next: run again without --dry-run to open the compose screen" >&2
+  echo "$BASENAME: dry run, nothing was opened. Next: show the user the to, subject and body above, ask for permission, then run again without --dry-run" >&2
   exit 0
 fi
 

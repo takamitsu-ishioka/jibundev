@@ -55,6 +55,7 @@ install.cmd is a text-only file, so anyone can read its contents by opening it i
 
 - When you run the installer, the pricing and terms of use appear first. Click OK to begin the setup.
 - When you're ready, open the penguin icon on your desktop and follow the instructions.
+  - To open a new tab in the terminal, click the small arrow (∨) next to "+" and choose "JibunDev". Pressing "+" alone may open Windows PowerShell, where the JibunDev tools do not run.
 - If you decide to stop using JibunDev, you can uninstall it from Windows under "Settings → Apps → Installed apps → JibunDev." Files you created inside JibunDev will also be deleted, so copy anything you want to keep beforehand.
 
 ## Pricing

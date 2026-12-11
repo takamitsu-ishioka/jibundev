@@ -89,6 +89,12 @@ def main():
                 "shorten the body (Japanese: about 800 characters) and show the draft to the user again, then rerun",
             )
 
+    # 利用者が許可を出す前に宛先まで見えるように、開く中身を一か所にまとめて出す（2026-12-12 の試験で、宛先を見せたのが開いた後だった）
+    app = "Windows の既定のメールソフト" if kind == "mailto" else "ブラウザーの Gmail"
+    print(f"{BASENAME}: to:      {AUTHOR}（JibunDev の作者）", file=sys.stderr)
+    print(f"{BASENAME}: subject: {subject}", file=sys.stderr)
+    print(f"{BASENAME}: body:    {len(body)} characters", file=sys.stderr)
+    print(f"{BASENAME}: opens:   {app}", file=sys.stderr)
     print(url)
 
 
