@@ -6,7 +6,7 @@
 
 著: 山田喜三郎（石岡隆光）
 
-> この版は、AI（Claude）が作者の憲法・判例・記事をもとに一気に書き上げた**校閲前の版**です。間違いや分かりにくいところがあれば、[掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)で教えてください。
+> この版は、AI（Claude）が作者の憲法・判例・記事をもとに一気に書き上げたものです。間違いや分かりにくいところがあれば、[掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)で教えてください。
 
 **JibunDev を今すぐ使い始める方は → [JibunDev の紹介とダウンロード](../index.md)**（本書を読まなくても使えます）
 
@@ -32,5 +32,3 @@ JibunDev は、AI と相談しながら、自分の不便をなくす道具を�
 - [第11章 JibunDev で自分の世界を変える](11_change_your_world.md)
 - [付録（憲法・判例集・DARP・空の呼吸）](90_appendix.md)
 - [謝辞](99_acknowledgements.md)
-
-執筆の計画（目次の案と、決めていないこと）は [目次.md](目次.md) にあります。

@@ -6,7 +6,7 @@
 
 By: Kisaburo Yamada (Takamitsu Ishioka)
 
-> This edition is a **pre-proofreading version**, written in one pass by an AI (Claude) based on the author's constitution, precedents, and articles. If you find any mistakes or unclear passages, please let us know on the [bulletin board](https://github.com/takamitsu-ishioka/jibundev/discussions).
+> This edition was written in one pass by an AI (Claude) based on the author's constitution, precedents, and articles. If you find any mistakes or unclear passages, please let us know on the [bulletin board](https://github.com/takamitsu-ishioka/jibundev/discussions).
 
 **If you want to start using JibunDev right now → [Introduction to JibunDev and Download](../index.en.md)** (you can use it without reading this book)
 
@@ -32,5 +32,3 @@ This book puts that philosophy into words meant for humans to read. If the const
 - [Chapter 11: Change Your World with JibunDev](11_change_your_world.en.md)
 - [Appendix (Constitution, Precedents, DARP, The Breath of Emptiness)](90_appendix.en.md)
 - [Acknowledgments](99_acknowledgements.en.md)
-
-The writing plan (the draft table of contents and what has yet to be decided) is in [目次.md](目次.md) (in Japanese).

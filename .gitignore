@@ -3,3 +3,5 @@ _*
 __pycache__/
 # 例外: GitHub Pages（Jekyll）は、この名前のフォルダーでないと読まない。消すと作り直せない一次情報なので履歴に入れる
 !_includes/
+# 例外: GitHub Pages（Jekyll）の設定。この名前でないと読まない一次情報
+!_config.yml

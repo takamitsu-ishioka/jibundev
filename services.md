@@ -68,7 +68,7 @@ JibunDevは、AIと相談しながら、自分の不便をなくす道具を自�
 
 ### 連絡先
 
-**ishioka@starship.jp（石岡隆光）**
+**y.kisaburo@gmail.com（石岡隆光）**
 
 ## 2. プロフィール
 
@@ -145,6 +145,6 @@ Linux、UNIX、C、C++、PHP、Java、JavaScript、Python、bash、SQL、Postgre
 
 そんな仕事をしたいと思っています。
 
-**連絡先：ishioka@starship.jp**
+**連絡先：y.kisaburo@gmail.com**
 
 メールによる相談・見積もりは無料です。

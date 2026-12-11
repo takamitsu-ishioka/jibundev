@@ -66,7 +66,7 @@ For details, see [Pricing and Terms of Use](docs/terms.en.md).
 
 ## Read
 
-- [Introductory book *Executable Philosophy* (pre-proofreading edition)](book/README.en.md)
+- [Introductory book *Executable Philosophy*](book/README.en.md)
 - [Case Collection (Precedents)](precedents/README.en.md) — A record of how the AI thought through real consultations, what it chose, and what it set aside
 
 ## Ask a Question

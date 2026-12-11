@@ -10,5 +10,3 @@
 | [004_cut_the_means.md](004_cut_the_means.md) | 手段を削れば、商品の本体が見える |
 | [005_procedure_vs_judgment.md](005_procedure_vs_judgment.md) | 手順は決定論（プログラム）、判断は非決定論（AI） |
 | [006_ask_the_ghost.md](006_ask_the_ghost.md) | 本人に聞くな、エージェントに聞け |
-
-新しい判例は、同じ形（問題・前提・候補・結果・規範）で足してください。確かめていないものは、題名に「（仮説）」と付けます。

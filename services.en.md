@@ -68,7 +68,7 @@ The general solution is solving your problem.**
 
 ### Contact
 
-**ishioka@starship.jp (Takamitsu Ishioka)**
+**y.kisaburo@gmail.com (Takamitsu Ishioka)**
 
 ## 2. Profile
 
@@ -145,6 +145,6 @@ And in receiving payment for that, I become a little happier too.
 
 That is the kind of work I want to do.
 
-**Contact: ishioka@starship.jp**
+**Contact: y.kisaburo@gmail.com**
 
 Consultations and quotes by email are free of charge.
