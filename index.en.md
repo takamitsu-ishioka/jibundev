@@ -43,7 +43,7 @@ Developing together with JibunDev has reached the same level as developing toget
   - **Windows 11**, or **Windows 10 version 2004 (build 19041) or later**. It does not work on Windows 7 or 8.
     - How to check your version: On your keyboard, press the Windows key and R, type `winver`, and press Enter.
   - Memory: 4 GB or more
-  - A paid Claude plan (the author uses the cheapest one, Pro)
+  - A paid Claude plan (the author uses the cheapest one, Pro). New to Claude? See [What Is Claude? How Can I Use It?](claude.en.md)
   - An internet connection (you will download the things you need partway through the setup)
   - During setup, you may be asked for administrator permission and a restart in order to enable Windows features.
   - So far, I have only confirmed that it works on Windows 11.
