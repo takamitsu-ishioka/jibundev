@@ -12,6 +12,14 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > Rather than giving instructions, consult the AI; rather than consulting it, simply describe what's troubling you.
 
+## Development play-by-play series
+
+A series of note articles (in Japanese) in which ChatGPT commentates, sports-broadcast style, on how JibunDev was born and keeps growing, based on the actual work logs of the author and the AIs. There is no script: you can watch the AI propose, the author choose, things sometimes fail, and get fixed on the spot.
+
+- Parts 1 and 2: <a href="https://note.com/kisaburo_y/n/n868be86acecd" target="_blank">"This Is Real Vibe Coding!"</a> — a 69-year-old programmer and two AIs, from product development to world peace
+- Part 3: <a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">"The Product Started Building Itself!"</a> — Yamada Kisaburo's intellectual mixed martial arts, live
+- Part 4: <a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">"Productivity Grows Like Compound Interest!"</a> — the morning the product gained its own path of evolution
+
 ## The Creator
 
 **Kisaburo Yamada (real name: Takamitsu Ishioka)**. I'm a programmer born in 1957.
