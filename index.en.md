@@ -35,7 +35,7 @@ Developing together with JibunDev has reached the same level as developing toget
 
 ## Get Started
 
-> **Note: JibunDev itself is currently Japanese only.** The installer screens, the AI's constitution and the precedents are written in Japanese, and the installer is made for Japanese-language Windows. An English version will follow when there are English-speaking users. The book and this site are available in English now.
+> **Note:** Everything up to opening the terminal is in English, and from there the AI answers in the language you use. Behind the scenes, the AI's constitution and precedents, and some messages from the tools, are still in Japanese. So far, I have only confirmed that JibunDev works on Japanese-language Windows.
 
 - **Download**: [Latest installer (install.cmd)](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
 - From the author: **"JibunDev is about as dangerous as Windows Update. If you're worried, install it on a dedicated PC."**

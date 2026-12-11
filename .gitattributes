@@ -1,2 +1,2 @@
-# Windows のバッチは Shift_JIS・CRLF のまま保存する（変換しない）
+# Windows のバッチは CRLF のまま保存する（変換しない）。中身は英字だけ（ASCII）で書く
 *.cmd -text

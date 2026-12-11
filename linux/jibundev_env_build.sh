@@ -87,7 +87,7 @@ else
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$CLAUDE_MD")"
     if [ ! -f "$CLAUDE_MD" ]; then
-      printf '# 自分用の規則はこの下に書いてください。JibunDev の憲法は次の行で読み込まれます。\n\n' > "$CLAUDE_MD"
+      printf '# Write your own rules below. The next line loads the JibunDev constitution.\n\n' > "$CLAUDE_MD"
     fi
     printf '%s\n' "$IMPORT_LINE" >> "$CLAUDE_MD"
   fi
@@ -103,7 +103,7 @@ if ! $DRY_RUN; then
 $MARK_BEGIN
 export PATH="$TOOLS_DIR:\$HOME/.local/bin:\$PATH"
 export BROWSER="$BROWSER_SCRIPT"
-case \$- in *i*) echo "JibunDev: Claude Code を始めるには  claude_launch.sh today  （使い方は claude_launch.sh --help）"; echo "  指示より相談、相談より困りごとの説明。" ;; esac
+case \$- in *i*) echo "JibunDev: To start Claude Code, type  claude_launch.sh today  (help: claude_launch.sh --help)"; echo "  Talk to it in any language. Don't give orders, ask for advice. Better still, just say what troubles you." ;; esac
 $MARK_END
 B
 fi
