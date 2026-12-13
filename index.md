@@ -20,6 +20,19 @@ JibunDev がどうやって生まれ、育っているのかを、作者と AI �
 - 第三部『<a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">製品が自分自身を作り始めた！</a>』── 実況中継・山田喜三郎の知的総合格闘技
 - 第四部『<a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">生産性が複利で増大する！</a>』── 製品が自分自身の進化経路を獲得した朝
 
+## 代表的な記事
+
+作者の設計思想・社会観・幸福論を書いた note の記事です。
+
+- 『<a href="https://note.com/kisaburo_y/n/n359f40e9d4e9" target="_blank">シン・幸福論</a>』
+- 『<a href="https://note.com/kisaburo_y/n/n34a6375358cd" target="_blank">人類史は「束ね相」から「解き相」へ</a>』
+- 『<a href="https://note.com/kisaburo_y/n/nb295a69db258" target="_blank">知識を文書化するな💢 知識を実行可能にせよ💢</a>』
+- 『<a href="https://note.com/kisaburo_y/n/nde5d629089b5" target="_blank">社会問題はババ抜きで解決せよ💢</a>』
+- 『<a href="https://note.com/kisaburo_y/n/nc1d418fba3c4" target="_blank">教育基本法改正の提言</a>』
+- 『<a href="https://note.com/kisaburo_y/n/na8e062862864" target="_blank">AIを人だと思え💢</a>』
+
+もっと読む → <a href="https://note.com/kisaburo_y" target="_blank">note の記事一覧</a>
+
 ## 作ったひと
 
 **山田喜三郎（本名: 石岡隆光）**。1957 年生まれのプログラマーです。

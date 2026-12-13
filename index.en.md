@@ -20,6 +20,19 @@ A series of note articles (in Japanese) in which ChatGPT commentates, sports-bro
 - Part 3: <a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">"The Product Started Building Itself!"</a> — Yamada Kisaburo's intellectual mixed martial arts, live
 - Part 4: <a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">"Productivity Grows Like Compound Interest!"</a> — the morning the product gained its own path of evolution
 
+## Representative articles
+
+note articles (in Japanese) on the author's design philosophy, views on society, and thoughts on happiness.
+
+- <a href="https://note.com/kisaburo_y/n/n359f40e9d4e9" target="_blank">"A New Theory of Happiness" (<i>Shin Kōfukuron</i>)</a>
+- <a href="https://note.com/kisaburo_y/n/n34a6375358cd" target="_blank">"Human History from the 'Binding Phase' to the 'Unbinding Phase'"</a>
+- <a href="https://note.com/kisaburo_y/n/nb295a69db258" target="_blank">"Don't document knowledge! 💢 Make knowledge executable! 💢"</a>
+- <a href="https://note.com/kisaburo_y/n/nde5d629089b5" target="_blank">"Solve social problems with Old Maid! 💢"</a>
+- <a href="https://note.com/kisaburo_y/n/nc1d418fba3c4" target="_blank">"A Proposal to Revise the Basic Act on Education"</a>
+- <a href="https://note.com/kisaburo_y/n/na8e062862864" target="_blank">"Think of AI as a person! 💢"</a>
+
+Read more → <a href="https://note.com/kisaburo_y" target="_blank">all articles on note</a>
+
 ## The Creator
 
 **Kisaburo Yamada (real name: Takamitsu Ishioka)**. I'm a programmer born in 1957.

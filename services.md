@@ -122,14 +122,7 @@ Linux、UNIX、C、C++、PHP、Java、JavaScript、Python、bash、SQL、Postgre
 
 私の設計思想、社会観、幸福論などについては、noteで公開しています。
 
-代表的な記事：
-
-- [『シン・幸福論』](https://note.com/kisaburo_y/n/n359f40e9d4e9)
-- [『人類史は「束ね相」から「解き相」へ』](https://note.com/kisaburo_y/n/n34a6375358cd)
-- [『知識を文書化するな💢 知識を実行可能にせよ💢』](https://note.com/kisaburo_y/n/nb295a69db258)
-- [『社会問題はババ抜きで解決せよ💢』](https://note.com/kisaburo_y/n/nde5d629089b5)
-- [『教育基本法改正の提言』](https://note.com/kisaburo_y/n/nc1d418fba3c4)
-- [『AIを人だと思え💢』](https://note.com/kisaburo_y/n/na8e062862864)
+代表的な記事は、[トップページ](index.html#代表的な記事)に並べています。
 
 思想への賛同は、仕事を依頼するための条件ではありません（笑）。
 

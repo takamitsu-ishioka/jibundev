@@ -122,14 +122,7 @@ Looking for someone who says, "Let me take this to market!" (lol)
 
 I publish my design philosophy, views on society, and thoughts on happiness on note.
 
-Representative articles:
-
-- ["A New Theory of Happiness" (*Shin Kōfukuron*)](https://note.com/kisaburo_y/n/n359f40e9d4e9)
-- ["Human History from the 'Binding Phase' to the 'Unbinding Phase'"](https://note.com/kisaburo_y/n/n34a6375358cd)
-- ["Don't document knowledge! 💢 Make knowledge executable! 💢"](https://note.com/kisaburo_y/n/nb295a69db258)
-- ["Solve social problems with Old Maid! 💢"](https://note.com/kisaburo_y/n/nde5d629089b5)
-- ["A Proposal to Revise the Basic Act on Education"](https://note.com/kisaburo_y/n/nc1d418fba3c4)
-- ["Think of AI as a person! 💢"](https://note.com/kisaburo_y/n/na8e062862864)
+Representative articles are listed on the [top page](index.en.html#representative-articles).
 
 Agreeing with my philosophy is not a condition for hiring me (haha).
 
