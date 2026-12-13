@@ -19,6 +19,7 @@ A series of note articles (in Japanese) in which ChatGPT commentates, sports-bro
 - Parts 1 and 2: <a href="https://note.com/kisaburo_y/n/n868be86acecd" target="_blank">"This Is Real Vibe Coding!"</a> — a 69-year-old programmer and two AIs, from product development to world peace
 - Part 3: <a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">"The Product Started Building Itself!"</a> — Yamada Kisaburo's intellectual mixed martial arts, live
 - Part 4: <a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">"Productivity Grows Like Compound Interest!"</a> — the morning the product gained its own path of evolution
+- Part 5: <a href="https://note.com/kisaburo_y/n/nd9d74199df57" target="_blank">"Use AIs by Epistemology, Not by Performance! 💢"</a> — running AIs that share a world model side by side with ones that don't
 
 ## Representative articles
 

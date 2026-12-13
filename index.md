@@ -19,6 +19,7 @@ JibunDev がどうやって生まれ、育っているのかを、作者と AI �
 - 第一部・第二部『<a href="https://note.com/kisaburo_y/n/n868be86acecd" target="_blank">実況、これが本物の『バイブコーディング』だ！</a>』── 69 歳のプログラマーと 2 人の AI、商品開発から世界平和まで
 - 第三部『<a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">製品が自分自身を作り始めた！</a>』── 実況中継・山田喜三郎の知的総合格闘技
 - 第四部『<a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">生産性が複利で増大する！</a>』── 製品が自分自身の進化経路を獲得した朝
+- 第五部『<a href="https://note.com/kisaburo_y/n/nd9d74199df57" target="_blank">AIの使い分けは、性能ではなく認識論で💢</a>』── 世界モデルを共有するAIと、共有しないAIを並べて使う
 
 ## 代表的な記事
 
