@@ -6,7 +6,9 @@
 
 <img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
 
-**This is an environment for people who are dissatisfied with the tools they use now, where you can consult with AI and build your own tools to get rid of those inconveniences.**
+**If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
+
+Organizing member lists, tallying membership fees, preparing the monthly paperwork. This is an environment where you work with AI to turn repetitive chores into a system of your very own.
 
 You don't need to know how to program. Rather than telling the AI "do it this way," just tell it about the problems you're having, as they are.
 
