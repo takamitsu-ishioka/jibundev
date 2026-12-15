@@ -1,5 +1,7 @@
 # JibunDev（自分で開発）
 
+解説（JibunDev の系の地図）: [https://takamitsu-ishioka.github.io/systems/jibundev.html](https://takamitsu-ishioka.github.io/systems/jibundev.html)  
+
 いま使っている道具に満足していないヒトが、AI と対話しながら、その不便をなくす道具を自分で作れるようにする。
 
 この README は作る側のためのもの。潜在顧客に見せる紹介ページは `index.md`（GitHub Pages の表紙: https://takamitsu-ishioka.github.io/jibundev/ 。実現手段は当面見せない）。
