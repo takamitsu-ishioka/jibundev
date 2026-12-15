@@ -29,7 +29,7 @@ def front_matter(text):
 
 SPECIAL = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "%": r"\%", "&": r"\&",
            "#": r"\#", "$": r"\$", "_": r"\_", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
-           "↔": r"$\leftrightarrow$", "\u2015": "---", "→": r"$\rightarrow$"}
+           "↔": r"$\leftrightarrow$", "\u2015": "---", "\u2014": "---", "→": r"$\rightarrow$"}
 
 
 def esc(s):
