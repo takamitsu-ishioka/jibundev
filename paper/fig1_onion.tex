@@ -1,0 +1,24 @@
+% 図 1: JibunDev の 4 層構造（fig1_onion.svg と同じ図を TikZ で描いたもの）
+\begin{tikzpicture}[x=0.25mm,y=-0.25mm,font=\small]
+\definecolor{ringp}{HTML}{E6D4EF}\definecolor{ringg}{HTML}{BCD3EA}
+\definecolor{ringl}{HTML}{B9DCC7}\definecolor{ringk}{HTML}{F3D98B}
+\definecolor{acc}{HTML}{2F6F8F}
+\draw[draw=gray,fill=ringp] (180,190) circle (37.5mm);
+\draw[draw=gray,fill=ringg] (180,190) circle (29mm);
+\draw[draw=gray,fill=ringl] (180,190) circle (20.5mm);
+\draw[draw=gray,fill=ringk] (180,190) circle (11.5mm);
+\node at (180,18) {\textbf{JibunDev（玉ねぎ全体）}};
+\node at (180,60) {\textbf{PLATON（見せる）}};
+\node at (180,94) {\textbf{Ghost（通信）}};
+\node at (180,128) {\textbf{LLint（殻・超自我）}};
+\node at (180,182) {\textbf{世界モデル}};
+\node[font=\scriptsize] at (180,200) {JibunDev Kernel};
+\draw[fill=white,draw=gray,rounded corners=2pt] (30,372) rectangle (110,406);
+\node at (70,389) {ヒト};
+\draw[fill=white,draw=gray,rounded corners=2pt] (240,372) rectangle (320,406);
+\node at (280,389) {外部の AI};
+\draw[acc,line width=1.2pt,<->,>=stealth] (70,370) -- (70,298);
+\draw[acc,line width=1.2pt,<->,>=stealth] (280,370) -- (280,256);
+\node[font=\scriptsize,anchor=west] at (76,345) {PLATON 経由};
+\node[font=\scriptsize,anchor=east] at (274,345) {Ghost に直接};
+\end{tikzpicture}

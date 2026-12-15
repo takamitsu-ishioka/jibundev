@@ -2,6 +2,14 @@
 title: "世界モデルを核とする知的生産支援環境 JibunDev ―― ボトムアップに自生した 4 層構造"
 author: "石岡隆光（山田喜三郎）　合同会社ドミノソフト　y.kisaburo@gmail.com"
 lang: ja
+affiliation: "合同会社ドミノソフト"
+etitle: "JibunDev, an Intellectual Production Support Environment Centered on a World Model: A Four-Layer Structure That Emerged Bottom-Up"
+eauthor: "Takamitsu Ishioka"
+eaffiliation: "dominosoft, LLC"
+email: "y.kisaburo@gmail.com"
+jkeyword: "世界モデル，LLM エージェントとの協業，知的生産支援環境"
+ekeyword: "world model, collaboration with LLM agents, intellectual production support environment"
+eabstract: "Most development support using large language models (LLMs) is built as a tool for speeding up individual tasks. However, because AI does not have the user's context (their way of thinking, rules, and past decisions), users must either explain it again each time or adapt to the AI's generic answers. This paper reports on JibunDev, an intellectual production support environment that places the user's context at its core as a world model, and arranges layers for checking, communication, and presentation concentrically around it. The world model is built by storing records of work as precedents and growing rules and a constitution from them. A consistency-checking layer (LLint) wraps the world model, with a natural-language communication layer (Ghost) outside it and a presentation layer (PLATON) outermost. Every path to the world model from any external source passes through the checking layer. This concentric four-layer structure was not designed in advance; it was discovered while discussing with an AI the relationships among components that had been built for separate purposes, and the records, including that process, are publicly available. From JibunDev's first commit until the four-layer structure was settled took about 6 days, and the lower bound on working time, calculated from commit timestamps, was about 15 hours. This paper reports the structure and the rules governing its paths, the process by which the structure emerged, and practices in collaboration between multiple AIs and a human, and discusses the advantages, hypotheses regarding safety, and limitations."
 ---
 
 <!--
