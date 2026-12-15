@@ -194,7 +194,7 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 
 # 謝辞
 
-【要確認】本稿の草稿は、著者の公開記録をもとに AI（Claude Code）が生成し、著者が校閲した。開発には Claude Code、ChatGPT、Codex を用いた。AI の利用をどこにどう書くかは、投稿規程を確かめて決める。
+本稿の草稿は、著者の公開記録（リポジトリ・記事・対話の記録）をもとに AI（Claude Code、Anthropic）が生成し、著者が校閲・加筆した。関連研究の候補の探索と英語版の翻訳にも AI を用いた。JibunDev の開発には、Claude Code・ChatGPT（OpenAI）・Codex（OpenAI）を用いた。本稿の内容の責任は著者が負う。
 
 # 参考文献
 
