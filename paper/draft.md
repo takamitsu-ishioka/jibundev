@@ -1,6 +1,6 @@
 ---
 title: "世界モデルを核とする知的生産支援環境 JibunDev ―― ボトムアップに自生した 4 層構造"
-author: "山田喜三郎（合同会社ドミノソフト） y.kisaburo@gmail.com"
+author: "石岡隆光（山田喜三郎）　合同会社ドミノソフト　y.kisaburo@gmail.com"
 lang: ja
 ---
 
