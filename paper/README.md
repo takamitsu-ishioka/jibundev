@@ -58,6 +58,7 @@ JibunDev を論文にして、情報処理学会で発表するための作業�
 | `outline.md` | 章立てと、章ごとの証拠 |
 | `draft.md` | 本文の第 1 稿（未校閲）。公開: https://jibundev.starship.jp/paper/draft.html |
 | `fig1_onion.svg` | 図 1（4 層構造） |
+| `biography.md` | 著者の略歴（採録後の最終原稿に入れる） |
 | `related_work.md` | 関連研究の候補（未読。引用の前に原典で確かめる） |
 | `inquiry_double_submission.md` | 二重投稿の扱いの問い合わせの下書き（未送信） |
 
