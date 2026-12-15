@@ -54,3 +54,7 @@ JibunDev を論文にして、情報処理学会で発表するための作業�
 | ファイル | 中身 |
 |---|---|
 | `outline.md` | 章立てと、章ごとの証拠 |
+| `related_work.md` | 関連研究の候補（未読。引用の前に原典で確かめる） |
+| `inquiry_double_submission.md` | 二重投稿の扱いの問い合わせの下書き（未送信） |
+
+所要時間の下限は `tools/worktime_commits_measure.sh` で出し直せる。例: `printf '%s\n' ~/projects/jibundev ~/projects/platon ~/projects/takamitsu-ishioka.github.io ~/projects/survival-strategy:platon | tools/worktime_commits_measure.sh 30 tsv`
