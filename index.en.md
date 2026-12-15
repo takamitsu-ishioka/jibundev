@@ -82,6 +82,22 @@ install.cmd is a text-only file, so anyone can read its contents by opening it i
   - To open a new tab in the terminal, click the small arrow (∨) next to "+" and choose "JibunDev". Pressing "+" alone may open Windows PowerShell, where the JibunDev tools do not run.
 - If you decide to stop using JibunDev, you can uninstall it from Windows under "Settings → Apps → Installed apps → JibunDev." Files you created inside JibunDev will also be deleted, so copy anything you want to keep beforehand.
 
+### Trying it on Mac or Linux (experimental, for engineers)
+
+The installer is for Windows only. If you already use Claude Code on a Mac or on Linux, you can try just the core of JibunDev (the "constitution" and "case law" that the AI reads) with these two lines:
+
+```
+git clone https://github.com/takamitsu-ishioka/jibundev.git ~/jibundev
+echo '@~/jibundev/constitution/CLAUDE.md' >> ~/.claude/CLAUDE.md
+```
+
+Then start Claude Code as usual.
+
+- **This is experimental.** The author does not own a Mac and has not yet confirmed that it works there. If something does not work, please let me know through the [question channel](#ask-a-question).
+- The bundled tools (opening a browser, and so on) assume Windows, so some of them will not work.
+- To stop, delete the line you added from `~/.claude/CLAUDE.md`. That puts things back as they were.
+- Pricing and terms are the same as for the Windows version.
+
 ## Pricing
 
 If you find it useful, pay 9,800 yen. If you don't, it's free. There is no time limit and no feature restrictions. Payments will be accepted starting April 1, 2027.

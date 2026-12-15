@@ -33,3 +33,5 @@
 5. 利用者は端末で `claude_launch.sh today` と打って Claude Code を始める。最初の 1 回だけログインを求められる。
 
 アンインストールは `windows/uninstall.cmd`。JibunDev の環境だけを消す。
+
+Mac・Linux では、インストーラーを使わず、本体（憲法と判例集）だけを試せる（試験的、2026-12-15 から）。`git clone` で `~/jibundev` に置き、`~/.claude/CLAUDE.md` に `@~/jibundev/constitution/CLAUDE.md` の 1 行を足す。憲法は判例集を `~/jibundev/precedents/` で読むので、置き場所は `~/jibundev` に固定。手順は紹介ページ（`index.md` の「Mac・Linux で試す」）にある。

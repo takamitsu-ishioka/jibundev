@@ -85,6 +85,22 @@ JibunDev との共同開発は、例えるなら Zorac との共同開発と同�
   - 端末で新しいタブを開くときは、「＋」の右の小さな矢印（∨）から「JibunDev」を選んでください。「＋」だけを押すと Windows の PowerShell が開くことがあり、そこでは JibunDev の道具は動きません。
 - やめるときは、Windows の「設定 → アプリ → インストールされているアプリ → JibunDev」からアンインストールできます。JibunDev の中で作ったファイルも消えるので、残したいものは先にコピーしてください。
 
+### Mac・Linux で試す（試験的・技術者向け）
+
+インストーラーは Windows 用だけです。Mac や Linux で、すでに Claude Code を使っている方は、JibunDev の本体（AI に読ませる「憲法」と「判例集」）だけを、次の 2 行で試せます。
+
+```
+git clone https://github.com/takamitsu-ishioka/jibundev.git ~/jibundev
+echo '@~/jibundev/constitution/CLAUDE.md' >> ~/.claude/CLAUDE.md
+```
+
+あとは、いつもどおり Claude Code を起動してください。
+
+- **試験的です。** 作者は Mac を持っておらず、Mac での動作はまだ確かめていません。うまく動かないところがあれば、[質問の窓口](#質問する)から教えていただけると助かります
+- 付属の道具（ブラウザーを開く、など）は Windows を前提にしているので、一部は動きません
+- やめるときは、`~/.claude/CLAUDE.md` から追加した 1 行を消してください。元に戻ります
+- 料金と利用条件は、Windows 版と同じです
+
 ## 料金
 
 役に立ったと思ったら 9,800 円。役に立たなければ無料です。期限も機能の制限もありません。代金の受け付けは 2027 年 4 月 1 日からです。
