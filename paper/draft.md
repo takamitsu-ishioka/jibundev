@@ -6,10 +6,10 @@ lang: ja
 
 <!--
 状態: 第 1 稿（2026-12-15）。Claude Code が outline.md と公開記録から一気に生成し、まだ著者（山田喜三郎）の校閲を受けていない。
-数値は 2026-12-15 時点。「【要確認】」は投稿前に確かめる箇所。
+数値は 2026-12-15 時点。参考文献 9（McKeeman）の巻・号・ページは記憶によるもので、原典で未確認。
 -->
 
-> **第 1 稿（2026-12-15）**：Claude Code が公開記録から生成し、著者はまだ校閲していません。数値は 2026-12-15 時点です。「【要確認】」は投稿の前に確かめる箇所です。
+> **第 1 稿（2026-12-15）**：Claude Code が公開記録から生成し、著者はまだ校閲していません。数値は 2026-12-15 時点です。
 
 # 概要
 
@@ -176,17 +176,15 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 
 # 7. 関連研究
 
-【要確認】以下は候補であり、本文はまだ読んでいない。投稿前に原典で確かめる。
-
 **構造**：オニオンアーキテクチャ[1]とヘキサゴナルアーキテクチャ[2]は、核を外界から切り離す同心の構造をとるが、規定するのはソースコードの依存である。本稿は情報の経路を規定する。
 
-**AI に与える文脈**：AI 向けの指示書（CLAUDE.md・AGENTS.md）の実態調査が相次いでいる[3][4][5]。2,303 個の文脈ファイルの調査[3]や、書き方に決まった構造がまだ無いという報告[4]がある。本稿の憲法と判例は、この種のファイルを、判例から帰納的に育てる世界モデルとして扱う実践である。Constitutional AI[6]は、憲法によって AI の振る舞いを方向づけるが、本稿の憲法は学習時ではなく、利用者ごと・実行時に与え、判例から育てる点が異なる。
+**AI に与える文脈**：AI 向けの指示書（CLAUDE.md・AGENTS.md）の実態調査が相次いでいる[3][4][5]。1,925 のリポジトリにある 2,303 個の文脈ファイルの調査[3]、466 のプロジェクトの AGENTS.md の内容に決まった構造がまだ無いという報告[4]、2,853 のリポジトリで設定の仕組みを 8 種類に分け、文脈ファイルが主流であることを示した調査[5]がある。これらは、文脈ファイルが小さな追記を重ねて育っていくことも観察している[3][4]。本稿の憲法と判例は、この種のファイルを、判例から帰納的に育てる世界モデルとして扱う実践である。Constitutional AI[6]は、憲法によって AI の振る舞いを方向づけるが、本稿の憲法は学習時ではなく、利用者ごと・実行時に与え、判例から育てる点が異なる。
 
 **記憶と知識**：検索拡張生成[7]は外部の知識を引いて生成するが、本稿の世界モデルは検索の対象としてではなく、検査層を通してしか触れない核として置く。事例に基づく推論[15]は、本稿の判例集に近い。
 
 **検証**：N バージョンプログラミング[8]と差分テスト[9]は、独立な実装の出力を比べる点で DJC の先行の考え方である。本稿は、これを LLM が生成した成果物の受け渡しに適用した。
 
-**エンドユーザー開発**：利用者が自分で道具を作る研究[16]に、生成 AI による非プログラマーのコーディング支援が加わりつつある[17]。
+**エンドユーザー開発**：利用者が自分で道具を作る研究[16]に、生成 AI との対話で非プログラマーが簡単な Web アプリを作れるかを確かめた事例研究[17]が加わりつつある。
 
 # 8. おわりに
 
@@ -198,23 +196,21 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 
 # 参考文献
 
-【要確認】書誌はすべて投稿前に原典で確かめる。
-
-1. J. Palermo: The Onion Architecture, ブログ記事 (2008).
-2. A. Cockburn: Hexagonal Architecture (2005).
-3. W. Chatlatanagulchai et al.: Agent READMEs: An Empirical Study of Context Files for Agentic Coding, arXiv:2511.12884 (2025).
-4. Context Engineering for AI Agents in Open-Source Software, arXiv:2510.21413 (2025).
-5. Mohsenimofidi et al.: arXiv:2602.14690 (2026).
-6. Y. Bai et al.: Constitutional AI: Harmlessness from AI Feedback, arXiv:2212.08073 (2022).
-7. P. Lewis et al.: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS (2020).
-8. A. Avizienis: The N-Version Approach to Fault-Tolerant Software, IEEE TSE (1985).
-9. W. M. McKeeman: Differential Testing for Software, Digital Technical Journal (1998).
-10. K. Greshake et al.: Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, AISec (2023).
+1. J. Palermo: The Onion Architecture: part 1, Programming with Palermo（ブログ）(2008). https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/
+2. A. Cockburn: Hexagonal (Ports & Adapters) Architecture, HaT Technical Report 2005.02 (2005). https://alistair.cockburn.us/hexagonal-architecture/
+3. W. Chatlatanagulchai, H. Li, Y. Kashiwa, et al.: Agent READMEs: An Empirical Study of Context Files for Agentic Coding, arXiv:2511.12884 (2025).
+4. S. Mohsenimofidi, M. Galster, C. Treude, S. Baltes: Context Engineering for AI Agents in Open-Source Software, Proc. MSR 2026, arXiv:2510.21413 (2025).
+5. M. Galster, S. Mohsenimofidi, J. L. Lulla, et al.: Harness Engineering for Agentic AI Coding Tools: An Exploratory Study, arXiv:2602.14690 (2026)（会議版: Configuring Agentic AI Coding Tools: An Exploratory Study, Proc. AIware 2026）.
+6. Y. Bai, S. Kadavath, S. Kundu, et al.: Constitutional AI: Harmlessness from AI Feedback, arXiv:2212.08073 (2022).
+7. P. Lewis, E. Perez, A. Piktus, et al.: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Proc. NeurIPS 2020, arXiv:2005.11401 (2020).
+8. A. Avizienis: The N-Version Approach to Fault-Tolerant Software, IEEE Trans. Software Engineering, Vol.SE-11, No.12, pp.1491-1501 (1985). doi:10.1109/TSE.1985.231893
+9. W. M. McKeeman: Differential Testing for Software, Digital Technical Journal, Vol.10, No.1, pp.100-107 (1998).
+10. K. Greshake, S. Abdelnabi, S. Mishra, et al.: Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection, Proc. 16th ACM Workshop on Artificial Intelligence and Security (AISec '23), pp.79-90 (2023). doi:10.1145/3605764.3623985
 11. LLint: https://github.com/takamitsu-ishioka/llint
 12. Ghost: https://github.com/takamitsu-ishioka/ghost
 13. PLATON: https://github.com/takamitsu-ishioka/platon
 14. 玉ねぎの誕生 ―― JibunDev のアーキテクチャが自生した日（PLATON の再生ページ）: https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/
 15. J. Kolodner: Case-Based Reasoning, Morgan Kaufmann (1993).
-16. H. Lieberman, F. Paternò, V. Wulf (eds.): End User Development, Springer (2006).
-17. arXiv:2512.05666 (NLPIR 2025).
+16. H. Lieberman, F. Paternò, V. Wulf (eds.): End User Development, Human-Computer Interaction Series, Springer (2006). doi:10.1007/1-4020-5386-X
+17. I. Weber: Feasibility of AI-Assisted Programming for End-User Development, Lecture Notes in Networks and Systems, pp.1043-1053, Springer (2026). doi:10.1007/978-3-032-20897-2_73
 18. JibunDev: https://github.com/takamitsu-ishioka/jibundev
