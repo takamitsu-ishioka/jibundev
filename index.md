@@ -18,10 +18,10 @@
 
 作者と AI の実際の対話を、そのまま再生して見られます。要所で止まり、解説が出ます。登録は要りません。ブラウザーで開くだけです。
 
-- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">企画を持って行くな。目的を持って行け💢</a>』── 腕時計型のセンサーについての素朴な質問が、医療の仕組みを自分たちで作る話へ広がっていく
-- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">ヒトの世界観を変えるのは物語である</a>』── 「ふつうの人に JibunDev の力を引き出せるのか」という不安から始まる
-- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">玉ねぎの誕生</a>』── JibunDev の構造が、事前の設計ではなく、対話の中で見つかった日
 - 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/on_demand_ad_hoc_statistics/" target="_blank">統計は AI に数えさせず、AI に読ませる</a>』── 「ルール作り」は本当に増えたのか。国会の発言を調べるうちに、2.4 倍のはずの答えが覆っていく
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">玉ねぎの誕生</a>』── JibunDev の構造が、事前の設計ではなく、対話の中で見つかった日
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">ヒトの世界観を変えるのは物語である</a>』── 「ふつうの人に JibunDev の力を引き出せるのか」という不安から始まる
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">企画を持って行くな。目的を持って行け💢</a>』── 腕時計型のセンサーについての素朴な質問が、医療の仕組みを自分たちで作る話へ広がっていく
 
 ほかの記録は、<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">対話の記録の一覧</a>にあります。
 

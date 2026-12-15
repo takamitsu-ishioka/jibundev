@@ -18,10 +18,10 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 You can replay real conversations between the author and AI as they happened. The replay pauses at key points and shows commentary. No sign-up is needed; just open it in your browser. (The conversations are in Japanese.)
 
-- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">Don't Bring a Plan. Bring a Purpose!</a>" — a simple question about a wrist-worn sensor grows into building a medical system in-house
-- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">Stories Are What Change a Person's Worldview</a>" — it starts from the worry: "Can ordinary people draw out the power of JibunDev?"
-- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">The Birth of the Onion</a>" — the day JibunDev's structure was found in conversation rather than designed in advance
 - "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/on_demand_ad_hoc_statistics/" target="_blank">Don't Let AI Count the Statistics. Let It Read</a>" — has talk of "rule-making" really increased? As they dig into parliamentary records, the first answer of 2.4 times falls apart
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">The Birth of the Onion</a>" — the day JibunDev's structure was found in conversation rather than designed in advance
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">Stories Are What Change a Person's Worldview</a>" — it starts from the worry: "Can ordinary people draw out the power of JibunDev?"
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">Don't Bring a Plan. Bring a Purpose!</a>" — a simple question about a wrist-worn sensor grows into building a medical system in-house
 
 For more, see the <a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">list of all recorded conversations</a> (in Japanese; one record is also available in English).
 
