@@ -14,27 +14,13 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > Rather than giving instructions, consult the AI; rather than consulting it, simply describe what's troubling you.
 
-## Development play-by-play series
+## Replay the Conversations
 
-A series of note articles (in Japanese) in which ChatGPT commentates, sports-broadcast style, on how JibunDev was born and keeps growing, based on the actual work logs of the author and the AIs. There is no script: you can watch the AI propose, the author choose, things sometimes fail, and get fixed on the spot.
+You can replay real conversations between the author and AI as they happened. The replay pauses at key points and shows commentary. No sign-up is needed; just open it in your browser. (The conversations are in Japanese.)
 
-- Parts 1 and 2: <a href="https://note.com/kisaburo_y/n/n868be86acecd" target="_blank">"This Is Real Vibe Coding!"</a> — a 69-year-old programmer and two AIs, from product development to world peace
-- Part 3: <a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">"The Product Started Building Itself!"</a> — Yamada Kisaburo's intellectual mixed martial arts, live
-- Part 4: <a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">"Productivity Grows Like Compound Interest!"</a> — the morning the product gained its own path of evolution
-- Part 5: <a href="https://note.com/kisaburo_y/n/nd9d74199df57" target="_blank">"Use AIs by Epistemology, Not by Performance! 💢"</a> — running AIs that share a world model side by side with ones that don't
-
-## Representative articles
-
-note articles (in Japanese) on the author's design philosophy, views on society, and thoughts on happiness.
-
-- <a href="https://note.com/kisaburo_y/n/n359f40e9d4e9" target="_blank">"A New Theory of Happiness" (<i>Shin Kōfukuron</i>)</a>
-- <a href="https://note.com/kisaburo_y/n/n34a6375358cd" target="_blank">"Human History from the 'Binding Phase' to the 'Unbinding Phase'"</a>
-- <a href="https://note.com/kisaburo_y/n/nb295a69db258" target="_blank">"Don't document knowledge! 💢 Make knowledge executable! 💢"</a>
-- <a href="https://note.com/kisaburo_y/n/nde5d629089b5" target="_blank">"Solve social problems with Old Maid! 💢"</a>
-- <a href="https://note.com/kisaburo_y/n/nc1d418fba3c4" target="_blank">"A Proposal to Revise the Basic Act on Education"</a>
-- <a href="https://note.com/kisaburo_y/n/na8e062862864" target="_blank">"Think of AI as a person! 💢"</a>
-
-Read more → <a href="https://note.com/kisaburo_y" target="_blank">all articles on note</a>
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">Don't Bring a Plan. Bring a Purpose!</a>" — a simple question about a wrist-worn sensor grows into building a medical system in-house
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">Stories Are What Change a Person's Worldview</a>" — it starts from the worry: "Can ordinary people draw out the power of JibunDev?"
+- "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">The Birth of the Onion</a>" — the day JibunDev's structure was found in conversation rather than designed in advance
 
 ## The Creator
 

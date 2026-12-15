@@ -56,7 +56,7 @@ Evidence: PLATON record "onion" (26 utterances, 8 figures), exploration log of s
 
 ### 5.2 Publishing the Reasoning Process (PLATON)
 
-- Replay dialogue records verbatim, with commentary at key points. 7 are currently public
+- Replay dialogue records verbatim, with commentary at key points. 6 are currently public
 - Challenge of making private dialogues readable by third parties: missing context ("Resigned???" "Where the heck is utterance 52?") and the supplementary notes placed on the spot
 
 ### 5.3 Collaboration Between Multiple AIs and Humans, and Verification by DJC

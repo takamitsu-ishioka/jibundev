@@ -14,27 +14,13 @@
 
 > 指示より相談、相談より困りごとの説明。
 
-## 開発実況シリーズ
+## 対話の記録を再生する
 
-JibunDev がどうやって生まれ、育っているのかを、作者と AI の実際の作業記録をもとに、ChatGPT がスポーツ実況風に解説したシリーズです（note の記事）。台本はありません。AI が提案し、作者が選び、ときに失敗し、その場で直していく様子をそのまま見られます。
+作者と AI の実際の対話を、そのまま再生して見られます。要所で止まり、解説が出ます。登録は要りません。ブラウザーで開くだけです。
 
-- 第一部・第二部『<a href="https://note.com/kisaburo_y/n/n868be86acecd" target="_blank">実況、これが本物の『バイブコーディング』だ！</a>』── 69 歳のプログラマーと 2 人の AI、商品開発から世界平和まで
-- 第三部『<a href="https://note.com/kisaburo_y/n/n96e2f2ae784c" target="_blank">製品が自分自身を作り始めた！</a>』── 実況中継・山田喜三郎の知的総合格闘技
-- 第四部『<a href="https://note.com/kisaburo_y/n/nb5c941bb3654" target="_blank">生産性が複利で増大する！</a>』── 製品が自分自身の進化経路を獲得した朝
-- 第五部『<a href="https://note.com/kisaburo_y/n/nd9d74199df57" target="_blank">AIの使い分けは、性能ではなく認識論で💢</a>』── 世界モデルを共有するAIと、共有しないAIを並べて使う
-
-## 代表的な記事
-
-作者の設計思想・社会観・幸福論を書いた note の記事です。
-
-- 『<a href="https://note.com/kisaburo_y/n/n359f40e9d4e9" target="_blank">シン・幸福論</a>』
-- 『<a href="https://note.com/kisaburo_y/n/n34a6375358cd" target="_blank">人類史は「束ね相」から「解き相」へ</a>』
-- 『<a href="https://note.com/kisaburo_y/n/nb295a69db258" target="_blank">知識を文書化するな💢 知識を実行可能にせよ💢</a>』
-- 『<a href="https://note.com/kisaburo_y/n/nde5d629089b5" target="_blank">社会問題はババ抜きで解決せよ💢</a>』
-- 『<a href="https://note.com/kisaburo_y/n/nc1d418fba3c4" target="_blank">教育基本法改正の提言</a>』
-- 『<a href="https://note.com/kisaburo_y/n/na8e062862864" target="_blank">AIを人だと思え💢</a>』
-
-もっと読む → <a href="https://note.com/kisaburo_y" target="_blank">note の記事一覧</a>
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/purpose_before_plan/" target="_blank">企画を持って行くな。目的を持って行け💢</a>』── 腕時計型のセンサーについての素朴な質問が、医療の仕組みを自分たちで作る話へ広がっていく
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">ヒトの世界観を変えるのは物語である</a>』── 「ふつうの人に JibunDev の力を引き出せるのか」という不安から始まる
+- 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">玉ねぎの誕生</a>』── JibunDev の構造が、事前の設計ではなく、対話の中で見つかった日
 
 ## 作ったひと
 
