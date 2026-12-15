@@ -22,6 +22,8 @@ You can replay real conversations between the author and AI as they happened. Th
 - "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">Stories Are What Change a Person's Worldview</a>" — it starts from the worry: "Can ordinary people draw out the power of JibunDev?"
 - "<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">The Birth of the Onion</a>" — the day JibunDev's structure was found in conversation rather than designed in advance
 
+For more, see the <a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">list of all recorded conversations</a> (in Japanese; one record is also available in English).
+
 ## The Creator
 
 **Kisaburo Yamada (real name: Takamitsu Ishioka)**. I'm a programmer born in 1957.

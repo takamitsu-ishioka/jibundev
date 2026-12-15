@@ -22,6 +22,8 @@
 - 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/worldview/" target="_blank">ヒトの世界観を変えるのは物語である</a>』── 「ふつうの人に JibunDev の力を引き出せるのか」という不安から始まる
 - 『<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/onion/" target="_blank">玉ねぎの誕生</a>』── JibunDev の構造が、事前の設計ではなく、対話の中で見つかった日
 
+ほかの記録は、<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">対話の記録の一覧</a>にあります。
+
 ## 作ったひと
 
 **山田喜三郎（本名: 石岡隆光）**。1957 年生まれのプログラマーです。
