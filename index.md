@@ -102,6 +102,7 @@ echo '@~/jibundev/constitution/CLAUDE.md' >> ~/.claude/CLAUDE.md
 
 - [入門書『実行可能な哲学書』](book/README.md)
 - [事例集（判例）](precedents/README.md) ― AI が実際の相談をどう考え、何を選び、何を捨てたかの記録
+- <a href="jibundev_model/" target="_blank">jibundevモデル</a> ― JibunDev の理想と現実を左右に並べ、全体から細部までたどれるページ
 
 ## 質問する
 

@@ -99,6 +99,7 @@ For details, see [Pricing and Terms of Use](docs/terms.en.md).
 
 - [Introductory book *Executable Philosophy*](book/README.en.md)
 - [Case Collection (Precedents)](precedents/README.en.md) — A record of how the AI thought through real consultations, what it chose, and what it set aside
+- <a href="jibundev_model/" target="_blank">The jibundev Model</a> — The ideal and the reality of JibunDev side by side, from the whole down to the details (in Japanese)
 
 ## Ask a Question
 
