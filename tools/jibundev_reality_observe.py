@@ -1,0 +1,62 @@
+# jibundev_reality_observe.sh の中身。単独では実行しない。
+import datetime, json, os, re, subprocess, sys
+proj, ghost = sys.argv[1:]
+REPO = {"jibundev": f"{proj}/jibundev", "llint": f"{proj}/llint", "platon": f"{proj}/platon", "ghost": ghost}
+git = lambda r, *a: subprocess.run(["git", "-c", "core.quotepath=off", "-C", REPO[r], *a], check=True, capture_output=True, text=True).stdout.strip()
+files = {r: git(r, "ls-files").splitlines() for r in REPO}
+commit = {r: git(r, "rev-parse", "--short", "HEAD") + ("+未commit" if git(r, "status", "--porcelain", "--untracked-files=no") else "") for r in REPO}
+ts = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+out = []
+# この道具自身は、ほかの部品の名前を含むだけで、呼び出してはいない
+SELF = {"tools/jibundev_reality_observe.py", "tools/jibundev_reality_observe.sh", "tools/jibundev_ideal_reality_render.py", "tools/jibundev_ideal_reality_render.sh",
+        "tools/jibundev_ideal_reality_build.sh", "tools/jibundev_concept_figure.py"}
+def hits(r, path, pat):
+    if path not in files[r]: return []
+    with open(os.path.join(REPO[r], path), encoding="utf-8", errors="replace") as f:
+        return [{"file": f"{r}/{path}", "line": n, "text": s.strip()[:300]} for n, s in enumerate(f, 1)
+                if re.search(pat, s) and not s.lstrip().startswith(("#", "//"))]
+def calls(pat, own):
+    return [h for r in REPO if r != own for p in files[r] if p not in SELF and (p.endswith((".sh", ".py", ".js")) or "/" + p in ("/Makefile", "/makefile") or p.startswith("bin/ghost"))
+            for h in hits(r, p, pat) if not re.match(r'echo "(usage|example):', h["text"])]
+listed = lambda r, ps: [{"file": f"{r}/{p}"} for p in ps]
+def add(path, value, text, ev=(), method=""):
+    out.append({"ts": ts, "commits": commit, "path": path, "value": value, "text": text, "evidence": list(ev), "method": method})
+J = "JibunDev"
+add(J, "", "Claude Code に憲法・判例・道具を足した環境と、独立した 3 つの道具", method="4 つのリポジトリ: " + "、".join(f"{r} {c}" for r, c in commit.items()))
+wm = [p for p in files["jibundev"] if p.endswith((".wm", ".wm.jsonl"))]
+con = hits("jibundev", "constitution/CLAUDE.md", r"^あなたの?は?、")[:1] or listed("jibundev", [p for p in files["jibundev"] if p == "constitution/CLAUDE.md"])
+add(f"{J}/世界モデル", "", "jibundev リポジトリの憲法と判例", con)
+add(f"{J}/世界モデル/正本の形式", ".wm" if wm else "Markdown", f"jibundev にある .wm のファイル: {len(wm)}", listed("jibundev", wm) or con, "git ls-files で拡張子を数えた")
+pre = [p for p in files["jibundev"] if re.match(r"precedents/\d+_.*(?<!\.en)\.md$", p)]
+add(f"{J}/世界モデル/判例", "ある" if pre else "ない", f"判例は {len(pre)} 件", listed("jibundev", pre))
+add(f"{J}/LLint", "", "単独で動かす検査の道具", listed("llint", ["README.md"]))
+chk = [p for p in ("bin/llint_meaning_check.sh", "bin/llint_contradiction_find.sh", "bin/llint_document_check.sh") if p in files["llint"]]
+add(f"{J}/LLint/検査の部品", "ある" if chk else "ない", "部品があることだけを見た。検出の能力は見ていない", listed("llint", chk))
+c = calls(r"(?i)llint", "llint")
+add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" if c else "入っていない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js・Makefile・bin/ghost* を検索した")
+ASK, ENTRY, SYNC = "bin/ghost_ask.sh", "bin/ghost_ask_lan_entry.sh", "bin/ghost_persona_sync.sh"
+W = f"{J}/Ghost/世界モデルへの道"
+add(f"{J}/Ghost", "", "届いた質問に、読み取り専用の Claude が答える", hits("ghost", ASK, r"^claude -p"))
+add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh"))
+e = hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh") + hits("ghost", ASK, r'question="\$\{SSH_ORIGINAL_COMMAND')
+add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "SSH で届いた質問を受け取る", e)
+l = [h for p in (ASK, ENTRY, SYNC) for h in hits("ghost", p, r"(?i)llint")]
+add(f"{W}/LLint の検査", "呼び出しあり（要確認）" if l else "通らない", f"道の上の 3 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"{ASK}・{ENTRY}・{SYNC} を検索した")
+r = hits("ghost", ASK, r'cat "\$persona_dir/CLAUDE\.md"|--add-dir "\$persona_dir"')
+if r: add(f"{W}/読むもの", "~/.claude の写し", "憲法を指示に足し、写しの全体を読めるようにする", r)
+s = hits("ghost", SYNC, r"(?i)redactions")
+if s: add(f"{W}/伏せ字の検査", "通る", "写しを作るとき、ヒトが決めた伏せ字表を当てる", s[:3])
+w = hits("ghost", ASK, r'--tools "Read,Grep,Glob"')
+if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep・Glob だけ", w)
+add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
+b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
+add(f"{J}/PLATON/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
+c = calls(r"(?i)platon", "platon")
+add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js・Makefile・bin/ghost* を検索した")
+i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")
+t = [p for p in files["jibundev"] if re.match(r"bin/.*\.sh$", p)]
+add(f"{J}/実行環境", "", "インストールすると入るもの", listed("jibundev", ["linux/jibundev_env_build.sh"]))
+add(f"{J}/実行環境/憲法の読み込み", "Claude Code が読む", "~/.claude/CLAUDE.md に、憲法を読み込む行を足す", i)
+add(f"{J}/実行環境/標準の道具", f"{len(t)} 個", "PATH に入るスクリプト", listed("jibundev", t))
+for o in out: print(json.dumps(o, ensure_ascii=False))
+print(f"jibundev_reality_observe: {len(out)} observations. Next: append them to observations.jsonl", file=sys.stderr)

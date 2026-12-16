@@ -1,0 +1,77 @@
+# jibundev_ideal_reality_render.sh の中身。単独では実行しない。
+import html, json, os, sys
+import jibundev_concept_figure as cf
+ideal_file, obs_file, root, fmt = sys.argv[1:]
+load = lambda p: [json.loads(s) for s in open(p, encoding="utf-8") if s.strip()]
+I = {r["path"]: r for r in load(ideal_file)}
+allobs = load(obs_file)
+if not allobs: sys.exit("jibundev_ideal_reality_render: no observations. Next: run jibundev_reality_observe.sh")
+latest = max(o["ts"] for o in allobs)
+R = {o["path"]: o for o in allobs if o["ts"] == latest}
+for r in I.values():
+    if "source" in r:
+        with open(os.path.join(root, r["source"]), encoding="utf-8") as f:
+            n = [(i, s.strip()) for i, s in enumerate(f, 1) if r["find"] in s]
+        if len(n) != 1: sys.exit(f"jibundev_ideal_reality_render: source of '{r['path']}' found {len(n)} times. Next: fix 'find' in {ideal_file}")
+        r["evidence"] = [{"file": r["source"], "line": n[0][0], "text": n[0][1]}]
+    else: r["method"] = r["note"]
+for X in (I, R):
+    for p in X:
+        if "/" in p and p.rpartition("/")[0] not in X: sys.exit(f"jibundev_ideal_reality_render: no parent for '{p}'")
+paths = list(dict.fromkeys([*I, *R]))
+kids = lambda X, p: [q for q in X if q.rpartition("/")[0] == p]
+both = lambda p: [q for q in paths if q.rpartition("/")[0] == p]
+def leaf_state(p):
+    if p in I and p in R: return "同じ" if I[p]["value"] == R[p]["value"] else "違う"
+    return "理想だけ" if p in I else "現実だけ"
+def count(p):
+    if not both(p): return {leaf_state(p): 1}
+    d = {}
+    for k in both(p):
+        for s, n in count(k).items(): d[s] = d.get(s, 0) + n
+    return d
+if fmt == "tsv":
+    print("path\tideal\treality\tstate")
+    for p in paths:
+        if not both(p): print(p, I.get(p, {}).get("value", "-"), R.get(p, {}).get("value", "-"), leaf_state(p), sep="\t")
+    sys.exit()
+h = html.escape
+ID = {p: f"p{i}" for i, p in enumerate(paths)}
+KEY = {"同じ": "same", "違う": "diff", "理想だけ": "ionly", "現実だけ": "ronly"}
+def badges(p):
+    c = count(p); one = not both(p)
+    return "".join(f'<b class="b {KEY[s]}">{s}{"" if one else " " + str(c[s])}</b>' for s in KEY if s in c)
+IDEAL, REAL = cf.ideal_svg(root), cf.reality_svg(R, ID)
+def tree(X, p, cur):
+    name = h(p.rpartition("/")[2])
+    here = ' class="here" aria-current="page"' if p == cur else ""
+    v = f' <span class="tv">{h(X[p]["value"])}</span>' if X[p]["value"] else ""
+    mark = f' <span class="{KEY[leaf_state(p)]}">{"=" if leaf_state(p) == "同じ" else "≠" if leaf_state(p) == "違う" else "＋"}</span>' if not both(p) else ""
+    sub = "".join(tree(X, q, cur) for q in kids(X, p))
+    return f'<li><a href="#{ID[p]}"{here}>{name}</a>{v}{mark}{"<ul>" + sub + "</ul>" if sub else ""}</li>'
+def half(X, p, title, none):
+    r = X.get(p)
+    title += "</h2>" + cf.figure(IDEAL if X is I else REAL, ID[p] + ("i" if X is I else "r")) + "<ul class=\"tree\">" + "".join(tree(X, q, p) for q in X if "/" not in q) + "</ul><h2 hidden>"
+    if not r: return f'<section><h2>{title}</h2><p class="none">{none}</p></section>'
+    value = f'<p class="v">{h(r["value"])}</p>' if r["value"] else ""
+    ev = "".join(f'<li><code>{h(e["file"])}{":" + str(e["line"]) if "line" in e else ""}</code>{"<pre>" + h(e["text"]) + "</pre>" if "text" in e else ""}</li>' for e in r.get("evidence", []))
+    if r.get("method"): ev += f'<li>{h(r["method"])}</li>'
+    return f'<section><h2>{title}</h2>{value}<p>{h(r["text"])}</p><details{"" if kids(X, p) else " open"}><summary>証拠</summary><ul>{ev}</ul></details></section>'
+def page(p):
+    parts = p.split("/")
+    crumb = " › ".join(f'<a href="#{ID["/".join(parts[:i])]}">{h(parts[i-1])}</a>' for i in range(1, len(parts))) 
+    return (f'<article id="{ID[p]}"><nav>{crumb or "全体"}</nav><h1>{h(parts[-1])} {badges(p)}</h1><div class="two">'
+            f'{half(I, p, "理想", "理想には書かれていない")}{half(R, p, "現実", "現実には見つからない")}</div></article>')
+print(f'''<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>JibunDev の理想と現実</title><style>
+:root{{color-scheme:light dark}}body{{font:16px/1.6 sans-serif;max-width:1100px;margin:1.5em auto;padding:0 1em}}
+article{{display:none}}article:target{{display:block}}body:not(:has(article:target)) #p0{{display:block}}
+.two{{display:grid;grid-template-columns:1fr 1fr}}section{{padding:0 1.5em;min-width:0}}section+section{{border-left:3px solid #8888}}h2{{text-align:center;margin:.2em}}
+{cf.CSS}.tree,.tree ul{{list-style:none;margin:0;padding:0}}.tree{{font-size:.9em;padding-bottom:.8em;margin-bottom:.8em;border-bottom:1px solid #8888}}
+.tree ul{{margin-left:.5em}}.tree ul li{{position:relative;padding-left:1.2em;border-left:1px solid #888}}.tree ul li:last-child{{border-left-color:transparent}}
+.tree ul li::before{{content:"";position:absolute;left:-1px;top:0;width:1em;height:.8em;border-left:1px solid #888;border-bottom:1px solid #888}}
+.tree a{{color:inherit}}.tree .here{{font-weight:bold;background:#fd08;padding:0 .3em;border-radius:.2em}}.tv{{opacity:.75}}.tv::before{{content:"： "}}
+.n{{font-weight:bold}}.v{{font-size:1.15em;font-weight:bold;color:#36a}}.none,footer{{opacity:.65}}details{{margin-top:1em}}summary{{cursor:pointer}}ul{{padding-left:1.2em}}
+pre{{white-space:pre-wrap;overflow-wrap:anywhere;margin:.2em 0;font-size:.85em}}code{{overflow-wrap:anywhere}}
+.b{{font-size:.75rem;font-weight:normal;padding:.1em .6em;border-radius:1em;border:1px solid;margin-right:.3em;white-space:nowrap}}
+.same{{color:#2a8a4a}}.diff{{color:#d33}}.ionly{{color:#b70}}.ronly{{color:#47c}}</style>''')
+print("".join(map(page, paths)) + f"<footer><p>木の印: = 同じ、≠ 違う、＋ 片方だけ。黄色は今見ているページ。</p><p>現実の観測: {h(latest)}</p></footer></html>")
