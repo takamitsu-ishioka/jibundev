@@ -10,7 +10,7 @@ usage() {
   {
     echo "$BASENAME: $1"
     echo "usage: $BASENAME <projects_dir> <ghost_repo>"
-    echo "example: $BASENAME ~/projects ~/ghost >> ideal_reality/_observations.jsonl"
+    echo "example: $BASENAME ~/projects ~/ghost >> jibundev_model/_observations.jsonl"
     echo
     awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"
   } >&2

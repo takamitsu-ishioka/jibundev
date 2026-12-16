@@ -1,23 +1,23 @@
-# jibundev_ideal_reality_render.sh の中身。単独では実行しない。
+# jibundev_model_render.sh の中身。単独では実行しない。
 import html, json, os, sys
-import jibundev_concept_figure as cf
+import jibundev_model_figure as cf
 ideal_file, obs_file, root, fmt = sys.argv[1:]
 load = lambda p: [json.loads(s) for s in open(p, encoding="utf-8") if s.strip()]
 I = {r["path"]: r for r in load(ideal_file)}
 allobs = load(obs_file)
-if not allobs: sys.exit("jibundev_ideal_reality_render: no observations. Next: run jibundev_reality_observe.sh")
+if not allobs: sys.exit("jibundev_model_render: no observations. Next: run jibundev_reality_observe.sh")
 latest = max(o["ts"] for o in allobs)
 R = {o["path"]: o for o in allobs if o["ts"] == latest}
 for r in I.values():
     if "source" in r:
         with open(os.path.join(root, r["source"]), encoding="utf-8") as f:
             n = [(i, s.strip()) for i, s in enumerate(f, 1) if r["find"] in s]
-        if len(n) != 1: sys.exit(f"jibundev_ideal_reality_render: source of '{r['path']}' found {len(n)} times. Next: fix 'find' in {ideal_file}")
+        if len(n) != 1: sys.exit(f"jibundev_model_render: source of '{r['path']}' found {len(n)} times. Next: fix 'find' in {ideal_file}")
         r["evidence"] = [{"file": r["source"], "line": n[0][0], "text": n[0][1]}]
     else: r["method"] = r["note"]
 for X in (I, R):
     for p in X:
-        if "/" in p and p.rpartition("/")[0] not in X: sys.exit(f"jibundev_ideal_reality_render: no parent for '{p}'")
+        if "/" in p and p.rpartition("/")[0] not in X: sys.exit(f"jibundev_model_render: no parent for '{p}'")
 paths = list(dict.fromkeys([*I, *R]))
 kids = lambda X, p: [q for q in X if q.rpartition("/")[0] == p]
 both = lambda p: [q for q in paths if q.rpartition("/")[0] == p]
@@ -62,7 +62,7 @@ def page(p):
     crumb = " › ".join(f'<a href="#{ID["/".join(parts[:i])]}">{h(parts[i-1])}</a>' for i in range(1, len(parts))) 
     return (f'<article id="{ID[p]}"><nav>{crumb or "全体"}</nav><h1>{h(parts[-1])} {badges(p)}</h1><div class="two">'
             f'{half(I, p, "理想", "理想には書かれていない")}{half(R, p, "現実", "現実には見つからない")}</div></article>')
-print(f'''<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>JibunDev の理想と現実</title><style>
+print(f'''<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>jibundevモデル（理想と現実）</title><style>
 :root{{color-scheme:light dark}}body{{font:16px/1.6 sans-serif;max-width:1100px;margin:1.5em auto;padding:0 1em}}
 article{{display:none}}article:target{{display:block}}body:not(:has(article:target)) #p0{{display:block}}
 .two{{display:grid;grid-template-columns:1fr 1fr}}section{{padding:0 1.5em;min-width:0}}section+section{{border-left:3px solid #8888}}h2{{text-align:center;margin:.2em}}

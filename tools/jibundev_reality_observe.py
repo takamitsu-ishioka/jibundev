@@ -8,8 +8,8 @@ commit = {r: git(r, "rev-parse", "--short", "HEAD") + ("+未commit" if git(r, "s
 ts = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 out = []
 # この道具自身は、ほかの部品の名前を含むだけで、呼び出してはいない
-SELF = {"tools/jibundev_reality_observe.py", "tools/jibundev_reality_observe.sh", "tools/jibundev_ideal_reality_render.py", "tools/jibundev_ideal_reality_render.sh",
-        "tools/jibundev_ideal_reality_build.sh", "tools/jibundev_concept_figure.py"}
+SELF = {"tools/jibundev_reality_observe.py", "tools/jibundev_reality_observe.sh", "tools/jibundev_model_render.py", "tools/jibundev_model_render.sh",
+        "tools/jibundev_model_build.sh", "tools/jibundev_model_figure.py"}
 def hits(r, path, pat):
     if path not in files[r]: return []
     with open(os.path.join(REPO[r], path), encoding="utf-8", errors="replace") as f:

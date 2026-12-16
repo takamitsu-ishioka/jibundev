@@ -1,11 +1,11 @@
-# jibundev_ideal_reality_render.py が使う、概念図の部品。単独では実行しない。
+# jibundev_model_render.py が使う、概念図の部品。単独では実行しない。
 import html, os, re, sys
 h = html.escape
 DEFS = '<defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>'
 def ideal_svg(root):   # 解説ページの同心円をそのまま使う
     with open(os.path.join(root, "takamitsu-ishioka.github.io/systems/index.html"), encoding="utf-8") as f:
         m = re.search(r"<svg.*?</svg>", f.read(), re.S)
-    if not m: sys.exit("jibundev_concept_figure: no <svg> in systems/index.html. Next: check the page")
+    if not m: sys.exit("jibundev_model_figure: no <svg> in systems/index.html. Next: check the page")
     return m.group(0)
 def reality_svg(R, ID):   # 観測の値から、箱と線を決める
     J = "JibunDev"; W = f"{J}/Ghost/世界モデルへの道"
