@@ -13,7 +13,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## AI Usage Fees
 
-- The AI that works inside JibunDev is Claude Code. You need a paid Claude plan (the author uses the cheapest one, Pro). That fee is separate from the price of JibunDev, and you pay it to Anthropic.
+- The AI that works inside JibunDev is Claude Code. You need a paid Claude plan (for ordinary use, you can start with the cheapest one, Pro). That fee is separate from the price of JibunDev, and you pay it to Anthropic.
 
 ## Terms of Use (License)
 

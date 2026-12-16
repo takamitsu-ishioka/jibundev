@@ -33,7 +33,7 @@ There are also apps for smartphones and computers.
 
 ## A Paid Plan Is Required to Use JibunDev
 
-Claude Code is available only with a paid plan. The author uses the cheapest one, **Pro**.
+Claude Code is available only with a paid plan. The author built JibunDev on the cheapest one, **Pro**. On December 16, 2026, the author moved up to Max after starting to prototype a tool that runs many AIs at the same time for long periods. For ordinary use, you can start with Pro.
 
 - Pro pricing (confirmed on December 12, 2026 on the [official pricing page](https://claude.com/pricing))
   - Monthly billing: 20 dollars per month
