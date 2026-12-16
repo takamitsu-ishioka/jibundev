@@ -4,7 +4,7 @@
 
 いま使っている道具に満足していないヒトが、AI と対話しながら、その不便をなくす道具を自分で作れるようにする。
 
-この README は作る側のためのもの。潜在顧客に見せる紹介ページは `index.md`（GitHub Pages の表紙: https://takamitsu-ishioka.github.io/jibundev/ 。実現手段は当面見せない）。
+この README は作る側のためのもの。潜在顧客に見せる紹介ページは `index.md`（GitHub Pages の表紙: https://takamitsu-ishioka.github.io/jibundev/ 。本文では実現手段を見せない。知りたい人は「読む」から）。
 
 ## 構成
 
