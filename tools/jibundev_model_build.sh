@@ -26,6 +26,6 @@ DIR="$SCRIPT_DIR/../jibundev_model"
 } >&2
 observed="$("$SCRIPT_DIR/jibundev_reality_observe.sh" "$1" "$2")"
 printf "%s\n" "$observed" >> "$DIR/_observations.jsonl"
-page="$("$SCRIPT_DIR/jibundev_model_render.sh" "$DIR/ideal.jsonl" "$DIR/_observations.jsonl" "$1" html)"
+page="$("$SCRIPT_DIR/jibundev_model_render.sh" "$DIR/ideal.jsonl" "$DIR/_observations.jsonl" "$DIR/terms.jsonl" "$1" html)"
 printf "%s\n" "$page" > "$DIR/_index.html"
 echo "$BASENAME: OK. Next: chrome.sh $(realpath "$DIR/_index.html")" >&2
