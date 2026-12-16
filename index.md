@@ -25,6 +25,8 @@
 
 ほかの記録は、<a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">対話の記録の一覧</a>にあります。
 
+この再生の仕組みは <a href="https://takamitsu-ishioka.github.io/systems/platon.html" target="_blank">PLATON</a> といいます。
+
 ## 作ったひと
 
 **山田喜三郎（本名: 石岡隆光）**。1957 年生まれのプログラマーです。

@@ -25,6 +25,8 @@ You can replay real conversations between the author and AI as they happened. Th
 
 For more, see the <a href="https://takamitsu-ishioka.github.io/survival-strategy/platon/" target="_blank">list of all recorded conversations</a> (in Japanese; one record is also available in English).
 
+The system that replays them is called <a href="https://takamitsu-ishioka.github.io/systems/platon.html" target="_blank">PLATON</a> (page in Japanese).
+
 ## The Creator
 
 **Kisaburo Yamada (real name: Takamitsu Ishioka)**. I'm a programmer born in 1957.
