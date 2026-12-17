@@ -12,3 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+
+{% if page.path == "index.md" %}
+<!-- JibunDev: どこまで読まれたかの計測（日本語のトップページだけ） -->
+<link rel="stylesheet" href="{{ '/assets/css/read_log.css' | relative_url }}">
+{% endif %}

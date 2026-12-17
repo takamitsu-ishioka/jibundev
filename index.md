@@ -112,3 +112,6 @@ echo '@~/jibundev/constitution/CLAUDE.md' >> ~/.claude/CLAUDE.md
 ---
 
 作者: 山田喜三郎（石岡隆光） ／ 改変・再配布は自由です（クレジットを残してください）。
+
+<small>このページは、どこまで読まれたかを数えています。残すのは、時刻・読み進んだ見出し・押したリンク・どこから来たか・ブラウザーの種類です。Cookie で追いかけず、IP アドレスは記録しません。</small>
+<img src="https://www.starship.jp/c/jibundev/open.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">
