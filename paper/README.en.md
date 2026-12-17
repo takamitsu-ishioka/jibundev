@@ -11,6 +11,7 @@ The goal is to build authority in order to raise JibunDev's profile (decided by 
 - Approach: Write one manuscript and submit it to Digital Practice (peer-reviewed, rolling submissions) as soon as it is finished. Shorten the same content and also apply to the March session of the Information Systems and Social Environment Study Group (IS)
 - Costs are borne by Kisaburo Yamada. Before paying, regardless of the amount, show him an estimate
 - The earlier the submission, the better
+- `draft.md` is always kept at the latest version as of that time, whether or not it will be submitted. When it is needed, the latest version at that time is submitted as is (decided by Kisaburo Yamada, 2026-12-17). The version submitted on 2026-12-15 is at commit `87a7dba`
 - 2026-12-15: Submitted to the journal Digital Practice (by email to tdp@ipsj.or.jp. Attachments: PDF, the full set of LaTeX source files, and the author checklist). Waiting for the receipt (submission number)
 - 2026-12-15: Decided to submit to Digital Practice immediately, without sending the inquiries (double submission, author name notation). Presentation at the IS study group is on hold while the submission is under review (because the handling of double submission is unclear)
 
@@ -54,13 +55,14 @@ Source: https://ipsj-is.jp/
 ## Materials for Revising the Paper
 
 - Section 4.1 (Origin of the Components) and Table 2: The starting point of the 4-layer structure. At 09:20 on 2026-12-12, a former colleague replied on the mailing list, "I use a paid Claude plan, but I don't use Windows." → The author begins considering a Mac version → In a long dialogue with ChatGPT, "it would be enough to separate the JibunDev core from the installer" → In a further long dialogue, the 4-layer model (12-15). Evidence that the structure grew organically from a remark from outside, rather than from a prior design. The intermediate dialogue with ChatGPT has not been preserved (confirmed 2026-12-15). To be shown through the starting-point email, the end-point PLATON record "Birth of the Onion," and the author's testimony
+- Abstract, Section 3.1, Figure 1, Section 3.2, Section 4.2, Section 6.1, Section 6.3: On 2026-12-17 the path rules were changed from "human or AI" to "internal or external," and `draft.md` was updated accordingly. The submitted version differs here, so this change has to be explained when revising in response to reviews
 
 ## Files
 
 | File | Contents |
 |---|---|
 | `outline.md` | Chapter structure and the evidence for each chapter |
-| `draft.md` | First draft of the main text (unreviewed). Public: https://jibundev.starship.jp/paper/draft.html |
+| `draft.md` | Main text, always the latest version (unreviewed). Public: https://jibundev.starship.jp/paper/draft.html |
 | `fig1_onion.svg` | Figure 1 (4-layer structure) |
 | `biography.md` | The author's biography (to be included in the final manuscript after acceptance) |
 | `related_work.md` | Candidates for related work (unread. Verify against the original sources before citing) |

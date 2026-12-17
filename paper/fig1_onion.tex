@@ -8,17 +8,17 @@
 \draw[draw=gray,fill=ringl] (180,190) circle (20.5mm);
 \draw[draw=gray,fill=ringk] (180,190) circle (11.5mm);
 \node at (180,18) {\textbf{JibunDev（玉ねぎ全体）}};
-\node at (180,60) {\textbf{PLATON（見せる）}};
-\node at (180,94) {\textbf{Ghost（通信）}};
+\node at (180,60) {\textbf{PLATON（対外）}};
+\node at (180,94) {\textbf{Ghost（対内）}};
 \node at (180,128) {\textbf{LLint（殻・超自我）}};
 \node at (180,182) {\textbf{世界モデル}};
 \node[font=\scriptsize] at (180,200) {JibunDev Kernel};
-\draw[fill=white,draw=gray,rounded corners=2pt] (30,372) rectangle (110,406);
-\node at (70,389) {ヒト};
-\draw[fill=white,draw=gray,rounded corners=2pt] (240,372) rectangle (320,406);
-\node at (280,389) {外部の AI};
-\draw[acc,line width=1.2pt,<->,>=stealth] (70,370) -- (70,298);
-\draw[acc,line width=1.2pt,<->,>=stealth] (280,370) -- (280,256);
+\draw[fill=white,draw=gray,rounded corners=2pt] (20,370) rectangle (120,414);
+\node[font=\footnotesize,align=center] at (70,392) {外部の\\情報処理主体};
+\draw[fill=white,draw=gray,rounded corners=2pt] (230,370) rectangle (330,414);
+\node[font=\footnotesize,align=center] at (280,392) {内部の\\情報処理主体};
+\draw[acc,line width=1.2pt,<->,>=stealth] (70,368) -- (70,298);
+\draw[acc,line width=1.2pt,<->,>=stealth] (280,368) -- (280,256);
 \node[font=\scriptsize,anchor=west] at (76,345) {PLATON 経由};
 \node[font=\scriptsize,anchor=east] at (274,345) {Ghost に直接};
 \end{tikzpicture}

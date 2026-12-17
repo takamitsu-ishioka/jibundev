@@ -9,19 +9,19 @@ eaffiliation: "dominosoft, LLC"
 email: "y.kisaburo@gmail.com"
 jkeyword: "世界モデル，LLM エージェントとの協業，知的生産支援環境"
 ekeyword: "world model, collaboration with LLM agents, intellectual production support environment"
-eabstract: "This paper reports JibunDev, an intellectual-production support environment that places the user's context—ways of thinking, rules, and past decisions—at its core as a world model. Most LLM-based development support consists of tools that make work faster, and they do not hold the user's context. In JibunDev, records of work are accumulated as precedents, from which rules and a constitution are cultivated to form the world model. The world model is wrapped by a consistency-checking layer (LLint), outside of which sits a natural-language communication layer (Ghost), and the outermost layer is a presentation layer (PLATON). Every path from the outside to the world model passes through the checking layer. This four-layer structure was not designed in advance; it was discovered while discussing with an AI the relationships among components that had been built for separate purposes, and that process is also made public. From the first commit until the structure was settled took about 6 days, and the lower bound on working time was about 15 hours. This paper reports the structure and the rules governing the paths, the process by which the structure emerged on its own, and practice in collaboration between multiple AIs and a human, and discusses the benefits, hypotheses regarding safety, and limitations."
+eabstract: "This paper reports JibunDev, an intellectual-production support environment that places the user's context—ways of thinking, rules, and past decisions—at its core as a world model. Most LLM-based development support consists of tools that make work faster, and they do not hold the user's context. In JibunDev, records of work are accumulated as precedents, from which rules and a constitution are cultivated to form the world model. The world model is wrapped by a consistency-checking layer (LLint), outside of which sits an internal-facing layer (Ghost), and the outermost layer is an external-facing layer (PLATON). Paths are divided only by whether the counterpart is internal or external; humans, AIs, and deterministic machines are not distinguished. Every path to the world model passes through the checking layer. This four-layer structure was not designed in advance; it was discovered while discussing with an AI the relationships among components that had been built for separate purposes, and that process is also made public. From the first commit until the structure was settled took about 6 days, and the lower bound on working time was about 15 hours. This paper reports the structure and the rules governing the paths, the process by which the structure emerged on its own, and practice in collaboration between multiple AIs and a human, and discusses the benefits, hypotheses regarding safety, and limitations."
 ---
 
 <!--
-状態: 第 1 稿（2026-12-15）。Claude Code が outline.md と公開記録から一気に生成し、まだ著者（山田喜三郎）の校閲を受けていない。
+状態: 最新版（2026-12-17 更新）。Claude Code が outline.md と公開記録から生成し、まだ著者（山田喜三郎）の校閲を受けていない。
 数値は 2026-12-15 時点。参考文献 9（McKeeman）の巻・号・ページは記憶によるもので、原典で未確認。
 -->
 
-> **第 1 稿（2026-12-15）**：Claude Code が公開記録から生成し、著者はまだ校閲していません。数値は 2026-12-15 時点です。
+> **最新版（2026-12-17 更新）**：Claude Code が公開記録から生成し、著者はまだ校閲していません。数値は、断りのないかぎり 2026-12-15 時点です。2026-12-15 に投稿した版は [Git の履歴](https://github.com/takamitsu-ishioka/jibundev/blob/87a7dba/paper/draft.md)にあります。
 
 # 概要
 
-本稿は、利用者の文脈――考え方・規則・過去の判断――を世界モデルとして核に置く知的生産支援環境 JibunDev を報告する。LLM による開発支援の多くは作業を速くする道具であり、利用者の文脈を持たない。JibunDev では、仕事の記録を判例として蓄え、そこから規則と憲法を育てて世界モデルとする。世界モデルを整合性検査の層（LLint）が包み、その外に自然言語の通信層（Ghost）、最外層に提示層（PLATON）を置く。外部から世界モデルへの経路は、すべて検査層を通る。この 4 層構造は事前に設計したものではなく、別々の目的で作った部品の関係を AI と議論する中で見つかったものであり、その過程も公開している。最初のコミットから構造が定まるまでは約 6 日、作業時間の下限は約 15 時間であった。本稿では、構造と経路の規則、構造が自生した過程、複数の AI とヒトの協業での実践を報告し、利点・安全性に関する仮説・限界を論じる。
+本稿は、利用者の文脈――考え方・規則・過去の判断――を世界モデルとして核に置く知的生産支援環境 JibunDev を報告する。LLM による開発支援の多くは作業を速くする道具であり、利用者の文脈を持たない。JibunDev では、仕事の記録を判例として蓄え、そこから規則と憲法を育てて世界モデルとする。世界モデルを整合性検査の層（LLint）が包み、その外に対内の層（Ghost）、最外層に対外の層（PLATON）を置く。経路は相手が内部か外部かだけで分け、ヒト・AI・決定論機械を区別しない。世界モデルへの経路は、すべて検査層を通る。この 4 層構造は事前に設計したものではなく、別々の目的で作った部品の関係を AI と議論する中で見つかったものであり、その過程も公開している。最初のコミットから構造が定まるまでは約 6 日、作業時間の下限は約 15 時間であった。本稿では、構造と経路の規則、構造が自生した過程、複数の AI とヒトの協業での実践を報告し、利点・安全性に関する仮説・限界を論じる。
 
 # 1. はじめに
 
@@ -31,7 +31,7 @@ LLM を使ったコーディング支援が普及し、自然言語で依頼す�
 
 本稿は、利用者の文脈を世界モデルと呼び、それをシステムの核に置く知的生産支援環境 JibunDev を報告する。本稿の主張は次の 3 点である。
 
-1. 世界モデルを核とし、整合性検査（LLint）・通信（Ghost）・提示（PLATON）の層が同心に包む 4 層構造と、その経路の規則（世界モデルへは必ず検査層を通る）。
+1. 世界モデルを核とし、整合性検査（LLint）・対内（Ghost）・対外（PLATON）の層が同心に包む 4 層構造と、その経路の規則（世界モデルへは必ず検査層を通る）。
 2. この構造は事前に設計されたのではなく、別々の目的で作られた部品の関係として見つかった。その過程は、捨てた案を含めて公開記録として残っている。
 3. 複数の AI（Claude Code、ChatGPT、Codex）と 1 人のヒトが協業する開発で、この構造と検証法（後述の DJC）が実際に働いた事例。
 
@@ -76,21 +76,21 @@ JibunDev は、次の 4 層から成る同心の構造をとる（図 1）。
 
 - **核：世界モデル（JibunDev Kernel）**。2.2 節の憲法と判例。
 - **殻：LLint**。世界モデルを包み、世界モデルとほかのすべての部品の間に必ず入る。文書を命題のつながりに分解し、世界モデルと照らし合わせて、論理の飛躍・矛盾・足りない前提を見つける[11]。作者は LLint を「超自我」と呼ぶ。ただし、不整合を見つけても、どちらが正しいかは決めない。新しい命題を捨てるか、世界モデルを直すか、判断を保留するかは、ヒト（知性体）が決める。
-- **通信：Ghost**。ヒト・組織・機械などの情報処理主体を包み、ほかの情報処理主体と自然言語で対話できるようにする[12]。外に対しては自然言語での通信を可能にし、内に対しては包んだ主体の計算量を減らす。
-- **提示：PLATON**。いちばん外側の層で、推論の過程をヒトに見せる。対話の記録を文字のまま再生し、要所で止めて解説を出す静的なページを作る[13]。
+- **対内：Ghost**。ヒト・組織・機械などの情報処理主体を包み、内部の情報処理主体と自然言語で直接対話する[12]。相手に対しては自然言語での通信を可能にし、包んだ主体に対してはその計算量を減らす。
+- **対外：PLATON**。いちばん外側の層で、外部の情報処理主体はここを経由する。いまある部分は、推論の過程を見せる「対話の再生」である。対話の記録を文字のまま再生し、要所で止めて解説を出す静的なページを作る[13]。
 
 JibunDev という名前は、このどれか一つの層ではなく、玉ねぎ全体を指す。
 
-<figure style="text-align:center"><img src="fig1_onion.svg" alt="JibunDev の 4 層構造" width="360"><figcaption>図 1：JibunDev の 4 層構造。内側から世界モデル（JibunDev Kernel）、LLint、Ghost、PLATON。ヒトは PLATON を通り、外部の AI は Ghost と直接つながる。どちらも世界モデルへは LLint を通る。</figcaption></figure>
+<figure style="text-align:center"><img src="fig1_onion.svg" alt="JibunDev の 4 層構造" width="360"><figcaption>図 1：JibunDev の 4 層構造。内側から世界モデル（JibunDev Kernel）、LLint、Ghost、PLATON。外部の情報処理主体は PLATON を経由し、内部の情報処理主体は Ghost と直接つながる。どちらも世界モデルへは LLint を通る。</figcaption></figure>
 
 ## 3.2 経路の規則
 
-外部との接続は 2 種類ある。
+情報処理主体との接続は 2 種類ある。分けるのは、相手が内部か外部かだけである。内部とは、login して書き込めるユーザーをいう。相手がヒトか、AI か、決定論機械かは区別しない。
 
-- ヒトとは、PLATON を通してつながる（ヒト ↔ PLATON ↔ Ghost ↔ LLint ↔ 世界モデル）。
-- 外部の AI とは、Ghost が直接つながる（外部の AI ↔ Ghost ↔ LLint ↔ 世界モデル）。
+- 内部の情報処理主体は、Ghost に直接つながる（内部 ↔ Ghost ↔ LLint ↔ 世界モデル）。
+- 外部の情報処理主体は、PLATON を経由してつながる（外部 ↔ PLATON ↔ Ghost ↔ LLint ↔ 世界モデル）。
 
-どちらの経路でも、世界モデルに届くには LLint を通る。PLATON は相手（ヒトか AI か）によって通るかどうかが変わる境界であり、LLint は対象（世界モデル）によって必ず通る境界である。
+どちらの経路でも、世界モデルに届くには LLint を通る。PLATON は相手（内部か外部か）によって通るかどうかが変わる境界であり、LLint は対象（世界モデル）によって必ず通る境界である。
 
 ## 3.3 一般のオニオンアーキテクチャとの違い
 
@@ -116,6 +116,8 @@ JibunDev という名前は、このどれか一つの層ではなく、玉ね�
 
 捨てた案は、部品を並列に並べる構造と、「知的活動層」という名前である。この対話は 26 発言・図 8 枚の再生ページとして公開しており[14]、最初の図の版も Git の履歴に残っている。
 
+経路の規則は、2 日後の 2026-12-17 に改まった。きっかけは、「Ghost をそのまま外部インタフェース層にすべきか否か」という著者の問いである。AI（Claude Code）との対話で、著者は「PLATON の意味を変えましょう。対外インタフェース層の名前とする。玉ねぎの最外層。」と述べ、続いて「対外も対内も：情報処理主体(ヒトとAIと決定論機械)を区別しない。」と決めた。転換点 5 の「対人」「対 AI」という区別は捨てられ、「内部」「外部」に置き換わった。層の数と順序、世界モデルへは必ず LLint を通るという規則は変わっていない。
+
 ## 4.3 経過時間と所要時間
 
 表 2 に経過を示す。
@@ -129,6 +131,7 @@ JibunDev という名前は、このどれか一つの層ではなく、玉ね�
 | 2026-12-09 午前 | AI との対話の中で製品の構想が生まれ、12:36 に開発を始める | 当日の対話の記録（note の記事として公開） |
 | 2026-12-09 13:17 | JibunDev の最初のコミット（憲法・判例・インストーラー） | Git の履歴 |
 | 2026-12-15 | 4 層構造が定まる | 公開した対話の記録[14] |
+| 2026-12-17 | 経路の規則を、ヒトか AI かから、内部か外部かに改める | Git の履歴 |
 
 どの研究も、著者のそれまでの経験の上に立っている。それを遡れば、著者の誕生にまで行き着く。本稿でも、表 2 の前史は背景として示すにとどめ、経過時間と所要時間は JibunDev の着想（2026-12-09）から数える。
 
@@ -143,9 +146,9 @@ JibunDev という名前は、このどれか一つの層ではなく、玉ね�
 
 ## 5.1 推論過程の公開：PLATON
 
-設計の文書には、結論と根拠だけが残り、捨てた案や前提が覆った瞬間は消える。読む人は、なぜその結論なのかを考え直すか、書いた人に質問することになる。JibunDev では、設計案を「結論と決めてほしいこと」「判断が動いた箇所の問答（発言は原文で引用し、捨てた案も残す）」「生の記録へのリンク」の 3 層で示すことを憲法で定めている。PLATON は、このうち 2 層目を、時間の流れごと見せる道具である。
+設計の文書には、結論と根拠だけが残り、捨てた案や前提が覆った瞬間は消える。読む人は、なぜその結論なのかを考え直すか、書いた人に質問することになる。JibunDev では、設計案を「結論と決めてほしいこと」「判断が動いた箇所の問答（発言は原文で引用し、捨てた案も残す）」「生の記録へのリンク」の 3 層で示すことを憲法で定めている。PLATON の「対話の再生」は、このうち 2 層目を、時間の流れごと見せる道具である。
 
-PLATON の入力は、題・要約・出どころ・決定事項と、発言の列（話し手・本文・任意の解説・任意の図）から成る JSON の交換形式である。ビルダーがこれを検査し、静的なページを決定論的に作る。2026-12-15 の時点で 6 本の記録を公開している。
+その入力は、題・要約・出どころ・決定事項と、発言の列（話し手・本文・任意の解説・任意の図）から成る JSON の交換形式である。ビルダーがこれを検査し、静的なページを決定論的に作る。2026-12-15 の時点で 6 本の記録を公開している。
 
 私的な対話を第三者に読める形にする際には、文脈の欠落が問題になった。例えば、退職の予定や、ほかの部品の名前は、対話の当事者には自明でも、読者には通じない。最初は「発言 52 を参照」のように番号で参照する補足を付けたが、再生中の読者が先の発言を探すことはできないと指摘され、説明はつまずいたその場に置くことにした。AI が後から足した補足には「（補足）」と明記し、元の解説と区別している。
 
@@ -165,7 +168,7 @@ JibunDev の開発では、Claude Code、ChatGPT、Codex と著者が、同じ G
 
 **検査の機会の保証**：世界モデルへの経路が LLint に限られるので、世界モデルに出入りする命題が検査を受ける機会は、構造として保証される。ただし、保証されるのは検査の機会であって、検出の能力ではない。
 
-**提示と通信の分離**：ヒトに見せる層（PLATON）と、主体どうしが対話する層（Ghost）を分けたので、多くの場合、相手がヒトか AI かで経路を変えられる。AI どうしは、ヒト向けの表示を介さずに対話できる。
+**内部と外部の分離**：経路を、相手の種類ではなく権限（login して書き込めるか）で分けるので、どちらの経路かを機械的に判定できる。相手がヒトか AI かを見分ける必要はない。
 
 **過程の公開**：構造が見つかった過程が、捨てた案を含めて再生できる形で残っている。読む人は、結論だけでなく、前提が覆った瞬間を概ね追体験できる。
 
@@ -180,6 +183,7 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 - **実践者が 1 人**：本稿の実践は、作者 1 人のものである。ほかの利用者による評価はまだ無い。
 - **期間が短い**：JibunDev のリポジトリは 2026-12-09 に始まった。前史として、指示書の育成（2026-08〜）と記事（2025-04〜）があるが、4 層構造が定まってからの運用はこれからである。
 - **LLint は試作**：LLint は試作（PoC）の段階であり、殻としての働きの多くは、現在は憲法の規則と手順（副作用の前にヒトの判断を求める、など）が代行している。
+- **実装が構造に追いついていない**：4 つの部品はまだ互いに接続されていない。Ghost の LAN の入口は login を求めず、PLATON にあるのは対話の再生だけである。構造（理想）と実装（現実）の違いは、並べて見比べられるページで公開している[19]（2026-12-17 時点）。
 - **層の間の手順が未定**：層どうしの通信・許可の手順と、その実装は決まっていない。
 
 # 7. 関連研究
@@ -196,7 +200,7 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 
 # 8. おわりに
 
-本稿では、利用者の世界モデルを核とし、整合性検査・通信・提示の層が同心に包む知的生産支援環境 JibunDev を報告した。この 4 層構造は、別々の目的で作られた部品の関係として、AI との議論の中で見つかった。最初のコミットから構造が定まるまでは約 6 日、作業時間の下限は約 15 時間であった。今後は、ほかの利用者による実践、LLint の実装、層の間の通信・許可の手順の設計と、安全性に関する仮説の検証を行う。
+本稿では、利用者の世界モデルを核とし、整合性検査・対内・対外の層が同心に包む知的生産支援環境 JibunDev を報告した。この 4 層構造は、別々の目的で作られた部品の関係として、AI との議論の中で見つかった。最初のコミットから構造が定まるまでは約 6 日、作業時間の下限は約 15 時間であった。今後は、ほかの利用者による実践、LLint の実装、層の間の通信・許可の手順の設計と、安全性に関する仮説の検証を行う。
 
 # 謝辞
 
@@ -222,3 +226,4 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 16. H. Lieberman, F. Paternò, V. Wulf (eds.): End User Development, Human-Computer Interaction Series, Springer (2006). doi:10.1007/1-4020-5386-X
 17. I. Weber: Feasibility of AI-Assisted Programming for End-User Development, Lecture Notes in Networks and Systems, pp.1043-1053, Springer (2026). doi:10.1007/978-3-032-20897-2_73
 18. JibunDev: https://github.com/takamitsu-ishioka/jibundev
+19. jibundevモデル（理想と現実）: https://jibundev.starship.jp/jibundev_model/
