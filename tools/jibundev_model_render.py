@@ -14,7 +14,8 @@ for r in I.values():
             n = [(i, s.strip()) for i, s in enumerate(f, 1) if r["find"] in s]
         if len(n) != 1: sys.exit(f"jibundev_model_render: source of '{r['path']}' found {len(n)} times. Next: fix 'find' in {ideal_file}")
         r["evidence"] = [{"file": r["source"], "line": n[0][0], "text": n[0][1]}]
-    else: r["method"] = r["note"]
+    if "note" in r: r["method"] = r["note"]
+    elif "source" not in r: sys.exit(f"jibundev_model_render: '{r['path']}' has neither source nor note. Next: fix {ideal_file}")
 for X in (I, R):
     for p in X:
         if "/" in p and p.rpartition("/")[0] not in X: sys.exit(f"jibundev_model_render: no parent for '{p}'")

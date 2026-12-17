@@ -37,6 +37,11 @@ add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" i
 ASK, ENTRY, SYNC = "bin/ghost_ask.sh", "bin/ghost_ask_lan_entry.sh", "bin/ghost_persona_sync.sh"
 W = f"{J}/Ghost/世界モデルへの道"
 add(f"{J}/Ghost", "", "届いた質問に、読み取り専用の Claude が答える", hits("ghost", ASK, r"^claude -p"))
+SSHD = "bin/ghost_ask_lan_sshd_setup.sh"
+n = hits("ghost", SSHD, r"^\s*(AuthenticationMethods none|PermitEmptyPasswords yes)")
+add(f"{J}/Ghost/相手", "LAN の誰でも（login 不要）" if len(n) == 2 else "不明", "LAN の入口は鍵もパスワードも求めない。質問者の名前は自己申告", n + hits("ghost", SSHD, r"^\s*AcceptEnv GHOST_ASKER"))
+k = [h for p in files["ghost"] if p.startswith("bin/") for h in hits("ghost", p, r"\b(logout|loginctl|pkill|usermod -L|passwd -l)\b") if not h["text"].startswith("echo ")]
+add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else "ない", f"ghost の bin/ で、注釈・案内文以外に強制 logout やアカウント停止の命令がある行: {len(k)}", k, "logout・loginctl・pkill・usermod -L・passwd -l を検索した")
 add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh"))
 e = hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh") + hits("ghost", ASK, r'question="\$\{SSH_ORIGINAL_COMMAND')
 add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "SSH で届いた質問を受け取る", e)
@@ -51,6 +56,7 @@ if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep�
 add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
 add(f"{J}/PLATON/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
+add(f"{J}/PLATON/相手", "ページを見るヒト" if b else "不明", "作るのはヒトが見るページ。AI・機械向けの口の有無は、コードから自動では判定していない", b)
 c = calls(r"(?i)platon", "platon")
 add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js・Makefile・bin/ghost* を検索した")
 i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")

@@ -1,14 +1,17 @@
-{"path": "JibunDev", "value": "", "text": "世界モデルを核にした「玉ねぎ」。LLint、Ghost、PLATON の順に包む", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<p>JibunDev は、世界モデルを核に"}
-{"path": "JibunDev/世界モデル", "value": "", "text": "考え方・規則・過去の判断を、AI が読める形にした核", "source": "takamitsu-ishioka.github.io/systems/jibundev.html", "find": "<p>玉ねぎの核は"}
+{"path": "JibunDev", "value": "", "text": "世界モデルを核にした「玉ねぎ」。LLint、Ghost、PLATON の順に包む。全体も部分も「系」と呼ぶ。clone は部分ではなく、別の全体", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<p>JibunDev は、世界モデルを核に", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/世界モデル", "value": "", "text": "考え方・規則・過去の判断を、AI が読める形にした核。書き換えられるのは、その JibunDev の持ち主だけ", "source": "takamitsu-ishioka.github.io/systems/jibundev.html", "find": "<p>玉ねぎの核は", "note": "2026-12-17 の山田喜三郎の決定"}
 {"path": "JibunDev/世界モデル/正本の形式", "value": ".wm", "text": "正本は LLint の .wm。Markdown はそれを書き出したもの", "note": "2026-12-12 の山田喜三郎の決定"}
 {"path": "JibunDev/世界モデル/判例", "value": "ある", "text": "仕事の記録から判例が生まれ、規則と憲法が育つ", "source": "takamitsu-ishioka.github.io/systems/jibundev.html", "find": "<p>玉ねぎの核は"}
 {"path": "JibunDev/LLint", "value": "", "text": "世界モデルを包む殻（超自我）", "source": "takamitsu-ishioka.github.io/systems/llint.html", "find": "世界モデルを包む殻（超自我）</b>"}
 {"path": "JibunDev/LLint/検査の部品", "value": "ある", "text": "論理の飛躍・矛盾・足りない前提を見つける", "source": "takamitsu-ishioka.github.io/systems/llint.html", "find": "<p>文書を命題のつながりに分解し"}
 {"path": "JibunDev/LLint/ほかの部品との間", "value": "必ず入る", "text": "世界モデルと、ほかのすべての部品の間に必ず入る", "source": "takamitsu-ishioka.github.io/systems/llint.html", "find": "世界モデルを包む殻（超自我）</b>"}
-{"path": "JibunDev/Ghost", "value": "", "text": "通信の層。情報処理主体を包み、自然言語で対話する", "source": "takamitsu-ishioka.github.io/systems/ghost.html", "find": "<b>通信の層</b>"}
-{"path": "JibunDev/Ghost/世界モデルへの道", "value": "", "text": "外部の AI の質問が、世界モデルに届くまで", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>どちらの道でも"}
-{"path": "JibunDev/Ghost/世界モデルへの道/入口", "value": "Ghost に直接", "text": "外部の AI とは、Ghost が直接つながる", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>外部の AI とは"}
+{"path": "JibunDev/Ghost", "value": "", "text": "対内の系。自然言語で質問に答える", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/Ghost/相手", "value": "内部の情報処理主体", "text": "書き込み可能な login ユーザー。ヒト・AI・決定論機械を区別しない", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/Ghost/不審な挙動への対処", "value": "ある", "text": "不審なら問い質し、答えがおかしければ、LAN 内の root ユーザーの許可を受けてから強制 logout する。見つけるのが LLint か別の部品かは未決", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/Ghost/世界モデルへの道", "value": "", "text": "内部の情報処理主体の質問が、世界モデルに届くまで", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/Ghost/世界モデルへの道/入口", "value": "Ghost に直接", "text": "内部の情報処理主体は、Ghost に直接つながる", "note": "2026-12-17 の山田喜三郎の決定"}
 {"path": "JibunDev/Ghost/世界モデルへの道/LLint の検査", "value": "通る", "text": "世界モデルに届くには LLint を通る", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>どちらの道でも"}
-{"path": "JibunDev/PLATON", "value": "", "text": "いちばん外側の、見せる層", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "いちばん外側の、見せる層</b>"}
-{"path": "JibunDev/PLATON/対話の再生", "value": "ある", "text": "対話のログを文字のまま再生し、要所で止めて解説を出す", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "<p>対話のログを文字のまま"}
-{"path": "JibunDev/PLATON/ほかの層との接続", "value": "ある", "text": "ヒトとは、PLATON を通してつながる", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>ヒトとは"}
+{"path": "JibunDev/PLATON", "value": "", "text": "対外の系。玉ねぎの最外層。部分の名前は platon_xxx とする", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/相手", "value": "外部の情報処理主体", "text": "login ユーザーでないもの。ヒト・AI・決定論機械を区別しない", "note": "2026-12-17 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/対話の再生", "value": "ある", "text": "対話のログを文字のまま再生し、要所で止めて解説を出す。部分としての名前（platon_xxx）は未決", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "<p>対話のログを文字のまま"}
+{"path": "JibunDev/PLATON/ほかの層との接続", "value": "ある", "text": "外部の情報処理主体は、PLATON を経由してつながる", "note": "2026-12-17 の山田喜三郎の決定"}
