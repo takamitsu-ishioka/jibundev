@@ -1,4 +1,6 @@
 # GitHub Pages（Jekyll）の設定。読む人向けでない作業用の文書を、サイトに出さない。
+# intro_source/: トップページの紹介の台本と組み立ての道具。組み立てた結果は intro/ に出る
 # book/目次.md: 入門書の執筆の計画（目次の案と、決めていないこと）。リポジトリには残す
 exclude:
   - "book/目次.md"
+  - "intro_source"

@@ -4,7 +4,7 @@
 
 ### すべての人の、すべての知的生産の支援
 
-<!-- JibunDev: PLATON で再生する紹介。中身は intro/（_intro_platon/install_to_site.sh で作る） -->
+<!-- JibunDev: PLATON で再生する紹介。中身は intro/（intro_source/ で作る） -->
 <style>
 .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:20px 0}
 .intro>div{border:1px solid #d0d7de;border-radius:12px;padding:16px;text-align:center}

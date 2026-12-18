@@ -1,0 +1,1 @@
+AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん（長老ボイス）。AivisSpeech で合成。音声ファイルはこのページの利用条件の対象外で、それぞれの声の規約に従う（銀芽・金苗: https://aiseiyou.com/ 、ほかは ACML 1.0: https://github.com/Aivis-Project/ACML ）。
