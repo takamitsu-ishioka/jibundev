@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLATON — 困りごとを話すと、道具が残る</title><link rel="stylesheet" href="style.css"><style>/* JibunDev: 「声で聞く」が押されたことを数える。見た目は変わらない */#listen:active{background-image:url(https://www.starship.jp/c/jibundev/click_general.gif)}</style></head>
+<body><main><header><p class="kicker">2026年12月18日（創作）</p><h1>PLATON<br><span>推論の「動くビュー」</span></h1><p>チラシを 1 枚頼んだら、AI が聞き返してきた。JibunDev の紹介。</p><p class="muted">紹介のために作った架空の対話。実際の利用者の記録ではない。台本は Claude が下書きし、山田喜三郎が選んだ。</p><p class="muted">音声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん（長老ボイス）。AivisSpeech で合成。音声ファイルはこのページの利用条件の対象外で、それぞれの声の規約に従う（銀芽・金苗: https://aiseiyou.com/ 、ほかは ACML 1.0: https://github.com/Aivis-Project/ACML ）。</p></header>
+<nav><a href="#replay">動くビュー</a><a href="#memo">対話メモ</a><a href="#decision">決定事項</a></nav>
+<section id="replay"><h2>困りごとを話すと、道具が残る</h2><div class="player"><div class="controls"><fieldset class="box"><legend>解説</legend><label><input id="notes" type="checkbox" checked> 表示</label><label><input id="pause-at-note" type="checkbox" checked> 出たら一時停止</label></fieldset><fieldset class="box"><legend>速度</legend><select id="speed" aria-label="速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></fieldset></div><div class="controls"><span class="group"><button id="reset" title="先頭へ" aria-label="先頭へ">⏮︎</button></span><span class="group"><button id="play" title="再生" aria-label="再生">▶︎</button><button id="fast" title="早送り" aria-label="早送り" aria-pressed="false">⏩︎</button></span><span class="group"><button id="prev" title="1 つ戻る" aria-label="1 つ戻る">❮</button><button id="next" title="1 つ進む" aria-label="1 つ進む">❯</button></span><span id="count"></span></div><input id="seek" type="range" min="0" value="0" aria-label="再生位置"><div id="screen" tabindex="0" aria-label="対話の再生画面"></div><div id="bubble" hidden></div></div><noscript>再生にはJavaScriptが必要です。以下の静的対話メモはそのまま読めます。</noscript></section>
+<section id="decision"><h2>決定事項と棄却した枝</h2><ul><li>記録なし</li></ul></section>
+<section id="memo"><h2>対話メモ（静的表示）</h2><section class="turn"><h3>あなた</h3><p>教室のチラシを作ってください。</p></section>
+<section class="turn"><h3>JibunDev</h3><p>作れます。その前に 1 つだけ。チラシは、これからも作りますか？</p></section>
+<section class="turn"><h3>あなた</h3><p>毎月です。日付と写真を替えるだけなのに、毎回やり直しで。</p></section>
+<section class="turn"><h3>JibunDev</h3><p>それなら、1 枚ではなく、チラシを作る仕組みを作りましょう。</p><h3>解説（追加注釈）</h3><p>頼まれた物をすぐ作らず、何に困っているのかを聞いた。</p></section>
+<section class="turn"><h3>あなた</h3><p>来月は、何をすればいいんですか？</p></section>
+<section class="turn"><h3>JibunDev</h3><p>日付と写真を渡してください。出来上がりは、あなたが確かめてください。</p></section>
+<section class="turn"><h3>ナレーター</h3><p>翌月。</p></section>
+<section class="turn"><h3>あなた</h3><p>今月もお願いします。日付は 11 日です。</p></section>
+<section class="turn"><h3>JibunDev</h3><p>できました。ただ、11 日は祝日です。このまま出しますか？</p><h3>解説（追加注釈）</h3><p>黙って直さない。気づいたことを知らせて、決めるのはヒト。</p></section>
+<section class="turn"><h3>あなた</h3><p>あ、18 日にします。次からも、祝日なら教えてください。</p></section>
+<section class="turn"><h3>JibunDev</h3><p>憶えました。次からは、作る前にお知らせします。</p><h3>解説（追加注釈）</h3><p>1 度の相談が、次からの決まりになる。こうして、あなた専用の道具に育つ。</p></section>
+<section class="turn"><h3>あなた</h3><p>生徒の名簿も、面倒なんですけど。</p></section>
+<section class="turn"><h3>JibunDev</h3><p>どんなところが面倒ですか？</p><h3>解説（追加注釈）</h3><p>AI に頼めば、チラシが 1 枚。JibunDev なら、作り続ける仕組みが残る。</p></section></section></main><script src="replay_data.js"></script><script src="replay.js"></script></body></html>

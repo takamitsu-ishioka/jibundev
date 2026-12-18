@@ -4,7 +4,22 @@
 
 ### すべての人の、すべての知的生産の支援
 
-<img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
+<!-- JibunDev: PLATON で再生する紹介。中身は intro/（_intro_platon/install_to_site.sh で作る） -->
+<style>
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:20px 0}
+.intro>div{border:1px solid #d0d7de;border-radius:12px;padding:16px;text-align:center}
+.intro h3{margin:8px 0 2px;font-size:1.15em}.intro p{margin:0 0 10px;color:#57606a}
+.intro .pic{height:200px;object-fit:contain;max-width:100%}
+.intro iframe{width:100%;height:330px;border:0}
+</style>
+<div class="intro">
+<div><img class="pic" src="assets/icon/JibunDev1.png" alt="JibunDev"><h3>困りごとを話すと、道具が残る</h3><p>はじめての方へ（約 1 分 40 秒）</p><iframe src="intro/general/index.html?embed" title="はじめての方への紹介"></iframe></div>
+<div><img class="pic" src="intro/onion.svg" alt="JibunDev の玉ねぎ"><h3>規則が育つ AI 環境</h3><p>技術者の方へ（約 1 分 30 秒）</p><iframe src="intro/pro/index.html?embed" title="技術者の方への紹介"></iframe></div>
+</div>
+
+<p style="text-align:center">長いと思ったら、<b>速度を 4×</b> にするか、<b>⏩</b> を押してみてください。</p>
+
+<p><small>どちらも紹介のための創作です。Powered by AivisSpeech（声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん）。<a href="https://takamitsu-ishioka.github.io/systems/platon.html">PLATON</a> で再生しています。</small></p>
 
 **AI に頼めば、チラシが 1 枚できます。JibunDev なら、次からもチラシを作ってくれる仕組みができます。**
 

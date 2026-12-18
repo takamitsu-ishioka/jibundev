@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640">
+<title>JibunDev の玉ねぎ</title>
+<desc>外側から、PLATON（対外）、Ghost（対内）、LLint、世界モデルの 4 つの円が入れ子になっている。外部の主体は PLATON に、内部の主体は Ghost につながる。</desc>
+<defs><marker id="head" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#f2f2f2" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="800" height="640" rx="16" fill="#1c1c1c"/>
+<g stroke-width="3.5">
+<circle cx="400" cy="320" r="292" fill="#2c313a" stroke="#6f95bd"/>
+<circle cx="400" cy="355" r="224" fill="#334944" stroke="#53a98b"/>
+<circle cx="400" cy="392" r="152" fill="#525943" stroke="#dba245"/>
+<circle cx="400" cy="427" r="82" fill="#735c50" stroke="#b9615c"/>
+</g>
+<g fill="#f2f2f2" font-family="system-ui, sans-serif" text-anchor="middle">
+<g font-size="28" font-weight="bold">
+<text x="400" y="84">PLATON（対外）</text>
+<text x="400" y="182">Ghost（対内）</text>
+<text x="400" y="301">LLint</text>
+</g>
+<g font-size="27"><text x="400" y="420">世界</text><text x="400" y="454">モデル</text></g>
+<g font-size="23">
+<text x="66" y="82">外部の</text><text x="66" y="113">主体</text>
+<text x="734" y="82">内部の</text><text x="734" y="113">主体</text>
+</g>
+</g>
+<g fill="none" stroke="#f2f2f2" stroke-width="3.5">
+<path d="M46 134L146 187" marker-end="url(#head)"/>
+<path d="M754 134L589 241" marker-end="url(#head)"/>
+</g>
+</svg>
