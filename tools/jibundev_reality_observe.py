@@ -47,8 +47,8 @@ add(f"{J}/Ghost/相手", "LAN の誰でも（login 不要）" if len(n) == 2 els
 k = [h for p in files["ghost"] if p.startswith("bin/") for h in hits("ghost", p, r"\b(logout|loginctl|pkill|usermod -L|passwd -l)\b") if not h["text"].startswith("echo ")]
 add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else "ない", f"ghost の bin/ で、注釈・案内文以外に強制 logout やアカウント停止の命令がある行: {len(k)}", k, "logout・loginctl・pkill・usermod -L・passwd -l を検索した")
 add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh"))
-e = hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh") + hits("ghost", ASK, r'question="\$\{SSH_ORIGINAL_COMMAND')
-add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "SSH で届いた質問を受け取る", e)
+e = hits("ghost", ASK, r'"\$asker_name" == "\$\(id -un\)"') + hits("ghost", ASK, r'^question="\$\(cat\)"')
+add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "ログインしているユーザーの質問を stdin で受け取る。名前は自己申告できない", e)
 l = [h for p in (ASK, ENTRY, SYNC) for h in hits("ghost", p, r"(?i)(?<![a-z])llint(?![a-z])")]
 add(f"{W}/LLint の検査", "呼び出しあり（要確認）" if l else "通らない", f"道の上の 3 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"{ASK}・{ENTRY}・{SYNC} を検索した")
 r = hits("ghost", ASK, r'cat "\$persona_dir/CLAUDE\.md"|--add-dir "\$persona_dir"')
@@ -58,15 +58,14 @@ if s: add(f"{W}/伏せ字の検査", "通る", "写しを作るとき、ヒト�
 w = hits("ghost", ASK, r'--tools "Read,Grep,Glob"')
 if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep・Glob だけ", w)
 add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
+x = hits("platon", "scripts/platon_unix_filter.sh", r'^exec "\$2" "ext-')
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
 F = f"{J}/PLATON/PlatonFileInterface"
 add(F, "", "JSON のファイルから再生ページの ZIP を作る", b)
 add(f"{F}/向き", "出すだけ" if b else "不明", "再生ページを作って見せる。ファイルで届いた質問を受ける口の有無は、コードから自動では判定していない", b)
 add(f"{F}/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
-add(f"{J}/PLATON/相手", "ページを見るヒト" if b else "不明", "作るのはヒトが見るページ。AI・機械向けの口の有無は、コードから自動では判定していない", b)
-code = lambda p: p.endswith((".sh", ".py", ".js")) or p.startswith("bin/ghost")
-g = [h for r, pat in (("platon", r"(?i)(?<![a-z])ghost(?![a-z])"), ("ghost", r"(?i)(?<![a-z])platon(?![a-z])")) for p in files[r] if code(p) for h in hits(r, p, pat)]
-add(f"{J}/PLATON/内側の相手", "呼び出しあり（要確認）" if g else "つながっていない", f"PLATON と Ghost のコードで、注釈以外に相手の名前がある行: {len(g)}", g, "*.sh・*.py・*.js・bin/ghost* を検索した")
+add(f"{J}/PLATON/相手", ("ページを見るヒトと、stdin で質問する主体" if x else "ページを見るヒト") if b else "不明", "LAN の外部の主体が使う SSH の入口は、まだ Ghost の側にある", b + x)
+add(f"{J}/PLATON/内側の相手", "Ghost だけ" if x else "つながっていない", "platon_unix_filter.sh が、質問を Ghost に渡す。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
 u = [(r, p) for r in REPO for p in files[r] if os.path.basename(p).startswith("platon_unix_filter")]
 add(f"{J}/PLATON/PlatonUnixFilter", "ある" if u else "ない", f"platon_unix_filter という名前のファイル: {len(u)}", [{"file": f"{r}/{p}"} for r, p in u], "4 つのリポジトリの git ls-files で名前を探した")
 c = calls(r"(?i)(?<![a-z])platon(?![a-z])", "platon")

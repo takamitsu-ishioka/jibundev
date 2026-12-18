@@ -12,7 +12,7 @@
 {"path": "JibunDev/Ghost/世界モデルへの道/入口", "value": "Ghost に直接", "text": "内部の情報処理主体は、Ghost に直接つながる", "note": "2026-12-17 の山田喜三郎の決定"}
 {"path": "JibunDev/Ghost/世界モデルへの道/LLint の検査", "value": "通る", "text": "世界モデルに届くには LLint を通る", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>どちらの道でも"}
 {"path": "JibunDev/PLATON", "value": "", "text": "対外の系。玉ねぎの最外層で、外に開いている唯一の層。部分の名前は platon_xxx とする（コマンドの名前。文章では PlatonUnixFilter のように書く）", "note": "2026-12-17・12-18 の山田喜三郎の決定"}
-{"path": "JibunDev/PLATON/相手", "value": "内部または外部の情報処理主体", "text": "外部の主体は、必ずここを通る。内部の主体は、Ghost に直接つないでも、ここを通ってもよい。ヒト・AI・決定論機械を区別しない。ここを通った内部の主体を、内部として扱うかは未決", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/相手", "value": "内部または外部の情報処理主体", "text": "外部の主体は、必ずここを通る。内部の主体は、Ghost に直接つないでも、ここを通ってもよい。ヒト・AI・決定論機械を区別しない。ここを通った質問は、内部の主体のものでも外からの質問として扱い、会話も別にする（名前が自己申告で、本人を確かめられないため）", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/内側の相手", "value": "Ghost だけ", "text": "Kernel ⇔ LLint ⇔ Ghost ⇔ PLATON ⇔ 内または外。質問に答えるのは Ghost で、PLATON の部品は出入口の形だけを受け持つ", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/PlatonFileInterface", "value": "", "text": "ファイルで受け渡す口", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/PlatonFileInterface/向き", "value": "受けと出しの両方", "text": "ファイルで受け取り、ファイルで返す", "note": "2026-12-18 の山田喜三郎の決定"}
