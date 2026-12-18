@@ -30,7 +30,8 @@ def signed(p):   # 署名の無い .wm は案。正本ではない
 ok = [p for p in wm if signed(p)]
 con = hits("jibundev", "constitution/CLAUDE.md", r"^あなたの?は?、")[:1] or listed("jibundev", [p for p in files["jibundev"] if p == "constitution/CLAUDE.md"])
 add(f"{J}/世界モデル", "", "jibundev リポジトリの憲法と判例", con)
-add(f"{J}/世界モデル/正本の形式", ".wm" if ok else "Markdown", f"jibundev にある .wm のファイル: {len(wm)}（うち署名あり: {len(ok)}。署名の無いものは案）", listed("jibundev", wm) or con, "git ls-files で拡張子を数え、署名者の欄を見た")
+gen = [p for p in files["jibundev"] if re.match(r"constitution/.*_md_(render|build)\.(sh|py)$", p)]   # .wm から CLAUDE.md を作る道具
+add(f"{J}/世界モデル/正本の形式", ".wm" if ok and gen else "Markdown", f"jibundev にある .wm のファイル: {len(wm)}（うち署名あり: {len(ok)}）。.wm から CLAUDE.md を作る道具: {len(gen)}。Claude Code が読むのは CLAUDE.md", listed("jibundev", wm) or con, "git ls-files で拡張子を数え、署名者の欄を見た")
 pre = [p for p in files["jibundev"] if re.match(r"precedents/\d+_.*(?<!\.en)\.md$", p)]
 add(f"{J}/世界モデル/判例", "ある" if pre else "ない", f"判例は {len(pre)} 件", listed("jibundev", pre))
 add(f"{J}/LLint", "", "単独で動かす検査の道具", listed("llint", ["README.md"]))
