@@ -14,7 +14,7 @@ def hits(r, path, pat):
     if path not in files[r]: return []
     with open(os.path.join(REPO[r], path), encoding="utf-8", errors="replace") as f:
         return [{"file": f"{r}/{path}", "line": n, "text": s.strip()[:300]} for n, s in enumerate(f, 1)
-                if re.search(pat, s) and not s.lstrip().startswith(("#", "//"))]
+                if re.search(pat, re.sub(r"\s(#|//)\s.*$", "", s)) and not s.lstrip().startswith(("#", "//"))]   # 行末の注釈も呼び出しではない
 def calls(pat, own):
     return [h for r in REPO if r != own for p in files[r] if p not in SELF and not p.endswith("replay_data.js") and (p.endswith((".sh", ".py", ".js")) or "/" + p in ("/Makefile", "/makefile") or p.startswith("bin/ghost"))
             for h in hits(r, p, pat) if not re.match(r'echo "(usage|example):|(echo|print)\b.*(>&2|file=sys\.stderr\))$', h["text"])]   # 使用例と、stderr への案内文は呼び出しではない
