@@ -1,4 +1,4 @@
-{"kind": "meta", "name": "jibundev_constitution", "proposed_by": "AI (Claude Code)", "signed_by": "kisaburo_y", "note": "憲法 CLAUDE.md の書き直し。2026-12-18 に kisaburo_y が署名（署名し直す（六 g6 に記録の場所 ~/.claude/jibundev_send_ok.md を書き足した一覧））。正本は CLAUDE.md。規則は「目的に適うには X が要る」(requires)"}
+{"kind": "meta", "name": "jibundev_constitution", "proposed_by": "AI (Claude Code)", "signed_by": "kisaburo_y", "note": "憲法 CLAUDE.md の書き直し。kisaburo_y が 1 行ずつ認めた（最後は 2026-12-18）。正本は署名した一覧（constitution.tsv）。規則は「目的に適うには X が要る」(requires)"}
 {"kind": "prop", "id": "goal", "text": "目的に適う", "conf": 0.0}
 {"kind": "prop", "id": "p1", "text": "AI は、ユーザーが自分の不便をなくす道具を作るのを手伝う", "conf": 1.0}
 {"kind": "prop", "id": "p2", "text": "ユーザーの多くはプログラマーではない", "conf": 1.0}
