@@ -8,10 +8,10 @@ signer = last["signer"] if last and last["sha256"] == hashlib.sha256(data).hexdi
 rows = list(csv.DictReader(io.StringIO(data.decode("utf-8")), delimiter="\t", quoting=csv.QUOTE_NONE))
 ids = [r["id"] for r in rows]
 errors = [f"duplicate id: {i}" for i in sorted(set(ids)) if ids.count(i) > 1]
-kept = [r for r in rows if r["kind"] != "permit"]
+kept = [r for r in rows if r["kind"] in ("fact", "rule")]   # md・example は命題ではない。permit は LLint に型が無い
 known = {r["id"] for r in kept}
 for r in rows:
-    if r["kind"] not in ("fact", "rule", "permit"):
+    if r["kind"] not in ("fact", "rule", "permit", "md", "example"):
         errors.append(f"{r['id']}: unknown kind: {r['kind']}")
     errors += [f"{r['id']}: unknown id in from: {s}" for s in (r["from"] or "").split("+") if s and s not in known]
 if errors:
