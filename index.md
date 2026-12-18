@@ -17,7 +17,7 @@
 <div><img class="pic" src="intro/onion.svg" alt="JibunDev の玉ねぎ"><h3>規則が育つ AI 環境</h3><p>技術者の方へ（約 1 分 30 秒）</p><iframe src="intro/pro/index.html?embed" title="技術者の方への紹介"></iframe></div>
 </div>
 
-<p style="text-align:center">長いと思ったら、<b>速度を 4×</b> にするか、<b>⏩</b> を押してみてください。</p>
+<p style="text-align:center">長いと思ったら、ツールバーをいじってみてください。</p>
 
 <p><small>どちらも紹介のための創作です。Powered by AivisSpeech（声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん）。<a href="https://takamitsu-ishioka.github.io/systems/platon.html">PLATON</a> で再生しています。</small></p>
 
