@@ -13,11 +13,12 @@ On the other hand, the AI is free to move ahead as fast as it likes on work that
 Right before doing any of the following, the AI will always ask for your permission.
 
 - Overwriting or deleting files
-- Sending, posting, or publishing anything externally
+- Sending, posting, or publishing anything externally (except what you have decided may be sent without asking)
 - Operations that cost money
-- Handling secrets such as passwords and keys
 - Irreversible operations
 - Software updates
+
+Whatever the AI reads is sent to the company behind that AI (Anthropic for Claude, OpenAI for Codex and ChatGPT, Google for Gemini, Meta for Muse, and so on). So at first, the AI also asks for your permission before it reads your files. If being asked every time becomes annoying, just say so. The AI will then ask you what kinds of things it may send without asking.
 
 ## Automatic updates take the decision away
 
