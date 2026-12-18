@@ -16,7 +16,7 @@ def hits(r, path, pat):
         return [{"file": f"{r}/{path}", "line": n, "text": s.strip()[:300]} for n, s in enumerate(f, 1)
                 if re.search(pat, s) and not s.lstrip().startswith(("#", "//"))]
 def calls(pat, own):
-    return [h for r in REPO if r != own for p in files[r] if p not in SELF and (p.endswith((".sh", ".py", ".js")) or "/" + p in ("/Makefile", "/makefile") or p.startswith("bin/ghost"))
+    return [h for r in REPO if r != own for p in files[r] if p not in SELF and not p.endswith("replay_data.js") and (p.endswith((".sh", ".py", ".js")) or "/" + p in ("/Makefile", "/makefile") or p.startswith("bin/ghost"))
             for h in hits(r, p, pat) if not re.match(r'echo "(usage|example):', h["text"])]
 listed = lambda r, ps: [{"file": f"{r}/{p}"} for p in ps]
 def add(path, value, text, ev=(), method=""):
@@ -32,8 +32,8 @@ add(f"{J}/世界モデル/判例", "ある" if pre else "ない", f"判例は {l
 add(f"{J}/LLint", "", "単独で動かす検査の道具", listed("llint", ["README.md"]))
 chk = [p for p in ("bin/llint_meaning_check.sh", "bin/llint_contradiction_find.sh", "bin/llint_document_check.sh") if p in files["llint"]]
 add(f"{J}/LLint/検査の部品", "ある" if chk else "ない", "部品があることだけを見た。検出の能力は見ていない", listed("llint", chk))
-c = calls(r"(?i)llint", "llint")
-add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" if c else "入っていない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js・Makefile・bin/ghost* を検索した")
+c = calls(r"(?i)(?<![a-z])llint(?![a-z])", "llint")
+add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" if c else "入っていない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
 ASK, ENTRY, SYNC = "bin/ghost_ask.sh", "bin/ghost_ask_lan_entry.sh", "bin/ghost_persona_sync.sh"
 W = f"{J}/Ghost/世界モデルへの道"
 add(f"{J}/Ghost", "", "届いた質問に、読み取り専用の Claude が答える", hits("ghost", ASK, r"^claude -p"))
@@ -45,7 +45,7 @@ add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else 
 add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh"))
 e = hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh") + hits("ghost", ASK, r'question="\$\{SSH_ORIGINAL_COMMAND')
 add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "SSH で届いた質問を受け取る", e)
-l = [h for p in (ASK, ENTRY, SYNC) for h in hits("ghost", p, r"(?i)llint")]
+l = [h for p in (ASK, ENTRY, SYNC) for h in hits("ghost", p, r"(?i)(?<![a-z])llint(?![a-z])")]
 add(f"{W}/LLint の検査", "呼び出しあり（要確認）" if l else "通らない", f"道の上の 3 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"{ASK}・{ENTRY}・{SYNC} を検索した")
 r = hits("ghost", ASK, r'cat "\$persona_dir/CLAUDE\.md"|--add-dir "\$persona_dir"')
 if r: add(f"{W}/読むもの", "~/.claude の写し", "憲法を指示に足し、写しの全体を読めるようにする", r)
@@ -57,8 +57,8 @@ add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", lis
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
 add(f"{J}/PLATON/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
 add(f"{J}/PLATON/相手", "ページを見るヒト" if b else "不明", "作るのはヒトが見るページ。AI・機械向けの口の有無は、コードから自動では判定していない", b)
-c = calls(r"(?i)platon", "platon")
-add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js・Makefile・bin/ghost* を検索した")
+c = calls(r"(?i)(?<![a-z])platon(?![a-z])", "platon")
+add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
 i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")
 t = [p for p in files["jibundev"] if re.match(r"bin/.*\.sh$", p)]
 add(f"{J}/実行環境", "", "インストールすると入るもの", listed("jibundev", ["linux/jibundev_env_build.sh"]))
