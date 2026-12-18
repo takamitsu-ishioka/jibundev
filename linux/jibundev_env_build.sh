@@ -3,6 +3,8 @@
 #   1. 基本ツール（git, make, curl）を入れる（無ければ）
 #   2. Claude Code を公式の方法で入れる（無ければ）
 #   3. ~/.claude/CLAUDE.md から、このリポジトリの憲法を読み込ませる（@ による読み込み）
+#      あわせて、利用者が「許可なしで送ってよい」と決めたものの記録 ~/.claude/jibundev_send_ok.md を作り（無ければ）、読み込ませる
+#      （憲法 六。記録は利用者のもので、リポジトリには入れない）
 #   4. 標準の道具（<repo>/bin）を PATH に足し、Windows のブラウザでログインできるようにする（BROWSER）
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
@@ -37,6 +39,8 @@ CONSTITUTION="$REPO_DIR/constitution/CLAUDE.md"
 
 CLAUDE_MD="$HOME/.claude/CLAUDE.md"
 IMPORT_LINE="@$CONSTITUTION"
+SEND_OK="$HOME/.claude/jibundev_send_ok.md"
+SEND_OK_LINE="@$SEND_OK"
 TOOLS_DIR="$REPO_DIR/bin"
 BROWSER_SCRIPT="$TOOLS_DIR/browser.sh"
 OLD_BROWSER_SCRIPT="$HOME/.local/bin/jibundev_browser_open.sh"  # 以前の版が置いたもの
@@ -48,6 +52,7 @@ MARK_END="# <<< jibundev <<<"
 {
   echo "$BASENAME: repo:         $REPO_DIR"
   echo "$BASENAME: constitution: $CLAUDE_MD (adds: $IMPORT_LINE)"
+  echo "$BASENAME: send-ok list: $SEND_OK (created if missing; adds: $SEND_OK_LINE)"
   echo "$BASENAME: tools:        $TOOLS_DIR (added to PATH)"
   echo "$BASENAME: browser:      $BROWSER_SCRIPT"
   echo "$BASENAME: bashrc:       $BASHRC (block between jibundev markers)"
@@ -91,6 +96,27 @@ else
     fi
     printf '%s\n' "$IMPORT_LINE" >> "$CLAUDE_MD"
   fi
+fi
+if [ -f "$SEND_OK" ]; then
+  log "3/6 send-ok list: ok (kept as is)"
+else
+  log "3/6 creating $SEND_OK"
+  if ! $DRY_RUN; then
+    mkdir -p "$(dirname "$SEND_OK")"
+    cat > "$SEND_OK" <<'S'
+# 許可なしで送ってよいもの
+
+ユーザーが「許可なしで AI の会社に送ってよい」と決めたものを、ユーザーの言葉のまま、日付と一緒に書き足す（JibunDev 憲法 六）。
+ここに無いものは、送る前に許可を求める。
+
+S
+  fi
+fi
+if [ -f "$CLAUDE_MD" ] && grep -qxF "$SEND_OK_LINE" "$CLAUDE_MD"; then
+  log "3/6 send-ok list loaded: ok"
+else
+  log "3/6 adding the send-ok list to $CLAUDE_MD"
+  $DRY_RUN || printf '%s\n' "$SEND_OK_LINE" >> "$CLAUDE_MD"
 fi
 
 # 4. 標準の道具・ブラウザ・案内（~/.bashrc の jibundev の印の間を、毎回書き直す）

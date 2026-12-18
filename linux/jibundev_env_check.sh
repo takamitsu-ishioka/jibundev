@@ -23,6 +23,7 @@ item git            'command -v git'
 item make           'command -v make'
 item claude         'command -v claude'
 item constitution   'grep -qxF "@$REPO_DIR/constitution/CLAUDE.md" "$HOME/.claude/CLAUDE.md"'
+item send_ok        '[ -f "$HOME/.claude/jibundev_send_ok.md" ] && grep -qxF "@$HOME/.claude/jibundev_send_ok.md" "$HOME/.claude/CLAUDE.md"'
 item precedents     'ls "$REPO_DIR"/precedents/[0-9]*.md'
 item tools_readme   '[ -f "$REPO_DIR/bin/README.md" ]'
 # 道具ごとの検査: .sh は実行できて文法が正しく、PATH から見つかる。.py は実行許可が無く、文法が正しい
