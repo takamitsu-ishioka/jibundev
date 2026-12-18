@@ -11,7 +11,11 @@
 {"path": "JibunDev/Ghost/世界モデルへの道", "value": "", "text": "内部の情報処理主体の質問が、世界モデルに届くまで", "note": "2026-12-17 の山田喜三郎の決定"}
 {"path": "JibunDev/Ghost/世界モデルへの道/入口", "value": "Ghost に直接", "text": "内部の情報処理主体は、Ghost に直接つながる", "note": "2026-12-17 の山田喜三郎の決定"}
 {"path": "JibunDev/Ghost/世界モデルへの道/LLint の検査", "value": "通る", "text": "世界モデルに届くには LLint を通る", "source": "takamitsu-ishioka.github.io/systems/index.html", "find": "<li>どちらの道でも"}
-{"path": "JibunDev/PLATON", "value": "", "text": "対外の系。玉ねぎの最外層。部分の名前は platon_xxx とする", "note": "2026-12-17 の山田喜三郎の決定"}
-{"path": "JibunDev/PLATON/相手", "value": "外部の情報処理主体", "text": "login ユーザーでないもの。ヒト・AI・決定論機械を区別しない", "note": "2026-12-17 の山田喜三郎の決定"}
-{"path": "JibunDev/PLATON/対話の再生", "value": "ある", "text": "対話のログを文字のまま再生し、要所で止めて解説を出す。部分としての名前（platon_xxx）は未決", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "<p>対話のログを文字のまま"}
+{"path": "JibunDev/PLATON", "value": "", "text": "対外の系。玉ねぎの最外層で、外に開いている唯一の層。部分の名前は platon_xxx とする（コマンドの名前。文章では PlatonUnixFilter のように書く）", "note": "2026-12-17・12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/相手", "value": "内部または外部の情報処理主体", "text": "外部の主体は、必ずここを通る。内部の主体は、Ghost に直接つないでも、ここを通ってもよい。ヒト・AI・決定論機械を区別しない。ここを通った内部の主体を、内部として扱うかは未決", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/内側の相手", "value": "Ghost だけ", "text": "Kernel ⇔ LLint ⇔ Ghost ⇔ PLATON ⇔ 内または外。質問に答えるのは Ghost で、PLATON の部品は出入口の形だけを受け持つ", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/PlatonFileInterface", "value": "", "text": "ファイルで受け渡す口", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/PlatonFileInterface/向き", "value": "受けと出しの両方", "text": "ファイルで受け取り、ファイルで返す", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/PlatonFileInterface/対話の再生", "value": "ある", "text": "対話のログを文字のまま再生し、要所で止めて解説を出す", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "<p>対話のログを文字のまま"}
+{"path": "JibunDev/PLATON/PlatonUnixFilter", "value": "ある", "text": "stdin で受け、stdout で返す口。質問は Ghost、LLint、世界モデルへ届き、答えが同じ道を戻る", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/ほかの層との接続", "value": "ある", "text": "外部の情報処理主体は、PLATON を経由してつながる", "note": "2026-12-17 の山田喜三郎の決定"}

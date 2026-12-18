@@ -17,16 +17,20 @@ def hits(r, path, pat):
                 if re.search(pat, s) and not s.lstrip().startswith(("#", "//"))]
 def calls(pat, own):
     return [h for r in REPO if r != own for p in files[r] if p not in SELF and not p.endswith("replay_data.js") and (p.endswith((".sh", ".py", ".js")) or "/" + p in ("/Makefile", "/makefile") or p.startswith("bin/ghost"))
-            for h in hits(r, p, pat) if not re.match(r'echo "(usage|example):', h["text"])]
+            for h in hits(r, p, pat) if not re.match(r'echo "(usage|example):|(echo|print)\b.*(>&2|file=sys\.stderr\))$', h["text"])]   # 使用例と、stderr への案内文は呼び出しではない
 listed = lambda r, ps: [{"file": f"{r}/{p}"} for p in ps]
 def add(path, value, text, ev=(), method=""):
     out.append({"ts": ts, "commits": commit, "path": path, "value": value, "text": text, "evidence": list(ev), "method": method})
 J = "JibunDev"
 add(J, "", "Claude Code に憲法・判例・道具を足した環境と、独立した 3 つの道具", method="4 つのリポジトリ: " + "、".join(f"{r} {c}" for r, c in commit.items()))
 wm = [p for p in files["jibundev"] if p.endswith((".wm", ".wm.jsonl"))]
+def signed(p):   # 署名の無い .wm は案。正本ではない
+    with open(os.path.join(REPO["jibundev"], p), encoding="utf-8") as f: s = f.read()
+    return bool(re.search(r'"signed_by": *"[^"]+"', s) if p.endswith(".jsonl") else re.search(r'\(WM\s+\("[^"]*"\)\s+\("[^"]*"\)\s+\("[^"]+"\)', s))   # S 式は (WM (名前) (提案者) (署名者) ...)
+ok = [p for p in wm if signed(p)]
 con = hits("jibundev", "constitution/CLAUDE.md", r"^あなたの?は?、")[:1] or listed("jibundev", [p for p in files["jibundev"] if p == "constitution/CLAUDE.md"])
 add(f"{J}/世界モデル", "", "jibundev リポジトリの憲法と判例", con)
-add(f"{J}/世界モデル/正本の形式", ".wm" if wm else "Markdown", f"jibundev にある .wm のファイル: {len(wm)}", listed("jibundev", wm) or con, "git ls-files で拡張子を数えた")
+add(f"{J}/世界モデル/正本の形式", ".wm" if ok else "Markdown", f"jibundev にある .wm のファイル: {len(wm)}（うち署名あり: {len(ok)}。署名の無いものは案）", listed("jibundev", wm) or con, "git ls-files で拡張子を数え、署名者の欄を見た")
 pre = [p for p in files["jibundev"] if re.match(r"precedents/\d+_.*(?<!\.en)\.md$", p)]
 add(f"{J}/世界モデル/判例", "ある" if pre else "ない", f"判例は {len(pre)} 件", listed("jibundev", pre))
 add(f"{J}/LLint", "", "単独で動かす検査の道具", listed("llint", ["README.md"]))
@@ -55,8 +59,16 @@ w = hits("ghost", ASK, r'--tools "Read,Grep,Glob"')
 if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep・Glob だけ", w)
 add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
-add(f"{J}/PLATON/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
+F = f"{J}/PLATON/PlatonFileInterface"
+add(F, "", "JSON のファイルから再生ページの ZIP を作る", b)
+add(f"{F}/向き", "出すだけ" if b else "不明", "再生ページを作って見せる。ファイルで届いた質問を受ける口の有無は、コードから自動では判定していない", b)
+add(f"{F}/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
 add(f"{J}/PLATON/相手", "ページを見るヒト" if b else "不明", "作るのはヒトが見るページ。AI・機械向けの口の有無は、コードから自動では判定していない", b)
+code = lambda p: p.endswith((".sh", ".py", ".js")) or p.startswith("bin/ghost")
+g = [h for r, pat in (("platon", r"(?i)(?<![a-z])ghost(?![a-z])"), ("ghost", r"(?i)(?<![a-z])platon(?![a-z])")) for p in files[r] if code(p) for h in hits(r, p, pat)]
+add(f"{J}/PLATON/内側の相手", "呼び出しあり（要確認）" if g else "つながっていない", f"PLATON と Ghost のコードで、注釈以外に相手の名前がある行: {len(g)}", g, "*.sh・*.py・*.js・bin/ghost* を検索した")
+u = [(r, p) for r in REPO for p in files[r] if os.path.basename(p).startswith("platon_unix_filter")]
+add(f"{J}/PLATON/PlatonUnixFilter", "ある" if u else "ない", f"platon_unix_filter という名前のファイル: {len(u)}", [{"file": f"{r}/{p}"} for r, p in u], "4 つのリポジトリの git ls-files で名前を探した")
 c = calls(r"(?i)(?<![a-z])platon(?![a-z])", "platon")
 add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
 i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")
