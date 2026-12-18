@@ -1,6 +1,6 @@
 /* 読まれ方の計測。背景画像は 1x1 の透明な画像で、見た目は変わらない。
    ブラウザーは、条件が成り立ったときに画像を取りに来る。その要求の記録を数える。
-   見出しの名前を変えたら、ここの # も変える。合図の名前は starship-jp の vm/apache2/jibundev-read-log.conf と揃える。 */
+   見出しの名前やリンク先を変えたら、ここの # も変える。合図の名前は starship-jp の vm/apache2/jibundev-read-log.conf と揃える。 */
 
 /* 見出しを検出できるブラウザーか。「進まなかった」と「測れなかった」を分ける */
 body::before{content:"";position:absolute;width:1px;height:1px;background-image:url(https://www.starship.jp/c/jibundev/css_old.gif)}
@@ -14,16 +14,10 @@ html::after{animation:stay60 60s linear both}
 @keyframes stay10{0%,99%{background-image:none}100%{background-image:url(https://www.starship.jp/c/jibundev/stay_10s.gif)}}
 @keyframes stay60{0%,99%{background-image:none}100%{background-image:url(https://www.starship.jp/c/jibundev/stay_60s.gif)}}
 
-/* 見出しが画面に入った。速く通り過ぎた見出しも数える */
+/* 見出しが画面に入った。速く通り過ぎた見出しも数える（2026-12 にトップの字を減らし、見出しは 2 つになった） */
 @supports (animation-timeline:view()){
-  #対話の記録を再生する{--b:url(https://www.starship.jp/c/jibundev/h1_platon.gif)}
-  #作ったひと{--b:url(https://www.starship.jp/c/jibundev/h2_author.gif)}
-  #作者から一言{--b:url(https://www.starship.jp/c/jibundev/h3_message.gif)}
   #始める{--b:url(https://www.starship.jp/c/jibundev/h4_start.gif)}
-  #maclinux-で試す試験的技術者向け{--b:url(https://www.starship.jp/c/jibundev/h5_mac.gif)}
-  #料金{--b:url(https://www.starship.jp/c/jibundev/h6_price.gif)}
-  #読む{--b:url(https://www.starship.jp/c/jibundev/h7_read.gif)}
-  #質問する{--b:url(https://www.starship.jp/c/jibundev/h8_ask.gif)}
+  #もっと知る{--b:url(https://www.starship.jp/c/jibundev/h7_more.gif)}
   :is(h2,h3)[id]{animation:reach linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
 }
 @keyframes reach{0%,99%{background-image:none}100%{background-image:var(--b,none)}}
@@ -31,4 +25,10 @@ html::after{animation:stay60 60s linear both}
 /* 押した */
 a[href*="/releases/latest"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_download.gif)}
 a[href*="/platon/"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_platon.gif)}
-a[href*="claude.html"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_claude.gif)}
+a[href*="start.html"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_start.gif)}
+a[href*="author.html"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_author.gif)}
+a[href*="book/"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_book.gif)}
+a[href*="precedents/"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_precedents.gif)}
+a[href*="jibundev_model/"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_model.gif)}
+a[href*="terms"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_terms.gif)}
+a[href*="/discussions"]:active{background-image:url(https://www.starship.jp/c/jibundev/click_ask.gif)}

@@ -122,7 +122,7 @@ Linux、UNIX、C、C++、PHP、Java、JavaScript、Python、bash、SQL、Postgre
 
 私の設計思想、社会観、幸福論などについては、noteで公開しています。
 
-代表的な記事は、[トップページ](index.html#代表的な記事)に並べています。
+記事は、[note](https://note.com/kisaburo_y) に並べています。
 
 思想への賛同は、仕事を依頼するための条件ではありません（笑）。
 

@@ -122,7 +122,7 @@ Looking for someone who says, "Let me take this to market!" (lol)
 
 I publish my design philosophy, views on society, and thoughts on happiness on note.
 
-Representative articles are listed on the [top page](index.en.html#representative-articles).
+The articles are listed on [note](https://note.com/kisaburo_y) (in Japanese).
 
 Agreeing with my philosophy is not a condition for hiring me (haha).
 
