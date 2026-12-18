@@ -4,3 +4,14 @@
 exclude:
   - "book/目次.md"
   - "intro_source"
+
+# X・Facebook などに貼られたときのカード（jekyll-seo-tag が読む）。絵は assets/og/（アイコン JibunDev2 に文字を足したもの、1200×630）
+title: JibunDev（自分デブ）
+locale: ja_JP
+twitter:
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og/jibundev_card.png
