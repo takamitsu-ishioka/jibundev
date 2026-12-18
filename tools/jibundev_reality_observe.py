@@ -38,19 +38,20 @@ chk = [p for p in ("bin/llint_meaning_check.sh", "bin/llint_contradiction_find.s
 add(f"{J}/LLint/検査の部品", "ある" if chk else "ない", "部品があることだけを見た。検出の能力は見ていない", listed("llint", chk))
 c = calls(r"(?i)(?<![a-z])llint(?![a-z])", "llint")
 add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" if c else "入っていない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
-ASK, ENTRY, SYNC = "bin/ghost_ask.sh", "bin/ghost_ask_lan_entry.sh", "bin/ghost_persona_sync.sh"
+ASK, SYNC = "bin/ghost_ask.sh", "bin/ghost_persona_sync.sh"
+LAN, FILTER = "lan/bin/platon_lan_entry.sh", "scripts/platon_unix_filter.sh"   # 外部の主体の入口は PLATON にある
 W = f"{J}/Ghost/世界モデルへの道"
 add(f"{J}/Ghost", "", "届いた質問に、読み取り専用の Claude が答える", hits("ghost", ASK, r"^claude -p"))
-SSHD = "bin/ghost_ask_lan_sshd_setup.sh"
-n = hits("ghost", SSHD, r"^\s*(AuthenticationMethods none|PermitEmptyPasswords yes)")
-add(f"{J}/Ghost/相手", "LAN の誰でも（login 不要）" if len(n) == 2 else "不明", "LAN の入口は鍵もパスワードも求めない。質問者の名前は自己申告", n + hits("ghost", SSHD, r"^\s*AcceptEnv GHOST_ASKER"))
+n = [h for p in files["ghost"] if p.startswith(("bin/", "codex/")) for h in hits("ghost", p, r"^\s*(AuthenticationMethods none|PermitEmptyPasswords yes)")]
+e = hits("ghost", ASK, r'"\$asker_name" == "\$\(id -un\)"') + hits("ghost", ASK, r'^question="\$\(cat\)"')
+if n: add(f"{J}/Ghost/相手", "LAN の誰でも（login 不要）", "Ghost に、鍵もパスワードも求めない入口がある", n)
+else: add(f"{J}/Ghost/相手", "内部の情報処理主体" if len(e) == 2 else "不明", "Ghost に直接聞けるのは、ログインしているユーザーだけ。名前はログインの名前で、自己申告はできない。鍵もパスワードも求めない入口は Ghost に無い（PLATON にある）", e, "ghost の bin/・codex/ で AuthenticationMethods none・PermitEmptyPasswords yes を検索した")
 k = [h for p in files["ghost"] if p.startswith("bin/") for h in hits("ghost", p, r"\b(logout|loginctl|pkill|usermod -L|passwd -l)\b") if not h["text"].startswith("echo ")]
 add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else "ない", f"ghost の bin/ で、注釈・案内文以外に強制 logout やアカウント停止の命令がある行: {len(k)}", k, "logout・loginctl・pkill・usermod -L・passwd -l を検索した")
-add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", hits("ghost", ENTRY, r"^exec .*ghost_ask\.sh"))
-e = hits("ghost", ASK, r'"\$asker_name" == "\$\(id -un\)"') + hits("ghost", ASK, r'^question="\$\(cat\)"')
+add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", e[1:])
 add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "ログインしているユーザーの質問を stdin で受け取る。名前は自己申告できない", e)
-l = [h for p in (ASK, ENTRY, SYNC) for h in hits("ghost", p, r"(?i)(?<![a-z])llint(?![a-z])")]
-add(f"{W}/LLint の検査", "呼び出しあり（要確認）" if l else "通らない", f"道の上の 3 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"{ASK}・{ENTRY}・{SYNC} を検索した")
+l = [h for r, p in (("ghost", ASK), ("ghost", SYNC), ("platon", LAN), ("platon", FILTER)) for h in hits(r, p, r"(?i)(?<![a-z])llint(?![a-z])")]
+add(f"{W}/LLint の検査", "呼び出しあり（要確認）" if l else "通らない", f"道の上の 4 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"ghost の {ASK}・{SYNC}、platon の {LAN}・{FILTER} を検索した")
 r = hits("ghost", ASK, r'cat "\$persona_dir/CLAUDE\.md"|--add-dir "\$persona_dir"')
 if r: add(f"{W}/読むもの", "~/.claude の写し", "憲法を指示に足し、写しの全体を読めるようにする", r)
 s = hits("ghost", SYNC, r"(?i)redactions")
@@ -64,7 +65,9 @@ F = f"{J}/PLATON/PlatonFileInterface"
 add(F, "", "JSON のファイルから再生ページの ZIP を作る", b)
 add(f"{F}/向き", "出すだけ" if b else "不明", "再生ページを作って見せる。ファイルで届いた質問を受ける口の有無は、コードから自動では判定していない", b)
 add(f"{F}/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
-add(f"{J}/PLATON/相手", ("ページを見るヒトと、stdin で質問する主体" if x else "ページを見るヒト") if b else "不明", "LAN の外部の主体が使う SSH の入口は、まだ Ghost の側にある", b + x)
+y = hits("platon", LAN, r'exec "\$FILTER"')
+add(f"{J}/PLATON/相手", ("内部または外部の情報処理主体" if x and y else "ページを見るヒトと、stdin で質問する主体" if x else "ページを見るヒト") if b else "不明",
+    "ページを見るヒト、stdin で質問する主体、LAN から SSH で質問する主体。LAN の入口は platon_unix_filter.sh を通る" if y else "LAN の SSH の入口が PLATON に無い", b + x + y)
 add(f"{J}/PLATON/内側の相手", "Ghost だけ" if x else "つながっていない", "platon_unix_filter.sh が、質問を Ghost に渡す。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
 u = [(r, p) for r in REPO for p in files[r] if os.path.basename(p).startswith("platon_unix_filter")]
 add(f"{J}/PLATON/PlatonUnixFilter", "ある" if u else "ない", f"platon_unix_filter という名前のファイル: {len(u)}", [{"file": f"{r}/{p}"} for r, p in u], "4 つのリポジトリの git ls-files で名前を探した")
