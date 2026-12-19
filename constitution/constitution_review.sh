@@ -2,7 +2,7 @@
 # 憲法の命題のうち、まだ認めていないもの（新しい行・文が変わった行）だけを、LLint の画面（llint_review.sh）でヒトに読んでもらう。
 # 答えは 1 行ずつの署名として足す。<author> は constitution.accept.jsonl（作者の署名。git で配る）、
 # <user> は利用者の憲法（_mine/。constitution_mine_init.sh で作る）を読み、_mine/accept.jsonl に足す。利用者には、作者が認めた文のままの行は聞かない。
-# 「直す」と答えた行は、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。
+# 「直す」と答えた行は、<author> なら、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。<user> なら、そのまま入れる（前の一覧は _mine/constitution.before.tsv に残す）。
 # 入れたら（または答えがあれば）、一覧から CLAUDE.md と .wm を作り直す。全部の行が認められていれば、.wm に署名者が入る。
 # exit code: 0 = まだの命題に全部答えた、1 = 途中でやめた・取りやめた、2 = 誤り。
 set -euo pipefail
@@ -34,7 +34,7 @@ keep() { tail -n "+$((before + 1))" "$LOG" >> "$ACC"; before="$(wc -l < "$LOG")"
 trap keep EXIT
 {
   echo "input : $TSV, answers so far $ACC"
-  echo "output: answers appended to $ACC (signer: $SIGNER); after a y/N, fixes go into $TSV; then $OUT/CLAUDE.md and constitution.wm.jsonl are rebuilt"
+  echo "output: answers appended to $ACC (signer: $SIGNER); fixes go into $TSV (author: after a y/N); then $OUT/CLAUDE.md and constitution.wm.jsonl are rebuilt"
 } >&2
 "$DIR/constitution_review_input.sh" < "$TSV" > "$W/doc.json" 2>/dev/null
 rc=0; "$LL/llint_review.sh" "$LOG" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
@@ -44,8 +44,11 @@ python3 "$DIR/constitution_review_fixes.py" < "$W/session.jsonl" > "$W/fixes.tsv
 if [ -s "$W/fixes.tsv" ]; then
   echo "$BASENAME: fixes you wrote (id, now → yours):" >&2
   awk -F'\t' '{printf "  %s\n    now : %s\n    new : %s\n", $1, $2, $3}' "$W/fixes.tsv" >&2
-  printf '%s: put these into constitution.tsv? [y/N] ' "$BASENAME" >&2
-  { read -r yn < /dev/tty; } 2>/dev/null || yn=""   # 端末が無ければ N
+  if [ "$MODE" = user ]; then yn=y; cp "$TSV" "$OUT/constitution.before.tsv"   # 本人が画面で書いた文を、本人の憲法に入れる。端末の無いところ（Claude Code）からも使う
+  else
+    printf '%s: put these into constitution.tsv? [y/N] ' "$BASENAME" >&2
+    { read -r yn < /dev/tty; } 2>/dev/null || yn=""   # 端末が無ければ N
+  fi
   if [ "$yn" = y ] || [ "$yn" = Y ]; then
     python3 "$DIR/constitution_review_fixes.py" apply "$W/fixes.tsv" < "$TSV" > "$W/constitution.tsv.new"
     mv "$W/constitution.tsv.new" "$TSV"

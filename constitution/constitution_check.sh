@@ -2,7 +2,7 @@
 # 憲法（CLAUDE.md）が、ヒトが 1 行ずつ認めた一覧（constitution.tsv）のままかを確かめる。LLM は使わず、何も変えない。
 # 見ること: (1) 一覧の全部の行が、今の文のまま認められている（constitution.accept.jsonl）(2) CLAUDE.md が一覧から作ったものと同じ
 # <text> はヒト向け。違いを stderr に出し、exit code で返す: 0 = 認めたまま、1 = 違う・確かめられない、2 = 引数の誤り。
-# <hook> は Claude Code の SessionStart フック向け。違えば、ヒトの画面と Claude の両方に知らせる JSON を stdout に出す。
+# <hook> は Claude Code の SessionStart フック向け。憲法の直し方を Claude に伝え、違えばヒトの画面にも知らせる JSON を stdout に出す。
 #   いつも 0 で終わる。止めると、憲法を直すための Claude Code まで使えなくなるため（2026-12-19）。
 # 利用者の憲法（_mine/）があれば、それも同じように確かめ、作者の変更を取り込んだか、選んでいない行が無いかも見る。
 # 見分けられないもの: 一覧・記録・CLAUDE.md をそろって書き換えた場合。記録は git の履歴で確かめる。
@@ -36,16 +36,26 @@ if [ -f "$M/constitution.tsv" ]; then
   n="$(python3 -I -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))))' "$M/conflicts.json")"
   [ "$n" = 0 ] || found="${found}作者もあなたも変えた行が $n 行あります。どちらの文にするかを選んでください（constitution_mine_choose.sh）。それまでは、あなたの文が使われます。"
 fi
-if [ -z "$found" ]; then
-  echo "$BASENAME: OK, the constitution is as accepted" >&2; exit 0
-fi
 if [ "$2" = text ]; then
+  [ -n "$found" ] || { echo "$BASENAME: OK, the constitution is as accepted" >&2; exit 0; }
   { echo "$BASENAME: $found"
     [ ! -s "$W/diff" ] || cat "$W/diff"
     echo "Next: undo the change, or accept it line by line with constitution_review.sh. To change the constitution, use your own list: constitution_mine_init.sh"; } >&2
   exit 1
 fi
-FOUND="$found" python3 -I -c '
+FOUND="$found" C="$(cd "$1" && pwd)" SIGNER="$(id -un)" python3 -I -c '
 import json, os
-m = "JibunDev の憲法に、確かめてほしいことがあります。" + os.environ["FOUND"]
-print(json.dumps({"systemMessage": m, "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": m + "最初の答えで、このことをユーザーに知らせる。憲法を直すか認めるかは、ユーザーが決める。作者のファイルは直接書き換えない。直すときは constitution_mine_init.sh で利用者の憲法（_mine/）を作り、_mine/constitution.tsv の行を直し、constitution_mine_build.sh で作り直す。認める・選ぶのはユーザー本人で、constitution_review.sh と constitution_mine_choose.sh の画面で行う。"}}, ensure_ascii=False))'
+found, c, signer = os.environ["FOUND"], os.environ["C"], os.environ["SIGNER"]
+ll = os.path.join(os.path.dirname(os.path.dirname(c)), "llint", "bin")
+how = (f"JibunDev の憲法を直す・認める・選ぶときの手順（C={c} L={ll}）: 作者のファイル（$C の直下）は書き換えない。"
+       "(1) $C/constitution_mine_init.sh $C ~/.claude/CLAUDE.md で、利用者の憲法 $C/_mine を作る（もうあれば変わらない）。"
+       "(2) $C/_mine/constitution.tsv の行を直し、$C/constitution_mine_build.sh $C $C/_mine で作り直す。足す行の id は my_ で始める。"
+       f"(3) ユーザー本人が、画面で認める: $C/constitution_review.sh $L user {signer} 8793。"
+       f"作者もユーザーも変えた行は、画面で選ぶ: $C/constitution_mine_choose.sh $L $C {signer} 8795。"
+       "画面の道具はユーザーを待つので、バックグラウンドで動かす。代わりに答えない。L が無ければ make build。")
+out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": how}}
+if found:
+    m = "JibunDev の憲法に、確かめてほしいことがあります。" + found
+    out["systemMessage"] = m
+    out["hookSpecificOutput"]["additionalContext"] = m + "最初の答えで、このことをユーザーに知らせる。どうするかは、ユーザーが決める。" + how
+print(json.dumps(out, ensure_ascii=False))'

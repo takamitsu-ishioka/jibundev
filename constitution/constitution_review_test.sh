@@ -44,7 +44,7 @@ t "only the changed row is asked" 'grep -q "llint_review: 1 of " "$W/err"'
 t "the answer before stopping is kept" '[ "$(wc -l < "$M/accept.jsonl")" = 1 ]'
 review user '"answer":"ok"' finish
 t "the user accepted it: exit 0, OK" '[ "$rc" = 0 ] && check'
-t "the hook is silent" '[ -z "$("$C/constitution_check.sh" "$C" hook 2>/dev/null)" ]'
+t "the hook shows the user nothing, but tells Claude how" 'H="$("$C/constitution_check.sh" "$C" hook)"; ! grep -q systemMessage <<< "$H" && grep -q constitution_mine_init.sh <<< "$H"'
 t "the author's signatures are untouched" same_author
 t "the .wm names both signers" 'head -1 "$M/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
 echo "- 勝手に足した行" >> "$M/CLAUDE.md"
@@ -52,8 +52,10 @@ t "CLAUDE.md changed behind the list: not OK" '! check'
 edit "$M" "$MINE" "$OLD"
 t "back to the author's text after signing another: asks again" '! check'
 review user '"answer":"fix","new_text":"直した文"' finish
-t "a fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$OLD" "$M/constitution.tsv"'
+t "the user's fix goes into their own list: OK" '[ "$rc" = 0 ] && check && grep -q "直した文" "$M/CLAUDE.md" && grep -q "$OLD" "$M/constitution.before.tsv"'
 rm -r "$M"; edit "$C" "$OLD" "$MINE"
+review author '"answer":"fix","new_text":"直した文"' finish
+t "the author's fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$MINE" "$C/constitution.tsv"'
 review author '"answer":"ok"' finish
 t "author mode signs the shipped file only" '[ "$rc" = 0 ] && check && ! same_author && [ ! -e "$M" ]'
 if [ "$fails" = 0 ]; then echo "$BASENAME: all passed" >&2; else echo "$BASENAME: $fails failed" >&2; exit 1; fi

@@ -10,6 +10,9 @@
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
 #   6. Linux の自動更新を止める（Linux の更新はヒトが決めたときにだけ行う。docs/decisions.md 2026-12-10）。Claude Code の自動更新は止めない
+#   7. LLint（命題を認める・選ぶ画面 WorldModelExplorer を含む）を、このリポジトリの隣に入れる。利用者が、自分で直した憲法を認めるために使う
+#   8. 会話を始めるときに憲法を確かめる部品を、Claude Code の設定に足す
+#      7 と 8 は、できなくても構築を止めない（無くても JibunDev は使える）
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
 set -euo pipefail
 
@@ -42,6 +45,9 @@ CLAUDE_MD="$HOME/.claude/CLAUDE.md"
 MINE="$REPO_DIR/constitution/_mine"
 [ ! -f "$MINE/constitution.tsv" ] || CONSTITUTION="$MINE/CLAUDE.md"
 IMPORT_LINE="@$CONSTITUTION"
+LLINT_DIR="$(dirname "$REPO_DIR")/llint"
+LLINT_REPO="https://github.com/takamitsu-ishioka/llint.git"
+SETTINGS="$HOME/.claude/settings.json"
 SEND_OK="$HOME/.claude/jibundev_send_ok.md"
 SEND_OK_LINE="@$SEND_OK"
 TOOLS_DIR="$REPO_DIR/bin"
@@ -60,6 +66,8 @@ MARK_END="# <<< jibundev <<<"
   echo "$BASENAME: browser:      $BROWSER_SCRIPT"
   echo "$BASENAME: bashrc:       $BASHRC (block between jibundev markers)"
   echo "$BASENAME: work dir:     $WORK_DIR"
+  echo "$BASENAME: LLint:        $LLINT_DIR (from $LLINT_REPO)"
+  echo "$BASENAME: start check:  $SETTINGS (adds one SessionStart hook)"
   $DRY_RUN && echo "$BASENAME: (dry-run: nothing will be changed)"
 } >&2
 
@@ -70,35 +78,35 @@ run() { if $DRY_RUN; then echo "  would run: $*" >&2; else "$@"; fi; }
 missing=()
 for c in git make curl; do command -v "$c" >/dev/null || missing+=("$c"); done
 if [ "${#missing[@]}" -gt 0 ]; then
-  log "1/6 installing: ${missing[*]}"
+  log "1/8 installing: ${missing[*]}"
   run sudo apt-get update -qq
   run sudo apt-get install -y -qq "${missing[@]}" ca-certificates
 else
-  log "1/6 basic tools: ok"
+  log "1/8 basic tools: ok"
 fi
 
 # 2. Claude Code（公式のインストーラー。再配布はしない）
 export PATH="$HOME/.local/bin:$PATH"
 if command -v claude >/dev/null; then
-  log "2/6 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
+  log "2/8 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
 else
-  log "2/6 installing Claude Code (official installer)"
+  log "2/8 installing Claude Code (official installer)"
   if $DRY_RUN; then echo "  would run: curl -fsSL https://claude.ai/install.sh | bash" >&2
   else curl -fsSL https://claude.ai/install.sh | bash; fi
 fi
 
 # 3. 憲法の読み込み
 if [ -f "$MINE/constitution.tsv" ]; then
-  log "3/6 your own constitution: taking in the author's changes"
+  log "3/8 your own constitution: taking in the author's changes"
   # 取り込めなくても、構築は止めない。始めるときの確認（constitution_check.sh）が知らせる
-  run "$REPO_DIR/constitution/constitution_mine_update.sh" "$REPO_DIR/constitution" || log "3/6 not taken in; your constitution is unchanged"
+  run "$REPO_DIR/constitution/constitution_mine_update.sh" "$REPO_DIR/constitution" || log "3/8 not taken in; your constitution is unchanged"
   # 読み込みの行が作者の憲法のままなら、利用者の憲法に替える
   [ ! -f "$CLAUDE_MD" ] || run "$REPO_DIR/constitution/constitution_mine_init.sh" "$REPO_DIR/constitution" "$CLAUDE_MD" || true
 fi
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$IMPORT_LINE" "$CLAUDE_MD"; then
-  log "3/6 constitution: ok"
+  log "3/8 constitution: ok"
 else
-  log "3/6 adding the constitution to $CLAUDE_MD"
+  log "3/8 adding the constitution to $CLAUDE_MD"
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$CLAUDE_MD")"
     if [ ! -f "$CLAUDE_MD" ]; then
@@ -108,9 +116,9 @@ else
   fi
 fi
 if [ -f "$SEND_OK" ]; then
-  log "3/6 send-ok list: ok (kept as is)"
+  log "3/8 send-ok list: ok (kept as is)"
 else
-  log "3/6 creating $SEND_OK"
+  log "3/8 creating $SEND_OK"
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$SEND_OK")"
     cat > "$SEND_OK" <<'S'
@@ -123,9 +131,9 @@ S
   fi
 fi
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$SEND_OK_LINE" "$CLAUDE_MD"; then
-  log "3/6 send-ok list loaded: ok"
+  log "3/8 send-ok list loaded: ok"
 else
-  log "3/6 adding the send-ok list to $CLAUDE_MD"
+  log "3/8 adding the send-ok list to $CLAUDE_MD"
   $DRY_RUN || printf '%s\n' "$SEND_OK_LINE" >> "$CLAUDE_MD"
 fi
 
@@ -143,11 +151,11 @@ case \$- in *i*) echo "JibunDev: To start Claude Code, type  claude_launch.sh to
 $MARK_END
 B
 fi
-log "4/6 tools, browser and PATH: ok"
+log "4/8 tools, browser and PATH: ok"
 
 # 5. 作業用フォルダー
 run mkdir -p "$WORK_DIR"
-log "5/6 work dir: ok"
+log "5/8 work dir: ok"
 
 
 # 6. Linux の自動更新を止める
@@ -155,14 +163,32 @@ log "5/6 work dir: ok"
 #    実例: 2026-12-10 に systemd の自動更新が WSLInterop を消し、同じ PC の別の環境の Windows 連携まで壊した。
 for t in apt-daily.timer apt-daily-upgrade.timer; do
   if systemctl is-enabled "$t" >/dev/null 2>&1 || systemctl is-active "$t" >/dev/null 2>&1; then
-    log "6/6 stopping $t"
+    log "6/8 stopping $t"
     run sudo systemctl disable --now "$t"
   fi
 done
 if dpkg-query -W -f '${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'; then
-  log "6/6 removing unattended-upgrades"
+  log "6/8 removing unattended-upgrades"
   run sudo apt-get remove -y -qq unattended-upgrades
 fi
-log "6/6 automatic Linux updates: off"
+log "6/8 automatic Linux updates: off"
+
+# 7. LLint
+if [ ! -e "$LLINT_DIR" ]; then
+  log "7/8 getting LLint"
+  run git clone -q "$LLINT_REPO" "$LLINT_DIR" || log "7/8 LLint: could not get it. JibunDev works without it. Next: make build"
+elif [ -x "$LLINT_DIR/bin/llint_review.sh" ] && [ -d "$LLINT_DIR/.git" ]; then
+  # 利用者が LLint を直していて取り込めないときは、今のまま使う
+  run git -C "$LLINT_DIR" pull -q --ff-only || log "7/8 LLint: could not update it; using it as it is"
+  log "7/8 LLint: ok"
+else
+  log "7/8 LLint: $LLINT_DIR is something else; left as it is"
+fi
+
+# 8. 会話を始めるときに憲法を確かめる。<repo> が $HOME の下なら $HOME で書く（利用者の名前を設定に書かないため）
+in_home() { case "$1" in "$HOME"/*) printf '$HOME/%s' "${1#"$HOME"/}" ;; *) printf '%s' "$1" ;; esac; }
+C="$(in_home "$REPO_DIR")/constitution"
+if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$C/constitution_check.sh\" \"$C\" hook"; then log "8/8 start check: ok"
+else log "8/8 start check: not added. JibunDev works without it"; fi
 
 echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2

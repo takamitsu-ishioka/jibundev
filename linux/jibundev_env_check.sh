@@ -19,6 +19,9 @@ export PATH="$REPO_DIR/bin:$HOME/.local/bin:$PATH"
 fail=0
 item() { if eval "$2" >/dev/null 2>&1; then printf '%s\tok\n' "$1"; else printf '%s\tNG\n' "$1"; fail=1; fi; }
 
+# 無くても JibunDev は使えるもの。欠けていても exit code は変えない
+optional() { if eval "$2" >/dev/null 2>&1; then printf '%s\tok\n' "$1"; else printf '%s\tNG (optional)\n' "$1"; fi; }
+
 item git            'command -v git'
 item make           'command -v make'
 item claude         'command -v claude'
@@ -40,6 +43,8 @@ item path           'grep -qF "export PATH=\"$REPO_DIR/bin:" "$HOME/.bashrc"'
 item work_dir       '[ -d "$HOME/work" ]'
 item auto_update_off "! systemctl is-enabled apt-daily.timer && ! systemctl is-enabled apt-daily-upgrade.timer && ! dpkg-query -W -f '\${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'"
 item wsl_interop    "\"$REPO_DIR/bin/wsl_interop_fix.sh\" check"
+optional llint       '[ -x "$(dirname "$REPO_DIR")/llint/bin/llint_choice_review.sh" ]'
+optional start_check 'grep -qF "constitution/constitution_check.sh" "$HOME/.claude/settings.json"'
 
 if [ "$fail" -eq 0 ]; then
   echo "$BASENAME: all ok. Next: cd ~/work && claude_launch.sh today" >&2
