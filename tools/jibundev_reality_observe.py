@@ -22,7 +22,7 @@ listed = lambda r, ps: [{"file": f"{r}/{p}"} for p in ps]
 def add(path, value, text, ev=(), method=""):
     out.append({"ts": ts, "commits": commit, "path": path, "value": value, "text": text, "evidence": list(ev), "method": method})
 J = "JibunDev"
-add(J, "", "Claude Code に憲法・判例・道具を足した環境と、独立した 3 つの道具", method="4 つのリポジトリ: " + "、".join(f"{r} {c}" for r, c in commit.items()))
+add(J, "", "Claude Code に憲法・判例・道具を足した環境と、別のリポジトリにある 3 つの部品（LLint・Ghost・PLATON）", method="4 つのリポジトリ: " + "、".join(f"{r} {c}" for r, c in commit.items()))
 wm = [p for p in files["jibundev"] if p.endswith((".wm", ".wm.jsonl"))]
 def signed(p):   # 署名の無い .wm は案。正本ではない
     with open(os.path.join(REPO["jibundev"], p), encoding="utf-8") as f: s = f.read()
@@ -38,7 +38,11 @@ add(f"{J}/LLint", "", "単独で動かす検査の道具", listed("llint", ["REA
 chk = [p for p in ("bin/llint_meaning_check.sh", "bin/llint_contradiction_find.sh", "bin/llint_document_check.sh") if p in files["llint"]]
 add(f"{J}/LLint/検査の部品", "ある" if chk else "ない", "部品があることだけを見た。検出の能力は見ていない", listed("llint", chk))
 c = calls(r"(?i)(?<![a-z])llint(?![a-z])", "llint")
-add(f"{J}/LLint/ほかの部品との間", "呼び出しあり（要確認）" if c else "入っていない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
+sign = [h for h in c if h["file"].startswith("jibundev/constitution/constitution_review")]   # 憲法の 1 行ずつの署名
+add(f"{J}/LLint/ほかの部品との間", "入っていない" if not c else "憲法の署名のときだけ入る" if len(sign) == len(c) else "呼び出しあり（要確認）",
+    f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}（うち憲法の署名の道具: {len(sign)}）。Ghost が答える道には入っていない" if sign else f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
+g = [p for p in ("bin/llint_review.sh", "bin/llint_review.html") if p in files["llint"]]   # WorldModelExplorer: 命題を 1 行ずつ認める画面
+add(f"{J}/LLint/WorldModelExplorer", "ある" if len(g) == 2 else "ない", "命題を 1 行ずつ読み、ヒトが認めるか直す画面（llint_review.sh）。憲法の署名に使う" if len(g) == 2 and sign else "命題を 1 行ずつ読む画面の有無", listed("llint", g) + sign)
 ASK, SYNC = "bin/ghost_ask.sh", "bin/ghost_persona_sync.sh"
 LAN, FILTER = "lan/bin/platon_lan_entry.sh", "scripts/platon_unix_filter.sh"   # 外部の主体の入口は PLATON にある
 W = f"{J}/Ghost/世界モデルへの道"
@@ -72,8 +76,7 @@ add(f"{J}/PLATON/相手", ("内部または外部の情報処理主体" if x and
 add(f"{J}/PLATON/内側の相手", "Ghost だけ" if x else "つながっていない", "platon_unix_filter.sh が、質問を Ghost に渡す。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
 u = [(r, p) for r in REPO for p in files[r] if os.path.basename(p).startswith("platon_unix_filter")]
 add(f"{J}/PLATON/PlatonUnixFilter", "ある" if u else "ない", f"platon_unix_filter という名前のファイル: {len(u)}", [{"file": f"{r}/{p}"} for r, p in u], "4 つのリポジトリの git ls-files で名前を探した")
-c = calls(r"(?i)(?<![a-z])platon(?![a-z])", "platon")
-add(f"{J}/PLATON/ほかの層との接続", "呼び出しあり（要確認）" if c else "ない", f"ほかの 3 リポジトリのコードで、注釈・使用例以外に platon の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
+add(f"{J}/PLATON/ほかの層との接続", "ある" if x else "ない", "質問を Ghost に渡し、答えを受け取る（PlatonUnixFilter）。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
 i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")
 t = [p for p in files["jibundev"] if re.match(r"bin/.*\.sh$", p)]
 add(f"{J}/実行環境", "", "インストールすると入るもの", listed("jibundev", ["linux/jibundev_env_build.sh"]))
