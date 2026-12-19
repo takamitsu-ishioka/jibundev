@@ -39,9 +39,10 @@ chk = [p for p in ("bin/llint_meaning_check.sh", "bin/llint_contradiction_find.s
 add(f"{J}/LLint/検査の部品", "ある" if chk else "ない", "部品があることだけを見た。検出の能力は見ていない", listed("llint", chk))
 c = calls(r"(?i)(?<![a-z])llint(?![a-z])", "llint")
 sign = [h for h in c if h["file"].startswith("jibundev/constitution/constitution_review")]   # 憲法の 1 行ずつの署名
+strict = hits("ghost", "bin/ghost_ask.sh", r'^if \[ ! -e "\$persona_dir/llint_issue\.json" \]')   # 発行していない写しでは答えない
 gate = [h for h in c if h["file"] == "ghost/bin/ghost_ask.sh"]   # 発行した写しを確かめ、答えを照らす
 add(f"{J}/LLint/ほかの部品との間", "入っていない" if not c else "憲法の署名と Ghost に入る" if sign and gate and len(sign) + len(gate) == len(c) else "憲法の署名のときだけ入る" if len(sign) == len(c) else "呼び出しあり（要確認）",
-    f"憲法の署名の道具と、Ghost の ghost_ask.sh が LLint を呼ぶ。Ghost は、LLint が発行した写しを読むときだけ通る。Claude Code は憲法を直接読む。llint の語がある行: {len(c)}" if sign and gate else
+    f"憲法の署名の道具と、Ghost の ghost_ask.sh が LLint を呼ぶ。" + ("Ghost は、LLint が発行した写しでしか答えない。" if strict else "Ghost は、LLint が発行した写しを読むときだけ通る。") + f"Claude Code は憲法を直接読む。llint の語がある行: {len(c)}" if sign and gate else
     f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}（うち憲法の署名の道具: {len(sign)}）。Ghost が答える道には入っていない" if sign else f"ほかの 3 リポジトリのコードで、注釈・使用例以外に llint の語がある行: {len(c)}", c, "*.sh・*.py・*.js（PLATON が作る replay_data.js を除く）・Makefile・bin/ghost* を検索した")
 g = [p for p in ("bin/llint_review.sh", "bin/llint_review.html") if p in files["llint"]]   # WorldModelExplorer: 命題を 1 行ずつ認める画面
 add(f"{J}/LLint/WorldModelExplorer", "ある" if len(g) == 2 else "ない", "命題を 1 行ずつ読み、ヒトが認めるか直す画面（llint_review.sh）。憲法の署名に使う" if len(g) == 2 and sign else "命題を 1 行ずつ読む画面の有無", listed("llint", g) + sign)
@@ -58,11 +59,11 @@ add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else 
 add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", e[1:])
 add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "ログインしているユーザーの質問を stdin で受け取る。名前は自己申告できない", e)
 l = [h for r, p in (("ghost", ASK), ("ghost", SYNC), ("platon", LAN), ("platon", FILTER)) for h in hits(r, p, r"(?i)(?<![a-z])llint(?![a-z])")]
-add(f"{W}/LLint の検査", "LLint が発行した写しなら通る" if any("llint_answer_check.sh" in h["text"] for h in l) and any("llint_cache_check.sh" in h["text"] for h in l) else "呼び出しあり（要確認）" if l else "通らない", f"答える前に写しを確かめ、答えた後に憲法と照らす。ほかの写しでは「照らしていない」と知らせる。道の上の 4 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"ghost の {ASK}・{SYNC}、platon の {LAN}・{FILTER} を検索した")
+add(f"{W}/LLint の検査", ("通る" if strict else "LLint が発行した写しなら通る") if any("llint_answer_check.sh" in h["text"] for h in l) and any("llint_cache_check.sh" in h["text"] for h in l) else "呼び出しあり（要確認）" if l else "通らない", "答える前に写しを確かめ、答えた後に憲法と照らす。" + ("発行していない写しでは答えない。" if strict else "ほかの写しでは「照らしていない」と知らせる。") + f"道の上の 4 ファイルで、注釈以外に llint の語がある行: {len(l)}", l, f"ghost の {ASK}・{SYNC}、platon の {LAN}・{FILTER} を検索した")
 r = hits("ghost", ASK, r'cat "\$persona_dir/CLAUDE\.md"|--add-dir "\$persona_dir"')
-if r: add(f"{W}/読むもの", "~/.claude の写し", "憲法を指示に足し、写しの全体を読めるようにする", r)
+if r: add(f"{W}/読むもの", "LLint が発行した写し" if strict else "~/.claude の写し", "憲法を指示に足し、写しの全体を読めるようにする", r)
 s = hits("ghost", SYNC, r"(?i)redactions")
-if s: add(f"{W}/伏せ字の検査", "通る", "写しを作るとき、ヒトが決めた伏せ字表を当てる", s[:3])
+if s: add(f"{W}/伏せ字の検査", "~/.claude の写しだけ" if strict else "通る", "~/.claude の写しを作るとき、ヒトが決めた伏せ字表を当てる。LLint が発行するまで、Ghost はその写しでは答えない" if strict else "写しを作るとき、ヒトが決めた伏せ字表を当てる", s[:3])
 w = hits("ghost", ASK, r'--tools "Read,Grep,Glob"')
 if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep・Glob だけ", w)
 add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))

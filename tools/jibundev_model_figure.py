@@ -30,7 +30,7 @@ def reality_svg(R, ID):   # 箱の文字も、線を引くかどうかも、観�
     if gate: o.append(arrow("M290 98V148") + small(298, 127, "発行・検査", "start"))
     if val(f"{J}/実行環境/憲法の読み込み"):
         o.append(arrow("M90 90V148") + small(82, 124, "そのまま読む", "end"))
-    if val(f"{W}/読むもの"):
+    if val(f"{W}/読むもの") == "~/.claude の写し":   # LLint を通らない道
         o.append(arrow("M155 82L240 148") + small(*((206, 140) if gate else (212, 112)), "伏せ字を当てた写し" if val(f"{W}/伏せ字の検査") == "通る" else "写しを読む", "end" if gate else "start"))
     o.append(box(f"{J}/実行環境", 20, 152, "Claude Code", f'標準の道具 {val(J + "/実行環境/標準の道具") or "?"}', "actor"))
     o.append(box(f"{J}/Ghost", 200, 152, "Ghost", "読み取り専用の Claude", "ring ring-g"))
