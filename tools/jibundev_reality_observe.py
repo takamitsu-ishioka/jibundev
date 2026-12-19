@@ -64,11 +64,11 @@ s = hits("ghost", SYNC, r"(?i)redactions")
 if s: add(f"{W}/伏せ字の検査", "~/.claude の写しだけ" if strict else "通る", "~/.claude の写しを作るとき、ヒトが決めた伏せ字表を当てる。LLint が発行するまで、Ghost はその写しでは答えない" if strict else "写しを作るとき、ヒトが決めた伏せ字表を当てる", s[:3])
 w = hits("ghost", ASK, r'--tools "Read,Grep,Glob"')
 if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep・Glob だけ", w)
-add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
 x = hits("platon", "scripts/platon_unix_filter.sh", r'^exec "\$2" "ext-')
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
 q = hits("platon", "scripts/platon_file_interface.sh", r'^exec .*platon_unix_filter\.sh') if x else []   # ファイルで受けた質問を Ghost に渡す行
 both = "PlatonUnixFilter は stdin、PlatonFileInterface はファイルの URI で質問を受け、どちらも Ghost に渡す" if q else "PlatonFileInterface は、どこにもつながっていない"
+add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具" + ("と、質問を Ghost に渡す口" if x else ""), listed("platon", ["README.md"]))
 F = f"{J}/PLATON/PlatonFileInterface"
 add(F, "", "JSON のファイルから再生ページの ZIP を作る" + ("。質問のファイルの URI を受け、答えのファイルを返す" if q else ""), b + q)
 add(f"{F}/向き", "受けと出しの両方" if b and q else "出すだけ" if b else "不明", "再生ページを作って見せる。" + ("質問のファイルの URI を受け、答えのファイルを置いて URI を返す。開くのは、この PC の受け渡しフォルダーの中だけ" if q else "ファイルで届いた質問を Ghost に渡す行が無い"), b + q)

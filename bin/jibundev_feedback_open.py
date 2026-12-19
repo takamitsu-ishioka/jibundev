@@ -7,7 +7,7 @@ import sys
 import urllib.parse
 
 BASENAME = "jibundev_feedback_open.sh"
-AUTHOR = "y.kisaburo@gmail.com"  # 紹介ページ（index.md）に載せている作者の連絡先
+AUTHOR = "y.kisaburo@gmail.com"  # 「作ったひと」のページ（author.md）に載せている作者の連絡先
 SUBJECT_PREFIX = "[JibunDev] "
 MAILTO_SOFT_LIMIT = 2000  # これより長い mailto: は、メールソフトによっては途中で切れる
 # Gmail の作成画面は URL が 8,201 文字から 400 Bad Request を返した（2026-12-12 に curl で確かめた）。余裕を見て 8,000

@@ -158,7 +158,7 @@ reg add "%UNKEY%" /f /v DisplayName /t REG_SZ /d "JibunDev" >nul || goto :fail
 reg add "%UNKEY%" /f /v DisplayIcon /t REG_SZ /d "%ICON%" >nul
 reg add "%UNKEY%" /f /v DisplayVersion /t REG_SZ /d "%VER%" >nul
 reg add "%UNKEY%" /f /v Publisher /t REG_SZ /d "Kisaburo Yamada (Takamitsu Ishioka)" >nul
-reg add "%UNKEY%" /f /v URLInfoAbout /t REG_SZ /d "https://takamitsu-ishioka.github.io/jibundev/" >nul
+reg add "%UNKEY%" /f /v URLInfoAbout /t REG_SZ /d "https://jibundev.starship.jp/" >nul
 reg add "%UNKEY%" /f /v InstallLocation /t REG_SZ /d "%BASE%" >nul
 reg add "%UNKEY%" /f /v UninstallString /t REG_SZ /d "\"%BASE%\uninstall.cmd\"" >nul || goto :fail
 reg add "%UNKEY%" /f /v NoModify /t REG_DWORD /d 1 >nul

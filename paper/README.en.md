@@ -15,7 +15,7 @@ The goal is to build authority in order to raise JibunDev's profile (decided by 
 - 2026-12-15: Submitted to the journal Digital Practice (by email to tdp@ipsj.or.jp. Attachments: PDF, the full set of LaTeX source files, and the author checklist). Waiting for the receipt (submission number)
 - 2026-12-15: Decided to submit to Digital Practice immediately, without sending the inquiries (double submission, author name notation). Presentation at the IS study group is on hold while the submission is under review (because the handling of double submission is unclear)
 
-Discarded proposals (as the core): B "DJC alone," C "From Case Law to Constitution," D "PLATON alone," E "Purpose, Not Requirements." C and E are candidates for a second paper.  
+Discarded proposals (as the core): B "DJC alone," C "From Precedents to Constitution," D "PLATON alone," E "Purpose, Not Requirements." C and E are candidates for a second paper.  
 The history is in the exploration log of survival-strategy (branch jibundev-paper).  
 
 ## Conditions of the Venues (confirmed on the official pages on 2026-12-15)

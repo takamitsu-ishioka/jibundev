@@ -15,6 +15,7 @@
 - 必要なもの（ダウンロードの前に確かめてください）
   - **Windows 11**、または **Windows 10 バージョン 2004（ビルド 19041）以降**。Windows 7・8 では動きません
     - 版の確かめ方: キーボードで Windows キーと R を押し、`winver` と打って Enter
+  - Intel か AMD の CPU（64 ビット）。ARM の PC（Snapdragon など）には、まだ対応していません
   - メモリー 4 GB 以上
   - Claude の有料プラン（ふつうに使うなら、一番安い Pro で始められます）。Claude を知らない方は [Claude って何？ どうすれば使えるの？](claude.md)
   - インターネットへの接続（準備の途中で、必要なものをダウンロードします）
@@ -38,18 +39,22 @@
 
 ### Mac・Linux で試す（試験的・技術者向け）
 
-インストーラーは Windows 用だけです。Mac や Linux で、すでに Claude Code を使っている方は、JibunDev の本体（AI に読ませる「憲法」と「判例集」）だけを、次の 2 行で試せます。
+インストーラーは Windows 用だけです。Mac や Linux で、すでに Claude Code を使っている方は、JibunDev の本体（AI に読ませる「憲法」と「判例集」）だけを、次の 4 行で試せます。
 
 ```
 git clone https://github.com/takamitsu-ishioka/jibundev.git ~/jibundev
 echo '@~/jibundev/constitution/CLAUDE.md' >> ~/.claude/CLAUDE.md
+touch ~/.claude/jibundev_send_ok.md
+echo '@~/.claude/jibundev_send_ok.md' >> ~/.claude/CLAUDE.md
 ```
+
+後の 2 行は、あなたが「許可なしで AI の会社に送ってよい」と決めたものの記録（`jibundev_send_ok.md`）を作り、AI に読ませるためのものです。初めは空です。
 
 あとは、いつもどおり Claude Code を起動してください。
 
-- **試験的です。** 作者は Mac を持っておらず、Mac での動作はまだ確かめていません。うまく動かないところがあれば、[質問の窓口](#質問する)から教えていただけると助かります
+- **試験的です。** 作者は Mac を持っておらず、Mac での動作はまだ確かめていません。うまく動かないところがあれば、[質問・相談の掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)から教えていただけると助かります
 - 付属の道具（ブラウザーを開く、など）は Windows を前提にしているので、一部は動きません
-- やめるときは、`~/.claude/CLAUDE.md` から追加した 1 行を消してください。元に戻ります
+- やめるときは、`~/.claude/CLAUDE.md` から追加した 2 行を消してください。元に戻ります
 - 料金と利用条件は、Windows 版と同じです
 
 ## 料金
