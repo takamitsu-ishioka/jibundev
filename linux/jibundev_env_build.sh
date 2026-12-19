@@ -183,8 +183,8 @@ get_part() {  # <名前> <このファイルがあれば本物とみなす>
     log "7/8 getting $1"
     run git clone -q --depth 1 "$url" "$dir" || log "7/8 $1: could not get it. JibunDev works without it. Next: make build"
   elif [ -f "$dir/$2" ] && [ -d "$dir/.git" ]; then
-    # 利用者が直していて取り込めないときは、今のまま使う
-    run git -C "$dir" pull -q --ff-only || log "7/8 $1: could not update it; using it as it is"
+    # 利用者が直したところは残す。取り込めないときは、今のまま使う
+    run "$TOOLS_DIR/git_repo_update.sh" "$dir" || log "7/8 $1: could not update it; using it as it is"
     log "7/8 $1: ok"
   else
     log "7/8 $1: $dir is something else; left as it is"

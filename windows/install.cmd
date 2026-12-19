@@ -3,7 +3,7 @@ rem JibunDev installer (a thin wrapper on the Windows side)
 rem   0. Show the price and terms briefly (OK and Cancel only)
 rem   1. Check that the Linux feature of Windows (WSL 2) works; if not, enable it (needs administrator and a restart)
 rem   2. Create a dedicated Linux environment, "JibunDev" (existing environments are not touched)
-rem   3. Get the repository inside it and run make build
+rem   3. Get the repository inside it and run make build (when run again: update it, keeping what the user changed)
 rem   4. Put a "JibunDev" shortcut with an icon on the desktop
 rem usage: install.cmd [repo]   (without repo, the public repository is used; a path to a git bundle also works, for testing)
 rem exit code: 0 success / 1 failure / 2 administrator rights or a restart needed / 3 canceled
@@ -100,7 +100,7 @@ del "%BASE%\%IMAGE%"
 rem ---- 3. Build the contents ----
 rem wsl.exe passes what follows -- through the default shell again, so $0 and the like expand outside. Embed values as cmd variables
 echo [3/4] Building the contents...
-"%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "{ command -v git >/dev/null && command -v make >/dev/null; } || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && git pull -q --ff-only && make build" || goto :fail
+"%WSL%" -d %DISTRO% -u %LINUX_USER% --cd ~ -- bash -c "{ command -v git >/dev/null && command -v make >/dev/null; } || { sudo apt-get update -qq && sudo apt-get install -y -qq git make; } && { [ -d ~/jibundev/.git ] || git clone -q %REPO% ~/jibundev; } && cd ~/jibundev && if [ -x bin/jibundev_update.sh ]; then bin/jibundev_update.sh .; else git pull -q --ff-only && make build; fi" || goto :fail
 
 rem ---- 4. Launch files and icon ----
 rem The terminal and Claude Code are separate software, so they are not bundled. The shortcut only opens a terminal in ~/work

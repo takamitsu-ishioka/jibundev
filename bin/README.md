@@ -13,6 +13,8 @@
 | `claude_session_to_markdown.sh` | 会話を Markdown にして画面に出す。保存は `>` で行う | python3 |
 | `browser.sh` | URL やファイルを、Windows の既定のブラウザーで開く | Windows 側のブラウザー |
 | `vscode.sh` | Windows 側の VS Code で、ファイルやフォルダーを開く | Windows 版の VS Code |
+| `jibundev_update.sh` | JibunDev を最新版にする。自分で直した道具や憲法は残す。`install.cmd` をもう一度動かしたときも、これが動く | git、make、インターネット |
+| `git_repo_update.sh` | git のリポジトリを、自分で直したファイルを失わずに最新版にする（`jibundev_update.sh` が使う）。両方が同じ行を直していたら、自分の版を残して知らせる | git、python3 |
 | `jibundev_system_update.sh` | JibunDev の Linux を更新する。`check` は一覧だけ、`apply` は一覧を見せて更新する（`--confirm` で直前に y/N を聞く）。最後に `WSLInterop` を確かめる | sudo |
 | `wsl_interop_fix.sh` | WSL から Windows のプログラムが動かなくなったとき（「Exec format error」）、登録を確かめて足し直す。`check` / `apply` | sudo |
 | `jibundev_feedback_open.sh` | JibunDev の感想・不具合・要望を作者に送るメールの作成画面を開く（`mailto` か `gmail`）。下書きは stdin（1 行目が件名、空行、本文）。個人情報や秘密らしいものがあれば開かずに止まる。送信は利用者が押す。`--dry-run` は URL を出すだけ | python3、Windows 側のブラウザーかメールソフト |
@@ -35,6 +37,7 @@ echo 'このフォルダーは何のためのものですか？' | jibundev_ghos
 
 - `claude_launch.sh` は、いつも Remote Control を付けて起動します。会話は claude.ai（Web・スマホ）からも見たり続けたりできます（自分のアカウントでログインしたときだけ）。
 - 書き出した会話には個人情報が入ります。保存先は、名前が `_` で始まるフォルダーにして、git の履歴に入れないでください（`.gitignore` に `_*` が要ります）。
+- 道具は、自由に直してかまいません。更新しても、直したところは残ります。更新の前の写しは `~/jibundev/.git/before_update/` にあります。
 - `browser.sh` は、開くよう Windows に頼むだけです。本当に画面に出たかは分かりません。出ないときは、表示されたパスや URL をブラウザーに貼ってください。
 - 秘密（パスワード・鍵・トークン）は、どの道具にも入っていません。設定ファイルも要りません。
 

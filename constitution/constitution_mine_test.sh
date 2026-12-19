@@ -57,6 +57,11 @@ t "the changed row is not accepted yet" '! check && grep -q "あなたの憲法�
 mine p2 "私の p2"; mine p1 "私の p1"; mine p3 "私の p3"
 t "after signing: OK" check
 
+# 書き換えを commit していた利用者: 同じように _mine/ に移り、作者の文が基準になる
+V="$W/user2"; git clone -q "$A" "$V"; VC="$V/constitution"; set_text "$VC/constitution.tsv" p2 "commit した p2"; git -C "$V" commit -qam mine; echo "@$VC/CLAUDE.md" > "$W/user2.md"
+"$VC/constitution_mine_init.sh" "$VC" "$W/user2.md" 2>/dev/null
+t "init after a commit: moved, and the author's text is the base" '[ "$(text "$VC/_mine/constitution.tsv" p2)" = "commit した p2" ] && cmp -s "$VC/_mine/base.tsv" "$AC/constitution.tsv" && cmp -s "$VC/constitution.tsv" "$AC/constitution.tsv"'
+
 # 作者の更新: p2・p3 は両方が変えた。b22 は作者だけ。行を 1 つ足し、1 つ消す
 awk -F'\t' -v OFS='\t' '{print} $1=="b22"{print "new1","二","fact","","作者が足した行",""}' "$AC/constitution.tsv" > "$W/y"; cat "$W/y" > "$AC/constitution.tsv"
 sign "$AC/constitution.accept.jsonl" new1 "作者が足した行"
