@@ -29,4 +29,5 @@
 
 ## 問い合わせ
 
-- 窓口は、受け付けを始めるときにここに書きます。
+- 質問・相談は、[掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)へどうぞ。作者に直接伝えたいときは、JibunDev の AI に頼めば、メールの下書きを作ります。
+- 支払いの窓口は、受け付けを始めるときにここに書きます。
