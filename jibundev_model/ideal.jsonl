@@ -15,7 +15,7 @@
 {"path": "JibunDev/PLATON/相手", "value": "内部または外部の情報処理主体", "text": "外部の主体は、必ずここを通る。内部の主体は、Ghost に直接つないでも、ここを通ってもよい。ヒト・AI・決定論機械を区別しない。ここを通った質問は、内部の主体のものでも外からの質問として扱い、会話も別にする（名前が自己申告で、本人を確かめられないため）", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/内側の相手", "value": "Ghost だけ", "text": "Kernel ⇔ LLint ⇔ Ghost ⇔ PLATON ⇔ 内または外。質問に答えるのは Ghost で、PLATON の部品は出入口の形だけを受け持つ", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/PlatonFileInterface", "value": "", "text": "ファイルで受け渡す口", "note": "2026-12-18 の山田喜三郎の決定"}
-{"path": "JibunDev/PLATON/PlatonFileInterface/向き", "value": "受けと出しの両方", "text": "ファイルで受け取り、ファイルで返す", "note": "2026-12-18 の山田喜三郎の決定"}
+{"path": "JibunDev/PLATON/PlatonFileInterface/向き", "value": "受けと出しの両方", "text": "ファイルで受け取り、ファイルで返す。質問する主体がファイルをどこかに置き、その URI を教える", "note": "2026-12-18・12-19 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/PlatonFileInterface/対話の再生", "value": "ある", "text": "対話のログを文字のまま再生し、要所で止めて解説を出す", "source": "takamitsu-ishioka.github.io/systems/platon.html", "find": "<p>対話のログを文字のまま"}
 {"path": "JibunDev/PLATON/PlatonUnixFilter", "value": "ある", "text": "stdin で受け、stdout で返す口。質問は Ghost、LLint、世界モデルへ届き、答えが同じ道を戻る", "note": "2026-12-18 の山田喜三郎の決定"}
 {"path": "JibunDev/PLATON/ほかの層との接続", "value": "ある", "text": "外部の情報処理主体は、PLATON を経由してつながる", "note": "2026-12-17 の山田喜三郎の決定"}

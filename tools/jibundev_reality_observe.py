@@ -68,17 +68,19 @@ if w: add(f"{W}/書き込み", "できない", "使える道具は Read・Grep�
 add(f"{J}/PLATON", "", "JSON から静的な再生ページを作る道具", listed("platon", ["README.md"]))
 x = hits("platon", "scripts/platon_unix_filter.sh", r'^exec "\$2" "ext-')
 b = hits("platon", "scripts/build.py", r"json\.loads\(source|build\(Path")
+q = hits("platon", "scripts/platon_file_interface.sh", r'^exec .*platon_unix_filter\.sh') if x else []   # ファイルで受けた質問を Ghost に渡す行
+both = "PlatonUnixFilter は stdin、PlatonFileInterface はファイルの URI で質問を受け、どちらも Ghost に渡す" if q else "PlatonFileInterface は、どこにもつながっていない"
 F = f"{J}/PLATON/PlatonFileInterface"
-add(F, "", "JSON のファイルから再生ページの ZIP を作る", b)
-add(f"{F}/向き", "出すだけ" if b else "不明", "再生ページを作って見せる。ファイルで届いた質問を受ける口の有無は、コードから自動では判定していない", b)
+add(F, "", "JSON のファイルから再生ページの ZIP を作る" + ("。質問のファイルの URI を受け、答えのファイルを返す" if q else ""), b + q)
+add(f"{F}/向き", "受けと出しの両方" if b and q else "出すだけ" if b else "不明", "再生ページを作って見せる。" + ("質問のファイルの URI を受け、答えのファイルを置いて URI を返す。開くのは、この PC の受け渡しフォルダーの中だけ" if q else "ファイルで届いた質問を Ghost に渡す行が無い"), b + q)
 add(f"{F}/対話の再生", "ある" if b else "不明", "対話を編集した JSON を渡すと、ページの ZIP ができる", b)
 y = hits("platon", LAN, r'exec "\$FILTER"')
 add(f"{J}/PLATON/相手", ("内部または外部の情報処理主体" if x and y else "ページを見るヒトと、stdin で質問する主体" if x else "ページを見るヒト") if b else "不明",
     "ページを見るヒト、stdin で質問する主体、LAN から SSH で質問する主体。LAN の入口は platon_unix_filter.sh を通る" if y else "LAN の SSH の入口が PLATON に無い", b + x + y)
-add(f"{J}/PLATON/内側の相手", "Ghost だけ" if x else "つながっていない", "platon_unix_filter.sh が、質問を Ghost に渡す。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
+add(f"{J}/PLATON/内側の相手", "Ghost だけ" if x else "つながっていない", "platon_unix_filter.sh が、質問を Ghost に渡す。" + both if x else "PLATON から Ghost を呼ぶ行が無い", x + q)
 u = [(r, p) for r in REPO for p in files[r] if os.path.basename(p).startswith("platon_unix_filter")]
 add(f"{J}/PLATON/PlatonUnixFilter", "ある" if u else "ない", f"platon_unix_filter という名前のファイル: {len(u)}", [{"file": f"{r}/{p}"} for r, p in u], "4 つのリポジトリの git ls-files で名前を探した")
-add(f"{J}/PLATON/ほかの層との接続", "ある" if x else "ない", "質問を Ghost に渡し、答えを受け取る（PlatonUnixFilter）。PlatonFileInterface は、どこにもつながっていない" if x else "PLATON から Ghost を呼ぶ行が無い", x)
+add(f"{J}/PLATON/ほかの層との接続", "ある" if x and q else "一部だけある" if x else "ない", both if x else "PLATON から Ghost を呼ぶ行が無い", x + q)
 i = hits("jibundev", "linux/jibundev_env_build.sh", r"^IMPORT_LINE=|IMPORT_LINE\" >>")
 t = [p for p in files["jibundev"] if re.match(r"bin/.*\.sh$", p)]
 add(f"{J}/実行環境", "", "インストールすると入るもの", listed("jibundev", ["linux/jibundev_env_build.sh"]))
