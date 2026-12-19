@@ -22,7 +22,8 @@ item() { if eval "$2" >/dev/null 2>&1; then printf '%s\tok\n' "$1"; else printf 
 item git            'command -v git'
 item make           'command -v make'
 item claude         'command -v claude'
-item constitution   'grep -qxF "@$REPO_DIR/constitution/CLAUDE.md" "$HOME/.claude/CLAUDE.md"'
+CONSTITUTION="$REPO_DIR/constitution/CLAUDE.md"; [ ! -f "$REPO_DIR/constitution/_mine/constitution.tsv" ] || CONSTITUTION="$REPO_DIR/constitution/_mine/CLAUDE.md"   # 利用者の憲法があれば、そちら
+item constitution   'grep -qxF "@$CONSTITUTION" "$HOME/.claude/CLAUDE.md"'
 item send_ok        '[ -f "$HOME/.claude/jibundev_send_ok.md" ] && grep -qxF "@$HOME/.claude/jibundev_send_ok.md" "$HOME/.claude/CLAUDE.md"'
 item precedents     'ls "$REPO_DIR"/precedents/[0-9]*.md'
 item tools_readme   '[ -f "$REPO_DIR/bin/README.md" ]'

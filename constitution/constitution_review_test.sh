@@ -13,10 +13,10 @@ if [ "$#" -ne 1 ] || [ ! -x "$1/llint_review.sh" ]; then
   exit 2
 fi
 LL="$(cd "$1" && pwd)"; W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
-C="$W/constitution"; mkdir "$C"; cp "$DIR"/constitution* "$DIR/CLAUDE.md" "$C/"
+C="$W/constitution"; mkdir "$C"; cp "$DIR"/constitution* "$DIR/CLAUDE.md" "$C/"; M="$C/_mine"
 fails=0; t() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails+1)); fi; }
 check() { "$C/constitution_check.sh" "$C" text > /dev/null 2>&1; }
-edit() { sed -i "s/$1/$2/" "$C/constitution.tsv"; "$C/constitution_md_build.sh" < "$C/constitution.tsv" > "$C/CLAUDE.md" 2>/dev/null; }
+edit() { sed -i "s/$2/$3/" "$1/constitution.tsv"; "$C/constitution_md_build.sh" < "$1/constitution.tsv" > "$1/CLAUDE.md" 2>/dev/null; }   # <場所> <前> <後>
 review() {  # <mode> <answer の JSON の続き> <finish|abort>。rc に終了コードを入れる
   P=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
   : > "$W/err"   # 前の回の URL を読まない
@@ -32,25 +32,28 @@ A0="$(sha256sum < "$C/constitution.accept.jsonl")"
 same_author() { [ "$(sha256sum < "$C/constitution.accept.jsonl")" = "$A0" ]; }
 OLD='ユーザーの多くはプログラマーではない'; MINE='ユーザーは私一人である'
 t "as shipped: OK" check
-edit "$OLD" "$MINE"
+"$C/constitution_review.sh" "$LL" user tester 1 > /dev/null 2>&1 < /dev/null; t "no list of your own yet: refused" "[ $? = 2 ]"
+echo "@$C/CLAUDE.md" > "$W/user.md"; "$C/constitution_mine_init.sh" "$C" "$W/user.md" 2>/dev/null
+t "a list of your own, not changed yet: OK" check
+edit "$M" "$OLD" "$MINE"
 t "the user changed a row: not OK" '! check'
 t "the hook says so, and exits 0" '"$C/constitution_check.sh" "$C" hook | grep -q systemMessage'
 review user '"answer":"later"' abort
 t "stopped: exit 1, still not OK" '[ "$rc" = 1 ] && ! check'
 t "only the changed row is asked" 'grep -q "llint_review: 1 of " "$W/err"'
-t "the answer before stopping is kept" '[ "$(wc -l < "$C/_user.accept.jsonl")" = 1 ]'
+t "the answer before stopping is kept" '[ "$(wc -l < "$M/accept.jsonl")" = 1 ]'
 review user '"answer":"ok"' finish
 t "the user accepted it: exit 0, OK" '[ "$rc" = 0 ] && check'
 t "the hook is silent" '[ -z "$("$C/constitution_check.sh" "$C" hook 2>/dev/null)" ]'
 t "the author's signatures are untouched" same_author
-t "the .wm names both signers" 'head -1 "$C/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
-echo "- 勝手に足した行" >> "$C/CLAUDE.md"
+t "the .wm names both signers" 'head -1 "$M/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
+echo "- 勝手に足した行" >> "$M/CLAUDE.md"
 t "CLAUDE.md changed behind the list: not OK" '! check'
-edit "$MINE" "$OLD"
+edit "$M" "$MINE" "$OLD"
 t "back to the author's text after signing another: asks again" '! check'
 review user '"answer":"fix","new_text":"直した文"' finish
-t "a fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$OLD" "$C/constitution.tsv"'
-rm "$C/_user.accept.jsonl"; edit "$OLD" "$MINE"
+t "a fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$OLD" "$M/constitution.tsv"'
+rm -r "$M"; edit "$C" "$OLD" "$MINE"
 review author '"answer":"ok"' finish
-t "author mode signs the shipped file only" '[ "$rc" = 0 ] && check && ! same_author && [ ! -e "$C/_user.accept.jsonl" ]'
+t "author mode signs the shipped file only" '[ "$rc" = 0 ] && check && ! same_author && [ ! -e "$M" ]'
 if [ "$fails" = 0 ]; then echo "$BASENAME: all passed" >&2; else echo "$BASENAME: $fails failed" >&2; exit 1; fi

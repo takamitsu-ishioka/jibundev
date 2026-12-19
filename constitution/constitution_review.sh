@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 憲法の命題のうち、まだ認めていないもの（新しい行・文が変わった行）だけを、LLint の画面（llint_review.sh）でヒトに読んでもらう。
 # 答えは 1 行ずつの署名として足す。<author> は constitution.accept.jsonl（作者の署名。git で配る）、
-# <user> は _user.accept.jsonl（利用者の署名。git の管理外なので、作者の更新とぶつからない）。利用者には、作者が認めた文のままの行は聞かない。
+# <user> は利用者の憲法（_mine/。constitution_mine_init.sh で作る）を読み、_mine/accept.jsonl に足す。利用者には、作者が認めた文のままの行は聞かない。
 # 「直す」と答えた行は、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。
 # 入れたら（または答えがあれば）、一覧から CLAUDE.md と .wm を作り直す。全部の行が認められていれば、.wm に署名者が入る。
 # exit code: 0 = まだの命題に全部答えた、1 = 途中でやめた・取りやめた、2 = 誤り。
@@ -18,18 +18,23 @@ if [ "$#" -ne 4 ] || { [ "$2" != author ] && [ "$2" != user ]; }; then
 fi
 LL="$1"; MODE="$2"; SIGNER="$3"; PORT="$4"
 [ -x "$LL/llint_review.sh" ] || { echo "$BASENAME: llint_review.sh not found in $LL" >&2; exit 2; }
-TSV="$DIR/constitution.tsv"; AUTHOR="$DIR/constitution.accept.jsonl"; USERS="$DIR/_user.accept.jsonl"; W="$DIR/_review"
+TSV="$DIR/constitution.tsv"; OUT="$DIR"; NAME=jibundev_constitution
+AUTHOR="$DIR/constitution.accept.jsonl"; W="$DIR/_review"
+if [ "$MODE" = user ]; then
+  OUT="$DIR/_mine"; TSV="$OUT/constitution.tsv"; USERS="$OUT/accept.jsonl"; NAME=my_constitution
+  [ -f "$TSV" ] || { echo "$BASENAME: you have no list of your own. Next: constitution_mine_init.sh $DIR ~/.claude/CLAUDE.md" >&2; exit 2; }
+fi
 mkdir -p "$W"
 LOG="$W/accept.all.jsonl"   # 画面に渡す記録。作者の署名の後に利用者の署名を並べる（後の答えが勝つ）
 if [ "$MODE" = author ]; then ACC="$AUTHOR"; cat "$AUTHOR" > "$LOG"
-else ACC="$USERS"; touch "$USERS"; cat "$AUTHOR" "$USERS" > "$LOG"; fi
+else ACC="$USERS"; cat "$AUTHOR" "$USERS" > "$LOG"; fi
 before="$(wc -l < "$LOG")"
 # 画面で足された答えを、本当の記録へ移す。途中で止められても残すため、終わり方によらず行う
 keep() { tail -n "+$((before + 1))" "$LOG" >> "$ACC"; before="$(wc -l < "$LOG")"; }
 trap keep EXIT
 {
   echo "input : $TSV, answers so far $ACC"
-  echo "output: answers appended to $ACC (signer: $SIGNER); after a y/N, fixes go into $TSV; then $DIR/CLAUDE.md and constitution.wm.jsonl are rebuilt"
+  echo "output: answers appended to $ACC (signer: $SIGNER); after a y/N, fixes go into $TSV; then $OUT/CLAUDE.md and constitution.wm.jsonl are rebuilt"
 } >&2
 "$DIR/constitution_review_input.sh" < "$TSV" > "$W/doc.json" 2>/dev/null
 rc=0; "$LL/llint_review.sh" "$LOG" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
@@ -51,8 +56,8 @@ if [ -s "$W/fixes.tsv" ]; then
   fi
 fi
 if [ -s "$W/session.jsonl" ]; then
-  "$DIR/constitution_md_build.sh" < "$TSV" > "$DIR/CLAUDE.md" 2>/dev/null
-  "$DIR/constitution_wm_build.sh" jibundev_constitution "$LOG" < "$TSV" > "$DIR/constitution.wm.jsonl" 2> "$W/wm.err"
+  "$DIR/constitution_md_build.sh" < "$TSV" > "$OUT/CLAUDE.md" 2>/dev/null
+  "$DIR/constitution_wm_build.sh" "$NAME" "$LOG" < "$TSV" > "$OUT/constitution.wm.jsonl" 2> "$W/wm.err"
   tail -1 "$W/wm.err" >&2
 fi
 if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: look at git diff in $(dirname "$DIR"), then commit" >&2

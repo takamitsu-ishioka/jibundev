@@ -10,7 +10,7 @@
 
 | 場所 | 中身 |
 |---|---|
-| `constitution/` | 憲法。AI に与える世界モデル・倫理・行動原則。AI が読む `CLAUDE.md` は、一覧 `constitution.tsv` から作る。ヒトは `constitution_review.sh` で 1 行ずつ認め、認めたままかは `constitution_check.sh` で確かめる |
+| `constitution/` | 憲法。AI に与える世界モデル・倫理・行動原則。AI が読む `CLAUDE.md` は、一覧 `constitution.tsv` から作る。ヒトは `constitution_review.sh` で 1 行ずつ認め、認めたままかは `constitution_check.sh` で確かめる。自分用に直すときは `constitution_mine_init.sh` で `_mine/` に自分の憲法を作る（作者の更新とぶつからない） |
 | `precedents/` | 判例集。探索・比較・判断・失敗の記録 |
 | `windows/install.cmd` | Windows 用インストーラー（薄いラッパー） |
 | `windows/uninstall.cmd` | アンインストーラー |

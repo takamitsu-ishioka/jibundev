@@ -5,6 +5,7 @@
 #   3. ~/.claude/CLAUDE.md から、このリポジトリの憲法を読み込ませる（@ による読み込み）
 #      あわせて、利用者が「許可なしで送ってよい」と決めたものの記録 ~/.claude/jibundev_send_ok.md を作り（無ければ）、読み込ませる
 #      （憲法 六。記録は利用者のもので、リポジトリには入れない）
+#      利用者の憲法（constitution/_mine/）があれば、作者の変更を 1 行ずつ取り込み、そちらを読み込ませる
 #   4. 標準の道具（<repo>/bin）を PATH に足し、Windows のブラウザでログインできるようにする（BROWSER）
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
@@ -38,6 +39,8 @@ CONSTITUTION="$REPO_DIR/constitution/CLAUDE.md"
 [ -f "$CONSTITUTION" ] || { echo "$BASENAME: constitution not found: $CONSTITUTION" >&2; exit 1; }
 
 CLAUDE_MD="$HOME/.claude/CLAUDE.md"
+MINE="$REPO_DIR/constitution/_mine"
+[ ! -f "$MINE/constitution.tsv" ] || CONSTITUTION="$MINE/CLAUDE.md"
 IMPORT_LINE="@$CONSTITUTION"
 SEND_OK="$HOME/.claude/jibundev_send_ok.md"
 SEND_OK_LINE="@$SEND_OK"
@@ -85,6 +88,13 @@ else
 fi
 
 # 3. 憲法の読み込み
+if [ -f "$MINE/constitution.tsv" ]; then
+  log "3/6 your own constitution: taking in the author's changes"
+  # 取り込めなくても、構築は止めない。始めるときの確認（constitution_check.sh）が知らせる
+  run "$REPO_DIR/constitution/constitution_mine_update.sh" "$REPO_DIR/constitution" || log "3/6 not taken in; your constitution is unchanged"
+  # 読み込みの行が作者の憲法のままなら、利用者の憲法に替える
+  [ ! -f "$CLAUDE_MD" ] || run "$REPO_DIR/constitution/constitution_mine_init.sh" "$REPO_DIR/constitution" "$CLAUDE_MD" || true
+fi
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$IMPORT_LINE" "$CLAUDE_MD"; then
   log "3/6 constitution: ok"
 else
