@@ -28,7 +28,7 @@ There is a reason for the last item, "software updates." These are the author's 
 
 Not updating carries risk too (old holes that never get patched). Whichever you choose, the risk just moves, so the decision belongs to the person themselves.
 
-The problem with automatic updates is that they take that decision away from the person and make it where no one can see. On the morning of 2026-12-10, an automatic update ran inside JibunDev, and from a different Linux environment on the same PC, Windows programs stopped working. Neither the author nor the AI even knew an update had happened. Today's JibunDev has automatic updates turned off, and updates happen only when the user decides to make them.
+The problem with automatic updates is that they take that decision away from the person and make it where no one can see. On the morning of 2026-12-10, an automatic update ran inside JibunDev, and from a different Linux environment on the same PC, Windows programs stopped working. Neither the author nor the AI even knew an update had happened. Today's JibunDev has automatic updates of Linux turned off, and Linux is updated only when the user decides to do it. Only the Linux updates are turned off; Claude Code still updates itself automatically.
 
 ## Don't raise people. People grow on their own.
 
@@ -56,7 +56,7 @@ The "ethics" that JibunDev's AI follows are based on the "Three Laws of Robotics
 
 The biggest difference is Article 3. Asimov's robot "protects itself." JibunDev's AI "protects the state of being watched, stopped, and corrected." Being able to see what the AI is doing at any time, and to stop it at any time, is the precondition for the person to decide for themselves (autonomy).
 
-Turning off automatic updates also came from this third article. If the contents change where no one can see, the person can no longer observe or judge anything.
+Turning off the automatic updates of Linux also came from this third article. If the contents change where no one can see, the person can no longer observe or judge anything.
 
 ## Decide Your Own Happiness
 

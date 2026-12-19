@@ -8,7 +8,7 @@
 #   4. 標準の道具（<repo>/bin）を PATH に足し、Windows のブラウザでログインできるようにする（BROWSER）
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
-#   6. 自動更新を止める（更新はヒトが決めたときにだけ行う。docs/decisions.md 2026-12-10）
+#   6. Linux の自動更新を止める（Linux の更新はヒトが決めたときにだけ行う。docs/decisions.md 2026-12-10）。Claude Code の自動更新は止めない
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
 set -euo pipefail
 
@@ -140,7 +140,7 @@ run mkdir -p "$WORK_DIR"
 log "5/6 work dir: ok"
 
 
-# 6. 自動更新を止める
+# 6. Linux の自動更新を止める
 #    自動更新は、確かめた環境と動いている環境を知らないうちに別物にする。
 #    実例: 2026-12-10 に systemd の自動更新が WSLInterop を消し、同じ PC の別の環境の Windows 連携まで壊した。
 for t in apt-daily.timer apt-daily-upgrade.timer; do
@@ -153,6 +153,6 @@ if dpkg-query -W -f '${Status}' unattended-upgrades 2>/dev/null | grep -q 'insta
   log "6/6 removing unattended-upgrades"
   run sudo apt-get remove -y -qq unattended-upgrades
 fi
-log "6/6 automatic updates: off"
+log "6/6 automatic Linux updates: off"
 
 echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2

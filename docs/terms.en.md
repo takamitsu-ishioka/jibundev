@@ -26,7 +26,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 - Words from the author (Kisaburo Yamada): "JibunDev is about as dangerous as Windows Update. If you're worried, install it on a dedicated PC."
 - Main reasons (as known at 2026-12-10)
   - The AI inside JibunDev runs in a mode where it proceeds with its work without asking for permission (Claude Code's auto mode). The AI can also read and write files on the Windows side (under `/mnt/c`).
-  - JibunDev uses a feature that runs Linux inside Windows (WSL). It shares its core components with other Linux environments on the same PC. In fact, an update to JibunDev once made it impossible to run Windows programs from a different Linux environment on the same PC (we have since turned off automatic updates and added a tool that checks things after each update).
+  - JibunDev uses a feature that runs Linux inside Windows (WSL). It shares its core components with other Linux environments on the same PC. In fact, an update to JibunDev once made it impossible to run Windows programs from a different Linux environment on the same PC (we have since turned off automatic updates of Linux and added a tool that checks things after each update; Claude Code still updates itself automatically).
   - During installation, we may enable Windows features and restart your PC.
 
 ## Contact Us
