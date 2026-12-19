@@ -20,17 +20,18 @@ def reality_svg(R, ID):   # 箱の文字も、線を引くかどうかも、観�
     o.append(link(f"{J}/世界モデル", '<ellipse class="ring ring-k" cx="92" cy="50" rx="86" ry="40"/><text x="92" y="47" text-anchor="middle" font-size="14" font-weight="bold">世界モデル</text>'
              + small(92, 65, f'憲法と判例（{val(J + "/世界モデル/正本の形式") or "?"}）')))
     ll = val(f"{J}/LLint/ほかの部品との間")
-    sign = ll == "憲法の署名のときだけ入る"
-    state = "署名のときだけ動く" if sign else "単独で動く" if ll == "入っていない" else "接続は要確認"
+    gate = ll == "憲法の署名と Ghost に入る"; sign = gate or ll == "憲法の署名のときだけ入る"
+    state = "署名の画面と、Ghost の検査" if gate else "署名のときだけ動く" if sign else "単独で動く" if ll == "入っていない" else "接続は要確認"
     if val(f"{J}/LLint/WorldModelExplorer") == "ある":   # 画面は LLint の中にある部品
         o.append(link(f"{J}/LLint", f'<rect class="ring ring-l" x="206" y="4" width="150" height="92" rx="8"{"" if sign else " stroke-dasharray=" + chr(34) + "5 4" + chr(34)}/><text x="281" y="22" text-anchor="middle" font-size="14" font-weight="bold">LLint</text>' + small(281, 38, state)))
         o.append(link(f"{J}/LLint/WorldModelExplorer", '<rect class="actor" x="214" y="46" width="134" height="42" rx="6"/><text x="281" y="64" text-anchor="middle" font-size="11.5" font-weight="bold">WorldModelExplorer</text>' + small(281, 80, "ヒトが 1 行ずつ認める")))
     else: o.append(box(f"{J}/LLint", 211, 27, "LLint", state, "ring ring-l", not sign))
     if sign: o.append(arrow("M205 50H182"))
+    if gate: o.append(arrow("M290 98V148") + small(298, 127, "発行・検査", "start"))
     if val(f"{J}/実行環境/憲法の読み込み"):
         o.append(arrow("M90 90V148") + small(82, 124, "そのまま読む", "end"))
     if val(f"{W}/読むもの"):
-        o.append(arrow("M155 82L240 148") + small(212, 112, "伏せ字を当てた写し" if val(f"{W}/伏せ字の検査") == "通る" else "写しを読む", "start"))
+        o.append(arrow("M155 82L240 148") + small(*((206, 140) if gate else (212, 112)), "伏せ字を当てた写し" if val(f"{W}/伏せ字の検査") == "通る" else "写しを読む", "end" if gate else "start"))
     o.append(box(f"{J}/実行環境", 20, 152, "Claude Code", f'標準の道具 {val(J + "/実行環境/標準の道具") or "?"}', "actor"))
     o.append(box(f"{J}/Ghost", 200, 152, "Ghost", "読み取り専用の Claude", "ring ring-g"))
     o.append(arrow("M90 202V244", True) + '<rect class="actor" x="20" y="248" width="140" height="34" rx="8"/><text x="90" y="270" text-anchor="middle" font-size="14">ヒト</text>')
