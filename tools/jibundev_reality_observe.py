@@ -54,8 +54,6 @@ n = [h for p in files["ghost"] if p.startswith(("bin/", "codex/")) for h in hits
 e = hits("ghost", ASK, r'"\$asker_name" == "\$\(id -un\)"') + hits("ghost", ASK, r'^question="\$\(cat\)"')
 if n: add(f"{J}/Ghost/相手", "LAN の誰でも（login 不要）", "Ghost に、鍵もパスワードも求めない入口がある", n)
 else: add(f"{J}/Ghost/相手", "内部の情報処理主体" if len(e) == 2 else "不明", "Ghost に直接聞けるのは、ログインしているユーザーだけ。名前はログインの名前で、自己申告はできない。鍵もパスワードも求めない入口は Ghost に無い（PLATON にある）", e, "ghost の bin/・codex/ で AuthenticationMethods none・PermitEmptyPasswords yes を検索した")
-k = [h for p in files["ghost"] if p.startswith("bin/") for h in hits("ghost", p, r"\b(logout|loginctl|pkill|usermod -L|passwd -l)\b") if not h["text"].startswith("echo ")]
-add(f"{J}/Ghost/不審な挙動への対処", "あり（要確認）" if k else "ない", f"ghost の bin/ で、注釈・案内文以外に強制 logout やアカウント停止の命令がある行: {len(k)}", k, "logout・loginctl・pkill・usermod -L・passwd -l を検索した")
 add(W, "", "質問 → ghost_ask.sh → 憲法の写しを読んだ Claude", e[1:])
 add(f"{W}/入口", "Ghost に直接" if len(e) == 2 else "不明", "ログインしているユーザーの質問を stdin で受け取る。名前は自己申告できない", e)
 l = [h for r, p in (("ghost", ASK), ("ghost", SYNC), ("platon", LAN), ("platon", FILTER)) for h in hits(r, p, r"(?i)(?<![a-z])llint(?![a-z])")]
