@@ -16,6 +16,7 @@
 | `jibundev_system_update.sh` | JibunDev の Linux を更新する。`check` は一覧だけ、`apply` は一覧を見せて更新する（`--confirm` で直前に y/N を聞く）。最後に `WSLInterop` を確かめる | sudo |
 | `wsl_interop_fix.sh` | WSL から Windows のプログラムが動かなくなったとき（「Exec format error」）、登録を確かめて足し直す。`check` / `apply` | sudo |
 | `jibundev_feedback_open.sh` | JibunDev の感想・不具合・要望を作者に送るメールの作成画面を開く（`mailto` か `gmail`）。下書きは stdin（1 行目が件名、空行、本文）。個人情報や秘密らしいものがあれば開かずに止まる。送信は利用者が押す。`--dry-run` は URL を出すだけ | python3、Windows 側のブラウザーかメールソフト |
+| `jibundev_ghost_ask.sh` | 自分の分身（Ghost）に質問する。フォルダーの中身を読み、自分の憲法に沿って答える。読むだけ。質問は stdin。フォルダーの中身は AI の会社に送られ、Claude の利用枠を使う | `~/ghost`、`~/llint`、Claude Code |
 
 `.py` は、同じ名前の `.sh` の中身です。`claude_session_list.py` は、会話の探し方をほかの 3 つの `.py` と共有しています。
 
@@ -27,6 +28,7 @@ claude_session_list.sh tsv
 claude_session_to_markdown.sh 55bfa3fa-0ced-4daf-97ff-92a3b666a5ce > _sessions/first.md
 browser.sh https://example.com
 vscode.sh ~/work
+echo 'このフォルダーは何のためのものですか？' | jibundev_ghost_ask.sh ~/work sonnet
 ```
 
 ## 注意

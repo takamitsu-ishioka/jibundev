@@ -10,7 +10,9 @@
 #      端末を開いたら、Claude Code の始め方を 1 行だけ案内する（端末と Claude Code は束ねない）
 #   5. 作業用のフォルダー ~/work を作る
 #   6. Linux の自動更新を止める（Linux の更新はヒトが決めたときにだけ行う。docs/decisions.md 2026-12-10）。Claude Code の自動更新は止めない
-#   7. LLint（命題を認める・選ぶ画面 WorldModelExplorer を含む）を、このリポジトリの隣に入れる。利用者が、自分で直した憲法を認めるために使う
+#   7. LLint・Ghost・PLATON を、このリポジトリの隣に入れる
+#      LLint = 憲法を眺める・認める・選ぶ画面（WorldModelExplorer）。Ghost = 自分の分身への質問（bin/jibundev_ghost_ask.sh）。
+#      PLATON = 対話を動くページにする Claude Code のスキル。どれも、LAN への公開や常駐はしない
 #   8. 会話を始めるときに憲法を確かめる部品を、Claude Code の設定に足す
 #      7 と 8 は、できなくても構築を止めない（無くても JibunDev は使える）
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
@@ -45,8 +47,8 @@ CLAUDE_MD="$HOME/.claude/CLAUDE.md"
 MINE="$REPO_DIR/constitution/_mine"
 [ ! -f "$MINE/constitution.tsv" ] || CONSTITUTION="$MINE/CLAUDE.md"
 IMPORT_LINE="@$CONSTITUTION"
-LLINT_DIR="$(dirname "$REPO_DIR")/llint"
-LLINT_REPO="https://github.com/takamitsu-ishioka/llint.git"
+HOMES_DIR="$(dirname "$REPO_DIR")"
+PLATON_SKILL="$HOME/.claude/skills/platon"
 SETTINGS="$HOME/.claude/settings.json"
 SEND_OK="$HOME/.claude/jibundev_send_ok.md"
 SEND_OK_LINE="@$SEND_OK"
@@ -66,7 +68,8 @@ MARK_END="# <<< jibundev <<<"
   echo "$BASENAME: browser:      $BROWSER_SCRIPT"
   echo "$BASENAME: bashrc:       $BASHRC (block between jibundev markers)"
   echo "$BASENAME: work dir:     $WORK_DIR"
-  echo "$BASENAME: LLint:        $LLINT_DIR (from $LLINT_REPO)"
+  echo "$BASENAME: parts:        $HOMES_DIR/{llint,ghost,platon} (from github.com/takamitsu-ishioka)"
+  echo "$BASENAME: PLATON skill: $PLATON_SKILL (link)"
   echo "$BASENAME: start check:  $SETTINGS (adds one SessionStart hook)"
   $DRY_RUN && echo "$BASENAME: (dry-run: nothing will be changed)"
 } >&2
@@ -173,16 +176,27 @@ if dpkg-query -W -f '${Status}' unattended-upgrades 2>/dev/null | grep -q 'insta
 fi
 log "6/8 automatic Linux updates: off"
 
-# 7. LLint
-if [ ! -e "$LLINT_DIR" ]; then
-  log "7/8 getting LLint"
-  run git clone -q "$LLINT_REPO" "$LLINT_DIR" || log "7/8 LLint: could not get it. JibunDev works without it. Next: make build"
-elif [ -x "$LLINT_DIR/bin/llint_review.sh" ] && [ -d "$LLINT_DIR/.git" ]; then
-  # 利用者が LLint を直していて取り込めないときは、今のまま使う
-  run git -C "$LLINT_DIR" pull -q --ff-only || log "7/8 LLint: could not update it; using it as it is"
-  log "7/8 LLint: ok"
-else
-  log "7/8 LLint: $LLINT_DIR is something else; left as it is"
+# 7. LLint・Ghost・PLATON。別のソフトウェアなので、それぞれ別のフォルダーに、それぞれのリポジトリのまま置く
+get_part() {  # <名前> <このファイルがあれば本物とみなす>
+  local dir="$HOMES_DIR/$1" url="https://github.com/takamitsu-ishioka/$1.git"
+  if [ ! -e "$dir" ]; then
+    log "7/8 getting $1"
+    run git clone -q --depth 1 "$url" "$dir" || log "7/8 $1: could not get it. JibunDev works without it. Next: make build"
+  elif [ -f "$dir/$2" ] && [ -d "$dir/.git" ]; then
+    # 利用者が直していて取り込めないときは、今のまま使う
+    run git -C "$dir" pull -q --ff-only || log "7/8 $1: could not update it; using it as it is"
+    log "7/8 $1: ok"
+  else
+    log "7/8 $1: $dir is something else; left as it is"
+  fi
+}
+get_part llint bin/llint_review.sh
+get_part ghost bin/ghost_ask.sh      # 置くだけ。LAN に公開する道具（ghost-initialize など）は動かさない
+get_part platon SKILL.md
+# PLATON は Claude Code のスキルとしてつなぐ（「PLATON 化して」で使える）。同じ名前のものがあれば触らない
+if [ -L "$PLATON_SKILL" ] || [ -e "$PLATON_SKILL" ]; then log "7/8 PLATON skill: ok (kept as is)"
+elif [ -f "$HOMES_DIR/platon/SKILL.md" ] || $DRY_RUN; then
+  run mkdir -p "$(dirname "$PLATON_SKILL")"; run ln -s "$HOMES_DIR/platon" "$PLATON_SKILL"; log "7/8 PLATON skill: linked"
 fi
 
 # 8. 会話を始めるときに憲法を確かめる。<repo> が $HOME の下なら $HOME で書く（利用者の名前を設定に書かないため）

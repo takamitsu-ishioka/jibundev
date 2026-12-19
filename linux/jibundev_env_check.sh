@@ -43,7 +43,10 @@ item path           'grep -qF "export PATH=\"$REPO_DIR/bin:" "$HOME/.bashrc"'
 item work_dir       '[ -d "$HOME/work" ]'
 item auto_update_off "! systemctl is-enabled apt-daily.timer && ! systemctl is-enabled apt-daily-upgrade.timer && ! dpkg-query -W -f '\${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'"
 item wsl_interop    "\"$REPO_DIR/bin/wsl_interop_fix.sh\" check"
-optional llint       '[ -x "$(dirname "$REPO_DIR")/llint/bin/llint_choice_review.sh" ]'
+optional llint       '[ -x "$(dirname "$REPO_DIR")/llint/bin/llint_view.sh" ]'
+optional ghost       '[ -x "$(dirname "$REPO_DIR")/ghost/bin/ghost_ask.sh" ]'
+optional platon      '[ -f "$(dirname "$REPO_DIR")/platon/scripts/build.py" ]'
+optional platon_skill '[ -f "$HOME/.claude/skills/platon/SKILL.md" ]'
 optional start_check 'grep -qF "constitution/constitution_check.sh" "$HOME/.claude/settings.json"'
 
 if [ "$fail" -eq 0 ]; then

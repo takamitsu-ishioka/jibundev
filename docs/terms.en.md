@@ -17,7 +17,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Terms of Use (License)
 
-- JibunDev (the constitution, collection of precedents, tools, and installer) is free to modify and redistribute.
+- JibunDev (the constitution, collection of precedents, tools, and installer), together with LLint, Ghost, and PLATON, which are installed with it, is free to modify and redistribute.
 - When you do, please keep the credit (Author: Kisaburo Yamada).
 - Other software that JibunDev incorporates (such as Ubuntu and Claude Code) is subject to its own terms of use.
 

@@ -47,6 +47,8 @@ t "the user accepted it: exit 0, OK" '[ "$rc" = 0 ] && check'
 t "the hook shows the user nothing, but tells Claude how" 'H="$("$C/constitution_check.sh" "$C" hook)"; ! grep -q systemMessage <<< "$H" && grep -q constitution_mine_init.sh <<< "$H"'
 t "the author's signatures are untouched" same_author
 t "the .wm names both signers" 'head -1 "$M/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
+( unset DISPLAY; PATH=/usr/bin:/bin "$C/constitution_view.sh" "$LL" 2>/dev/null )
+t "the view shows your own list and records nothing" 'grep -q "$MINE" "$C/_review/view.html" && grep -q "\"view\": true" "$C/_review/view.html" && check'
 echo "- 勝手に足した行" >> "$M/CLAUDE.md"
 t "CLAUDE.md changed behind the list: not OK" '! check'
 edit "$M" "$MINE" "$OLD"
