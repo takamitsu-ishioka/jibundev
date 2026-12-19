@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 憲法（CLAUDE.md）が、ヒトが 1 行ずつ認めた一覧（constitution.tsv）のままかを確かめる。LLM は使わず、何も変えない。
-# 見ること: (1) 一覧の全部の行が、今の文のまま認められている（constitution.accept.jsonl）(2) CLAUDE.md が一覧から作ったものと同じ
+# 見ること: (1) 一覧の全部の行が、今の文のまま認められている（作者の署名 constitution.accept.jsonl か、利用者の署名 _user.accept.jsonl。利用者のものが後なので勝つ）(2) CLAUDE.md が一覧から作ったものと同じ
 # <text> はヒト向け。違いを stderr に出し、exit code で返す: 0 = 認めたまま、1 = 違う・確かめられない、2 = 引数の誤り。
 # <hook> は Claude Code の SessionStart フック向け。違えば、ヒトの画面と Claude の両方に知らせる JSON を stdout に出す。
 #   いつも 0 で終わる。止めると、憲法を直すための Claude Code まで使えなくなるため（2026-12-19）。
@@ -17,7 +17,9 @@ if [ "$#" -ne 2 ] || [ ! -d "$1" ] || { [ "$2" != text ] && [ "$2" != hook ]; };
 fi
 W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
 found=""
-if ! "$SCRIPT_DIR/constitution_wm_build.sh" check "$1/constitution.accept.jsonl" < "$1/constitution.tsv" > "$W/wm" 2> "$W/err" \
+cat "$1/constitution.accept.jsonl" > "$W/accept"
+[ ! -f "$1/_user.accept.jsonl" ] || cat "$1/_user.accept.jsonl" >> "$W/accept"
+if ! "$SCRIPT_DIR/constitution_wm_build.sh" check "$W/accept" < "$1/constitution.tsv" > "$W/wm" 2> "$W/err" \
    || ! "$SCRIPT_DIR/constitution_md_build.sh" < "$1/constitution.tsv" > "$W/md" 2>> "$W/err"; then
   found="憲法を確かめられませんでした: $(tail -n 1 "$W/err")"
 else
@@ -37,4 +39,4 @@ fi
 FOUND="$found" python3 -I -c '
 import json, os
 m = "JibunDev の憲法が、認めたときのままではありません。" + os.environ["FOUND"]
-print(json.dumps({"systemMessage": m, "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": m + "最初の答えで、このことをユーザーに知らせる。憲法を直すか認めるかは、ユーザーが決める。"}}, ensure_ascii=False))'
+print(json.dumps({"systemMessage": m, "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": m + "最初の答えで、このことをユーザーに知らせる。憲法を直すか認めるかは、ユーザーが決める。直すときは constitution.tsv の行を直し、constitution_md_build.sh で CLAUDE.md を作り直す。認めるのはユーザー本人で、constitution_review.sh の画面で 1 行ずつ行う。"}}, ensure_ascii=False))'

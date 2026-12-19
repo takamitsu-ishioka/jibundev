@@ -1,28 +1,39 @@
 #!/usr/bin/env bash
 # 憲法の命題のうち、まだ認めていないもの（新しい行・文が変わった行）だけを、LLint の画面（llint_review.sh）でヒトに読んでもらう。
-# 答えは constitution.accept.jsonl に足す（1 行ずつの署名）。「直す」と答えた行は、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。
+# 答えは 1 行ずつの署名として足す。<author> は constitution.accept.jsonl（作者の署名。git で配る）、
+# <user> は _user.accept.jsonl（利用者の署名。git の管理外なので、作者の更新とぶつからない）。利用者には、作者が認めた文のままの行は聞かない。
+# 「直す」と答えた行は、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。
 # 入れたら（または答えがあれば）、一覧から CLAUDE.md と .wm を作り直す。全部の行が認められていれば、.wm に署名者が入る。
 # exit code: 0 = まだの命題に全部答えた、1 = 途中でやめた・取りやめた、2 = 誤り。
 set -euo pipefail
 BASENAME="$(basename "$0")"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ "$#" -ne 3 ]; then
-  { echo "$BASENAME: Wrong number of arguments"
-    echo "usage: $BASENAME <llint_bin_dir> <signer> <port>"
-    echo "example: $BASENAME ~/projects/llint/bin kisaburo_y 8793"
+if [ "$#" -ne 4 ] || { [ "$2" != author ] && [ "$2" != user ]; }; then
+  { echo "$BASENAME: Wrong number of arguments, or not author|user"
+    echo "usage: $BASENAME <llint_bin_dir> <author|user> <signer> <port>"
+    echo "example: $BASENAME ~/projects/llint/bin author kisaburo_y 8793"
+    echo "example: $BASENAME ~/llint/bin user taro 8793"
     echo; awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"; } >&2
   exit 2
 fi
-LL="$1"; SIGNER="$2"; PORT="$3"
+LL="$1"; MODE="$2"; SIGNER="$3"; PORT="$4"
 [ -x "$LL/llint_review.sh" ] || { echo "$BASENAME: llint_review.sh not found in $LL" >&2; exit 2; }
-TSV="$DIR/constitution.tsv"; ACC="$DIR/constitution.accept.jsonl"; W="$DIR/_review"
+TSV="$DIR/constitution.tsv"; AUTHOR="$DIR/constitution.accept.jsonl"; USERS="$DIR/_user.accept.jsonl"; W="$DIR/_review"
 mkdir -p "$W"
+LOG="$W/accept.all.jsonl"   # 画面に渡す記録。作者の署名の後に利用者の署名を並べる（後の答えが勝つ）
+if [ "$MODE" = author ]; then ACC="$AUTHOR"; cat "$AUTHOR" > "$LOG"
+else ACC="$USERS"; touch "$USERS"; cat "$AUTHOR" "$USERS" > "$LOG"; fi
+before="$(wc -l < "$LOG")"
+# 画面で足された答えを、本当の記録へ移す。途中で止められても残すため、終わり方によらず行う
+keep() { tail -n "+$((before + 1))" "$LOG" >> "$ACC"; before="$(wc -l < "$LOG")"; }
+trap keep EXIT
 {
   echo "input : $TSV, answers so far $ACC"
   echo "output: answers appended to $ACC (signer: $SIGNER); after a y/N, fixes go into $TSV; then $DIR/CLAUDE.md and constitution.wm.jsonl are rebuilt"
 } >&2
 "$DIR/constitution_review_input.sh" < "$TSV" > "$W/doc.json" 2>/dev/null
-rc=0; "$LL/llint_review.sh" "$ACC" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
+rc=0; "$LL/llint_review.sh" "$LOG" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
+keep
 [ "$rc" = 2 ] && exit 2
 python3 "$DIR/constitution_review_fixes.py" < "$W/session.jsonl" > "$W/fixes.tsv"
 if [ -s "$W/fixes.tsv" ]; then
@@ -41,8 +52,9 @@ if [ -s "$W/fixes.tsv" ]; then
 fi
 if [ -s "$W/session.jsonl" ]; then
   "$DIR/constitution_md_build.sh" < "$TSV" > "$DIR/CLAUDE.md" 2>/dev/null
-  "$DIR/constitution_wm_build.sh" jibundev_constitution "$ACC" < "$TSV" > "$DIR/constitution.wm.jsonl" 2> "$W/wm.err"
+  "$DIR/constitution_wm_build.sh" jibundev_constitution "$LOG" < "$TSV" > "$DIR/constitution.wm.jsonl" 2> "$W/wm.err"
   tail -1 "$W/wm.err" >&2
 fi
-echo "$BASENAME: done. Next: look at git diff in $(dirname "$DIR"), then commit" >&2
+if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: look at git diff in $(dirname "$DIR"), then commit" >&2
+else echo "$BASENAME: done. Next: $DIR/constitution_check.sh $DIR text" >&2; fi
 exit "$rc"

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# constitution_review.sh と constitution_check.sh の試験。憲法の写しを一時フォルダーに作り、ブラウザーの代わりに HTTP で答えを送る。
+# 見ること: 利用者が憲法を書き換える → 知らせが出る → 自分で認める → 知らせが消える。作者の署名は変わらない。
+# exit code: 0 = 全部通った、1 = 落ちたものがある。
+set -uo pipefail
+BASENAME="$(basename "$0")"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ "$#" -ne 1 ] || [ ! -x "$1/llint_review.sh" ]; then
+  { echo "$BASENAME: Needs the bin directory of LLint"
+    echo "usage: $BASENAME <llint_bin_dir>"
+    echo "example: $BASENAME ~/projects/llint/bin"
+    echo; awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"; } >&2
+  exit 2
+fi
+LL="$(cd "$1" && pwd)"; W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
+C="$W/constitution"; mkdir "$C"; cp "$DIR"/constitution* "$DIR/CLAUDE.md" "$C/"
+fails=0; t() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails+1)); fi; }
+check() { "$C/constitution_check.sh" "$C" text > /dev/null 2>&1; }
+edit() { sed -i "s/$1/$2/" "$C/constitution.tsv"; "$C/constitution_md_build.sh" < "$C/constitution.tsv" > "$C/CLAUDE.md" 2>/dev/null; }
+review() {  # <mode> <answer の JSON の続き> <finish|abort>。rc に終了コードを入れる
+  P=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
+  : > "$W/err"   # 前の回の URL を読まない
+  PATH=/usr/bin:/bin setsid "$C/constitution_review.sh" "$LL" "$1" tester "$P" > /dev/null 2> "$W/err" < /dev/null & pid=$!
+  for _ in $(seq 100); do grep -q 'Open: ' "$W/err" && break; sleep 0.1; done
+  TOK="$(sed -n 's/.*?t=//p' "$W/err" | head -1)"
+  for x in "/answer|{\"t\":\"$TOK\",\"id\":\"p2\",$2}" "/$3|{\"t\":\"$TOK\"}"; do
+    curl -s -m 5 -o /dev/null -H 'Content-Type: application/json' -d "${x#*|}" "http://127.0.0.1:$P${x%%|*}"
+  done
+  wait "$pid"; rc=$?
+}
+A0="$(sha256sum < "$C/constitution.accept.jsonl")"
+same_author() { [ "$(sha256sum < "$C/constitution.accept.jsonl")" = "$A0" ]; }
+OLD='ユーザーの多くはプログラマーではない'; MINE='ユーザーは私一人である'
+t "as shipped: OK" check
+edit "$OLD" "$MINE"
+t "the user changed a row: not OK" '! check'
+t "the hook says so, and exits 0" '"$C/constitution_check.sh" "$C" hook | grep -q systemMessage'
+review user '"answer":"later"' abort
+t "stopped: exit 1, still not OK" '[ "$rc" = 1 ] && ! check'
+t "only the changed row is asked" 'grep -q "llint_review: 1 of " "$W/err"'
+t "the answer before stopping is kept" '[ "$(wc -l < "$C/_user.accept.jsonl")" = 1 ]'
+review user '"answer":"ok"' finish
+t "the user accepted it: exit 0, OK" '[ "$rc" = 0 ] && check'
+t "the hook is silent" '[ -z "$("$C/constitution_check.sh" "$C" hook 2>/dev/null)" ]'
+t "the author's signatures are untouched" same_author
+t "the .wm names both signers" 'head -1 "$C/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
+echo "- 勝手に足した行" >> "$C/CLAUDE.md"
+t "CLAUDE.md changed behind the list: not OK" '! check'
+edit "$MINE" "$OLD"
+t "back to the author's text after signing another: asks again" '! check'
+review user '"answer":"fix","new_text":"直した文"' finish
+t "a fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$OLD" "$C/constitution.tsv"'
+rm "$C/_user.accept.jsonl"; edit "$OLD" "$MINE"
+review author '"answer":"ok"' finish
+t "author mode signs the shipped file only" '[ "$rc" = 0 ] && check && ! same_author && [ ! -e "$C/_user.accept.jsonl" ]'
+if [ "$fails" = 0 ]; then echo "$BASENAME: all passed" >&2; else echo "$BASENAME: $fails failed" >&2; exit 1; fi
