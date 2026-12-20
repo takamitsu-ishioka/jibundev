@@ -4,6 +4,8 @@
 
 ### すべての人の、すべての知的生産の支援
 
+**JibunDev は、あなたの暮らしの「段差」を減らします。**
+
 <!-- JibunDev: PLATON で再生する紹介。中身は intro/（intro_source/ で作る） -->
 <style>
 .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:20px 0}

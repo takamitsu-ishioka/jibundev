@@ -4,6 +4,8 @@
 
 ### Supporting every kind of intellectual work, for everyone
 
+**JibunDev takes some of the bumps out of your everyday life.**
+
 <img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
 
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
