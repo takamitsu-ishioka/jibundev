@@ -597,4 +597,4 @@
 - 利用者の憲法（`_mine/`）: 次の更新のときに正本を作る。一覧の中身も署名も変わらない。直すのは今までどおり `_mine/constitution.tsv`
 - S 式の読み書きは LLint のものを使わず、`constitution_source.py` に持つ。起動時の検査は LLint が無い環境でも動くため。同じに読み書きできることは、LLint の C++ の芯と突き合わせて試験する（`constitution_source_test.sh`）
 - 消したもの: 同じ日に作った `constitution.wm`・`constitution.tree.tsv`・`constitution_sexpr_build.sh`。語の木は正本の中にある
-- 書けない文: 末尾が `\\` の文と、`\\` の直後に `"` がある文。止まって知らせる
+- 書けない文: 末尾が `\` の文と、`\` の直後に `"` がある文。止まって知らせる
