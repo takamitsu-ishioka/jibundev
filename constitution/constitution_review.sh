@@ -63,6 +63,6 @@ if [ -s "$W/session.jsonl" ]; then
   "$DIR/constitution_wm_build.sh" "$NAME" "$LOG" < "$TSV" > "$OUT/constitution.wm.jsonl" 2> "$W/wm.err"
   tail -1 "$W/wm.err" >&2
 fi
-if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: look at git diff in $(dirname "$DIR"), then commit" >&2
+if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: constitution_sexpr_build.sh $LL $DIR opus (S-expressions), look at git diff in $(dirname "$DIR"), then commit" >&2
 else echo "$BASENAME: done. Next: $DIR/constitution_check.sh $DIR text" >&2; fi
 exit "$rc"
