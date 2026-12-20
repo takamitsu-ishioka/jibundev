@@ -16,7 +16,7 @@
 | `windows/uninstall.cmd` | アンインストーラー |
 | `linux/` | Linux 側の構築・検査スクリプト |
 | `bin/` | 標準の道具（PATH に入る）。一つの道具は一つの仕事だけ。`claude_launch.sh`（Claude Code の起動）、`claude_session_*.sh`（会話の一覧・特定・今日の会話・Markdown への書き出し）、`browser.sh`、`vscode.sh`、更新と修復、作者へのメールの作成。一覧は `bin/README.md` |
-| `tools/` | 作る側の道具。`jibundev_icon_build.sh`（アイコン）、`glossary_terms_check.sh`（英語版に、対訳表 `docs/glossary.json` で「使わない訳」とした言葉がないかを探す） |
+| `tools/` | 作る側の道具。`jibundev_icon_build.sh`（アイコン）、`jibundev_card_build.sh`（貼られたときのカードの絵）、`glossary_terms_check.sh`（英語版に、対訳表 `docs/glossary.json` で「使わない訳」とした言葉がないかを探す） |
 | `jibundev_model/` | jibundevモデル。JibunDev の理想と現実を左右に並べ、第三者（過去の自分を他人と見れば、作者自身も含む）が理解できるようにする。`ideal.jsonl`（理想。ヒトが決める）、`_observations.jsonl`（現実の観測の記録。git の外）。`tools/jibundev_model_build.sh` で `index.html` を作る（GitHub Pages で公開するため、作り直せるが git に入れる） |
 | `Makefile` | `make build`（構築）と `make check`（検査） |
 | `docs/decisions.md` | 探索の木（採用・棄却・保留とその理由） |
