@@ -2,9 +2,7 @@
 
 # JibunDev
 
-### Supporting every kind of intellectual work, for everyone
-
-**JibunDev is your partner. It takes some of the bumps out of your everyday life.**
+### JibunDev is your partner. It takes some of the bumps out of your everyday life.
 
 <img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
 
