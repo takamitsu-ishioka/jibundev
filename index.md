@@ -15,12 +15,12 @@
 <div class="intro">
 <div><img class="pic" src="assets/icon/JibunDev1.png" alt="JibunDev"><h3>困りごとを話すと、道具が残る</h3><p>はじめての方へ（約 1 分 40 秒）</p><iframe src="intro/general/index.html?embed" title="はじめての方への紹介"></iframe></div>
 <div><img class="pic" src="intro/onion.svg" alt="JibunDev の玉ねぎ"><h3>規則が育つ AI 環境</h3><p>技術者の方へ（約 1 分 30 秒）</p><iframe src="intro/pro/index.html?embed" title="技術者の方への紹介"></iframe></div>
-<div style="grid-column:1/-1"><h3>作り話なしの 1 時間</h3><p>JibunDev の元になった作者の環境での、本当の対話（30 発言、抜粋）</p><iframe src="intro/morning/index.html?embed" title="作者と AI の本当の対話" style="height:420px"></iframe></div>
+<div style="grid-column:1/-1"><h3>説明は他人のためならず</h3><p>作者と AI の 1 日。本当の対話（約 25 分、声つき）</p><iframe src="intro/day_2026_12_20/index.html?embed" title="作者と AI の本当の対話" style="height:420px"></iframe></div>
 </div>
 
 <p style="text-align:center">長いと思ったら、ツールバーをいじってみてください。</p>
 
-<p><small>上の 2 つは紹介のための創作、下の 1 つは実際の対話の抜粋です（端末の声で読み上げます）。Powered by AivisSpeech（声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん）。<a href="https://takamitsu-ishioka.github.io/systems/platon.html">PLATON</a> で再生しています。</small></p>
+<p><small>上の 2 つは紹介のための創作、下の 1 つは実際の対話です（作者の発言は原文、AI の応答は要約。私用の話は省きました）。Powered by AivisSpeech（声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん）。<a href="https://takamitsu-ishioka.github.io/systems/platon.html">PLATON</a> で再生しています。</small></p>
 
 **AI に頼めば、チラシが 1 枚できます。JibunDev なら、次からもチラシを作ってくれる仕組みができます。**
 
