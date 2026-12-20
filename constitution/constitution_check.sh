@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 憲法（CLAUDE.md）が、ヒトが 1 行ずつ認めた一覧（constitution.tsv）のままかを確かめる。LLM は使わず、何も変えない。
-# 見ること: (1) 一覧の全部の行が、今の文のまま認められている（constitution.accept.jsonl）(2) CLAUDE.md が一覧から作ったものと同じ
+# 見ること: (1) 一覧の全部の行が、今の文のまま認められている（constitution.accept.jsonl）(2) CLAUDE.md が一覧から作ったものと同じ (3) 一覧と constitution.wm.jsonl が、正本（constitution.sexpr）から作ったものと同じ
 # <text> はヒト向け。違いを stderr に出し、exit code で返す: 0 = 認めたまま、1 = 違う・確かめられない、2 = 引数の誤り。
 # <hook> は Claude Code の SessionStart フック向け。憲法の直し方を Claude に伝え、違えばヒトの画面にも知らせる JSON を stdout に出す。
 #   いつも 0 で終わる。止めると、憲法を直すための Claude Code まで使えなくなるため（2026-12-19）。
 # 利用者の憲法（_mine/）があれば、それも同じように確かめ、作者の変更を取り込んだか、選んでいない行が無いかも見る。
-# 見分けられないもの: 一覧・記録・CLAUDE.md をそろって書き換えた場合。記録は git の履歴で確かめる。
+# 見分けられないもの: 正本・一覧・記録・CLAUDE.md をそろって書き換えた場合。記録は git の履歴で確かめる。
 set -euo pipefail
 BASENAME="$(basename "$0")"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -25,6 +25,15 @@ look() {  # <一覧と CLAUDE.md のある場所> <署名の記録> <誰の憲�
   fi
   rows="$(sed -n 's/^constitution_wm_build: not signed: //p' "$W/err")"
   [ -z "$rows" ] || found="$found$3に、ヒトが認めていない行があります（${rows%%. Next:*}）。"
+  if [ ! -f "$1/constitution.sexpr" ]; then   # 2026-12-20 より前に作った _mine/。次の更新で作るので、知らせない
+    [ "$1" = "$M" ] || found="$found$3の正本（constitution.sexpr）がありません。"
+  elif ! "$SCRIPT_DIR/constitution_source_export.sh" tsv < "$1/constitution.sexpr" > "$W/tsv" 2> "$W/err"; then
+    found="$found$3の正本を読めませんでした: $(tail -n 1 "$W/err")。"
+  elif ! cmp -s "$W/tsv" "$1/constitution.tsv"; then
+    found="$found$3の一覧（constitution.tsv）が、正本（constitution.sexpr）と違います。"; diff "$W/tsv" "$1/constitution.tsv" >> "$W/diff" 2>&1 || true
+  fi
+  # 1 行目は名前と署名者なので比べない
+  cmp -s <(tail -n +2 "$W/wm") <(tail -n +2 "$1/constitution.wm.jsonl" 2>/dev/null) || found="$found$3の constitution.wm.jsonl が、一覧と違います。"
   cmp -s "$W/md" "$1/CLAUDE.md" || { found="$found$3の CLAUDE.md が、一覧と違います。違いは $(diff "$W/md" "$1/CLAUDE.md" 2>/dev/null | grep -c '^[<>]' || true) 行です。"; diff "$W/md" "$1/CLAUDE.md" >> "$W/diff" 2>&1 || true; }
 }
 M="$1/_mine"

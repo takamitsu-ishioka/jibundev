@@ -18,7 +18,7 @@ main() {   # 途中でこのファイル自身が新しくなるので、先に�
   repo="$(cd "$1" && pwd)"
   { echo "input : the author's newest version (GitHub)"; echo "output: $repo, then make build"; } >&2
   # 作者の版（上流と分かれたところ）と比べるので、commit した書き換えも見つかる
-  changed="$(git -C "$repo" diff --name-only "$(git -C "$repo" merge-base HEAD '@{u}' 2>/dev/null || echo HEAD)" -- constitution/constitution.tsv constitution/CLAUDE.md constitution/constitution.wm.jsonl)"
+  changed="$(git -C "$repo" diff --name-only "$(git -C "$repo" merge-base HEAD '@{u}' 2>/dev/null || echo HEAD)" -- constitution/constitution.sexpr constitution/constitution.tsv constitution/CLAUDE.md constitution/constitution.wm.jsonl)"
   if [ -n "$changed" ] && [ ! -f "$repo/constitution/_mine/constitution.tsv" ] && [ -f "$md" ]; then
     "$repo/constitution/constitution_mine_init.sh" "$repo/constitution" "$md" || echo "$BASENAME: your constitution could not be moved to _mine/" >&2
   fi

@@ -18,10 +18,10 @@ W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
 python3 -I "$SCRIPT_DIR/constitution_mine_merge.py" items "$M/constitution.tsv" "$M/conflicts.json" > "$W/items.json"
 rc=0; "$1/llint_choice_review.sh" "$M/choices.jsonl" "$3" "$4" < "$W/items.json" > "$W/answers.jsonl" || rc=$?
 [ "$rc" != 2 ] || exit 2
-cp "$M/accept.jsonl" "$W/"
+cp "$M/accept.jsonl" "$W/"; [ ! -f "$M/constitution.sexpr" ] || cp "$M/constitution.sexpr" "$W/"   # 正本は、語の木を引き継ぐため
 python3 -I "$SCRIPT_DIR/constitution_mine_merge.py" apply "$M/constitution.tsv" "$M/conflicts.json" "$W/answers.jsonl" "$W"
 "$SCRIPT_DIR/constitution_mine_build.sh" "$2" "$W" 2> "$W/err" || { echo "$BASENAME: your choices make a broken list, so nothing was changed. $(tail -n 1 "$W/err"). They are kept in $M/choices.jsonl" >&2; exit 2; }
 cp "$M/constitution.tsv" "$M/constitution.before.tsv"
-cp "$W/constitution.tsv" "$W/conflicts.json" "$W/accept.jsonl" "$W/CLAUDE.md" "$W/constitution.wm.jsonl" "$M/"
+cp "$W/constitution.sexpr" "$W/constitution.tsv" "$W/conflicts.json" "$W/accept.jsonl" "$W/CLAUDE.md" "$W/constitution.wm.jsonl" "$M/"
 if [ "$(cat "$M/conflicts.json")" = '{}' ]; then echo "$BASENAME: OK, all chosen. Next: constitution_check.sh $2 text" >&2
 else echo "$BASENAME: some rows are left. Next: run the same command again" >&2; exit 1; fi

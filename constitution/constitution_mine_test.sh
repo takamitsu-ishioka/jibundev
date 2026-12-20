@@ -29,7 +29,7 @@ P
 author() {  # <id> <文> の組を変えて署名し、commit する
   while [ "$#" -gt 0 ]; do set_text "$AC/constitution.tsv" "$1" "$2"; sign "$AC/constitution.accept.jsonl" "$1" "$2"; shift 2; done; release
 }
-release() { "$AC/constitution_md_build.sh" < "$AC/constitution.tsv" > "$AC/CLAUDE.md" 2>/dev/null; "$AC/constitution_wm_build.sh" a "$AC/constitution.accept.jsonl" < "$AC/constitution.tsv" > "$AC/constitution.wm.jsonl" 2>/dev/null; git -C "$A" commit -qam next; }
+release() { "$AC/constitution_list_take.sh" "$AC" "$AC/constitution.sexpr" a "$AC/constitution.accept.jsonl" 2> "$W/rel" || { echo "FAIL release: $(cat "$W/rel")"; fails=$((fails+1)); }; git -C "$A" commit -qam next; }
 mine() { set_text "$M/constitution.tsv" "$1" "$2"; sign "$M/accept.jsonl" "$1" "$2"; "$C/constitution_mine_build.sh" "$C" "$M" 2>/dev/null; }
 pull() { git -C "$U" pull -q --ff-only 2>/dev/null; }
 update() { "$C/constitution_mine_update.sh" "$C" 2> "$W/up"; }
@@ -104,5 +104,15 @@ echo 'broken	x	nokind		x	' >> "$L"; cp "$L" "$W/before"; author b22 "作者の b
 t "a broken list: refused, nothing changed" '! update && cmp -s "$L" "$W/before" && ! cmp -s "$M/base.tsv" "$C/constitution.tsv"'
 sed -i '/^broken/d' "$L"
 t "fixed: taken in" 'update && [ "$(text "$L" b22)" = "作者の b22 三" ]'
+same() { "$C/constitution_source_export.sh" tsv < "$M/constitution.sexpr" | cmp -s - "$L"; }
+t "after all this, your S-expressions and your list agree" same
+t "sentences nobody changed keep their word trees" '[ "$("$C/constitution_source_export.sh" uncut < "$M/constitution.sexpr" | wc -l)" -lt 12 ]'
+# 2026-12-20 より前に作った _mine/: 正本が無い。知らせは出ず、次の更新で作られ、一覧は変わらない
+check; R0="$(cat "$W/ck")"; cp "$L" "$W/before"; rm "$M/constitution.sexpr"; check; t "an older _mine/ without S-expressions: no new warning" '[ "$(cat "$W/ck")" = "$R0" ]'
+update; t "the next update makes them; the list does not change" 'same && cmp -s "$L" "$W/before"'
+# 作者の正本の方を直接書き換えていた利用者
+Y="$W/user3"; git clone -q "$A" "$Y"; YC="$Y/constitution"; sed -i 's/("生物")/("いきもの")/' "$YC/constitution.sexpr"; echo "@$YC/CLAUDE.md" > "$W/user3.md"
+"$YC/constitution_mine_init.sh" "$YC" "$W/user3.md" 2>/dev/null
+t "init: edits to the author's S-expressions move to your list" 'grep -q "いきものではない" "$YC/_mine/constitution.tsv" && [ -z "$(git -C "$Y" status --porcelain)" ]'
 t "the author's files were never touched" '[ -z "$(git -C "$U" status --porcelain)" ]'
 if [ "$fails" = 0 ]; then echo "$BASENAME: all passed" >&2; else echo "$BASENAME: $fails failed" >&2; exit 1; fi

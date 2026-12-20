@@ -3,7 +3,7 @@
 # 答えは 1 行ずつの署名として足す。<author> は constitution.accept.jsonl（作者の署名。git で配る）、
 # <user> は利用者の憲法（_mine/。constitution_mine_init.sh で作る）を読み、_mine/accept.jsonl に足す。利用者には、作者が認めた文のままの行は聞かない。
 # 「直す」と答えた行は、<author> なら、一覧（constitution.tsv）に入れる前に端末で y/N を聞く。<user> なら、そのまま入れる（前の一覧は _mine/constitution.before.tsv に残す）。
-# 入れたら（または答えがあれば）、一覧から CLAUDE.md と .wm を作り直す。全部の行が認められていれば、.wm に署名者が入る。
+# 入れたら（または答えがあれば）、一覧で直したことを正本（constitution.sexpr）に入れ、正本から CLAUDE.md と .wm を作り直す。全部の行が認められていれば、.wm に署名者が入る。
 # exit code: 0 = まだの命題に全部答えた、1 = 途中でやめた・取りやめた、2 = 誤り。
 set -euo pipefail
 BASENAME="$(basename "$0")"
@@ -34,7 +34,7 @@ keep() { tail -n "+$((before + 1))" "$LOG" >> "$ACC"; before="$(wc -l < "$LOG")"
 trap keep EXIT
 {
   echo "input : $TSV, answers so far $ACC"
-  echo "output: answers appended to $ACC (signer: $SIGNER); fixes go into $TSV (author: after a y/N); then $OUT/CLAUDE.md and constitution.wm.jsonl are rebuilt"
+  echo "output: answers appended to $ACC (signer: $SIGNER); fixes go into $TSV (author: after a y/N); then $OUT/constitution.sexpr takes them in, and the rest is rebuilt"
 } >&2
 "$DIR/constitution_review_input.sh" < "$TSV" > "$W/doc.json" 2>/dev/null
 rc=0; "$LL/llint_review.sh" "$LOG" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
@@ -59,10 +59,9 @@ if [ -s "$W/fixes.tsv" ]; then
   fi
 fi
 if [ -s "$W/session.jsonl" ]; then
-  "$DIR/constitution_md_build.sh" < "$TSV" > "$OUT/CLAUDE.md" 2>/dev/null
-  "$DIR/constitution_wm_build.sh" "$NAME" "$LOG" < "$TSV" > "$OUT/constitution.wm.jsonl" 2> "$W/wm.err"
-  tail -1 "$W/wm.err" >&2
+  "$DIR/constitution_list_take.sh" "$OUT" "$DIR/constitution.sexpr" "$NAME" "$LOG" 2> "$W/wm.err" || { cat "$W/wm.err" >&2; exit 2; }
+  head -n 1 "$W/wm.err" >&2
 fi
-if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: constitution_sexpr_build.sh $LL $DIR opus (S-expressions), look at git diff in $(dirname "$DIR"), then commit" >&2
+if [ "$MODE" = author ]; then echo "$BASENAME: done. Next: constitution_source_cut.sh $LL $DIR/constitution.sexpr opus (cuts the new sentences into words), look at git diff in $(dirname "$DIR"), then commit" >&2
 else echo "$BASENAME: done. Next: $DIR/constitution_check.sh $DIR text" >&2; fi
 exit "$rc"

@@ -16,7 +16,7 @@ LL="$(cd "$1" && pwd)"; W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
 C="$W/constitution"; mkdir "$C"; cp "$DIR"/constitution* "$DIR/CLAUDE.md" "$C/"; M="$C/_mine"
 fails=0; t() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails+1)); fi; }
 check() { "$C/constitution_check.sh" "$C" text > /dev/null 2>&1; }
-edit() { sed -i "s/$2/$3/" "$1/constitution.tsv"; "$C/constitution_md_build.sh" < "$1/constitution.tsv" > "$1/CLAUDE.md" 2>/dev/null; }   # <場所> <前> <後>
+edit() { sed -i "s/$2/$3/" "$1/constitution.tsv"; "$C/constitution_list_take.sh" "$1" "$C/constitution.sexpr" x "$C/constitution.accept.jsonl" 2>/dev/null; }   # <場所> <前> <後>
 review() {  # <mode> <answer の JSON の続き> <finish|abort>。rc に終了コードを入れる
   P=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
   : > "$W/err"   # 前の回の URL を読まない
@@ -51,10 +51,16 @@ t "the .wm names both signers" 'head -1 "$M/constitution.wm.jsonl" | grep -q "ki
 t "the view shows your own list and records nothing" 'grep -q "$MINE" "$C/_review/view.html" && grep -q "\"view\": true" "$C/_review/view.html" && check'
 echo "- 勝手に足した行" >> "$M/CLAUDE.md"
 t "CLAUDE.md changed behind the list: not OK" '! check'
+"$C/constitution_mine_build.sh" "$C" "$M" 2>/dev/null; t "rebuilt from the list: OK again" check
+sed -i "s/$MINE/こっそり変えた文/" "$M/constitution.sexpr"; t "the S-expressions changed alone: not OK" '! check'
+"$C/constitution_mine_build.sh" "$C" "$M" 2>/dev/null; t "the newer S-expressions are not overwritten by the list" '[ "$(grep -c こっそり "$M/constitution.sexpr")" -gt 0 ]'
+cat "$C/constitution.accept.jsonl" "$M/accept.jsonl" > "$W/acc"; "$C/constitution_build.sh" "$M" my_constitution "$W/acc" 2>/dev/null
+t "built from the S-expressions: the text reaches CLAUDE.md, and must be accepted" 'grep -q こっそり "$M/CLAUDE.md" && ! check'
+edit "$M" こっそり変えた文 "$MINE"; t "put back: OK" check
 edit "$M" "$MINE" "$OLD"
 t "back to the author's text after signing another: asks again" '! check'
 review user '"answer":"fix","new_text":"直した文"' finish
-t "the user's fix goes into their own list: OK" '[ "$rc" = 0 ] && check && grep -q "直した文" "$M/CLAUDE.md" && grep -q "$OLD" "$M/constitution.before.tsv"'
+t "the user's fix goes into their own list: OK" '[ "$rc" = 0 ] && check && grep -q "直した文" "$M/CLAUDE.md" && grep -q "$OLD" "$M/constitution.before.tsv" && grep -q "直した文" "$M/constitution.sexpr"'
 rm -r "$M"; edit "$C" "$OLD" "$MINE"
 review author '"answer":"fix","new_text":"直した文"' finish
 t "the author's fix without a terminal is not applied: exit 1" '[ "$rc" = 1 ] && grep -q "$MINE" "$C/constitution.tsv"'

@@ -1,4 +1,4 @@
-# constitution_source_import.sh・constitution_source_export.sh から呼ぶ。S 式の正本の形は、ここだけで決める。
+# constitution_source_import.sh・constitution_source_export.sh から呼ぶ。憲法の正本（constitution.sexpr）の形は、ここだけで決める。
 #   (CONSTITUTION (SECTION ("章") 行 ...) ...)
 #   行 = (NAMED ("b18") 中身) か (NAMED ("g9") 中身 (SEE ("判例の名前")))
 #   中身 = 命題 か (IF 前提 命題)。前提 = 命題 か (AND 命題 命題 ...)
@@ -6,9 +6,75 @@
 #   文 = 語のまとまりの木 (PHRASE ...) か、まだ切っていない文 ("...")
 # 名前は命題の外側に付ける。命題は中身が同じなら同じセルのままで、文を直しても「どの行を直したか」が分かる。
 # 前提は番号で指さず、命題をもう一度書く（読み込むと同じセルになる）。どの行の命題とも一致しない前提は誤りとして止める。
-import csv, io, sys
-sys.path.insert(0, sys.argv[2])
-from llint_sexpr import SexprError, children, is_terminal, label, leaf, node, parse_one, pretty, surface, to_string
+# S 式の読み書きは LLint のものを使わず、ここに持つ。LLint が無い環境でも憲法を確かめられるようにするため。
+#   同じに読み書きできることは、constitution_source_test.sh で LLint の C++ の芯と突き合わせて確かめる。
+import csv, io, re, sys
+
+
+class SexprError(Exception):
+    pass
+
+
+class Sym(str):
+    """裸で書く名前。文は str で、"..." と書く。"""
+
+
+TOKEN = re.compile(r'\s*(?:(\()|(\))|"((?:[^"\\]|\\.)*)"|([^\s()"]+))')
+is_terminal = lambda t: not isinstance(t[0], Sym)
+label = lambda t: None if is_terminal(t) else str(t[0])
+children = lambda t: [] if is_terminal(t) else t[1:]
+leaf = lambda text: [str(text)]
+node = lambda name, kids: [Sym(name)] + list(kids)
+
+
+def parse_one(src):
+    src, pos, stack, out = src.strip(), 0, [], []
+    while pos < len(src):
+        m = TOKEN.match(src, pos)
+        if not m:
+            raise SexprError(f"unexpected text: {src[pos:pos + 20]!r}")
+        pos = m.end()
+        opened, closed, text, name = m.groups()
+        if opened:
+            stack.append([])
+        elif closed:
+            if not stack:
+                raise SexprError("an extra )")
+            n = stack.pop()
+            if not n or (is_terminal(n) and len(n) != 1) or any(not isinstance(c, list) for c in n[1:]):
+                raise SexprError(f"a malformed node before: {src[pos:pos + 40]!r}")
+            (stack[-1] if stack else out).append(n)
+        elif not stack:
+            raise SexprError(f"text outside ( ): {(text or name)[:20]!r}")
+        else:
+            stack[-1].append(text.replace('\\"', '"') if text is not None else Sym(name))
+    if stack or len(out) != 1:
+        raise SexprError("a missing )" if stack else "expected exactly one (CONSTITUTION ...)")
+    return out[0]
+
+
+def atom(a):
+    return str(a) if isinstance(a, Sym) else '"' + a.replace('"', '\\"') + '"'
+
+
+def to_string(t):
+    return "(" + " ".join([atom(t[0])] + [to_string(c) for c in t[1:]]) + ")"
+
+
+def pretty(t, depth=0):
+    pad, kids = "  " * depth, children(t)
+    if is_terminal(t) or (len(kids) == 1 and is_terminal(kids[0])):
+        return pad + to_string(t)
+    return "\n".join([pad + "(" + atom(t[0])] + [pretty(c, depth + 1) for c in kids] + [pad + ")"])
+
+
+def surface(t):
+    """木の語をつないで文に戻す。英数字どうしの間だけ空白を補う。"""
+    words, out = (lambda f: f(f, t))(lambda f, x: [x[0]] if is_terminal(x) else [w for c in x[1:] for w in f(f, c)]), ""
+    for w in words:
+        out += (" " if re.search(r"[A-Za-z0-9]$", out) and re.match(r"[A-Za-z0-9]", w) else "") + w
+    return out
+
 
 KINDS = {"fact": "FACT", "rule": "RULE", "permit": "PERMIT", "md": "MD", "example": "EXAMPLE"}
 NAMES = {v: k for k, v in KINDS.items()}
@@ -25,11 +91,13 @@ def read_trees(path):
 
 
 def to_source(src, trees):
-    rows = list(csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE))
+    rows = [{c: r.get(c) or "" for c in COLS} for r in csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE)]
     body = {}
     for r in rows:
         if r["kind"] not in KINDS or r["id"] in body:
             die(f"unknown kind or duplicate id: {r['id']}")
+        if not r["id"] or not r["text"]:
+            die(f"an empty id or sentence: {r}")
         t = parse_one(trees[r["text"]]) if r["text"] in trees else leaf(r["text"])
         if surface(t) != r["text"]:
             die(f"the tree does not read back as the sentence: {r['id']}")
@@ -70,33 +138,43 @@ def to_rows(t):
         used.add(i)
         if label(b) in ("MD", "EXAMPLE"):   # 命題でない行（区切り線など）は、同じものが何度出てもよい
             continue
-        if to_string(b) in who:
-            die(f"the same proposition appears twice: {who[to_string(b)]} and {i}")
-        who[to_string(b)] = i
+        who.setdefault(to_string(b), []).append(i)
     out = []
     for i, sec, premise, b, see in items:
         ps = [] if premise is None else children(premise) if label(premise) == "AND" else [premise]
         for p in ps:
             if to_string(p) not in who:
                 die(f"a premise of {i} is not a proposition of any row (was only one of the two places edited?): {surface(p)}")
-        out.append({"id": i, "sec": sec, "kind": NAMES[label(b)], "from": "+".join(who[to_string(p)] for p in ps),
+            if len(who[to_string(p)]) > 1:
+                die(f"a premise of {i} is the same sentence in two rows ({' and '.join(who[to_string(p)])}), so it is not clear which one supports it")
+        out.append({"id": i, "sec": sec, "kind": NAMES[label(b)], "from": "+".join(who[to_string(p)][0] for p in ps),
                     "text": surface(b), "see": see, "tree": children(b)[0]})
     return out
+
+
+def show(rows):
+    return "\t".join(COLS) + "\n" + "".join("\t".join(r[c] for c in COLS) + "\n" for r in rows)
 
 
 try:
     src = sys.stdin.buffer.read().decode("utf-8")
     if sys.argv[1] == "import":
-        print(pretty(to_source(src, read_trees(sys.argv[3]))))
+        t = to_source(src, read_trees(sys.argv[2]))
+        want = [{c: r.get(c) or "" for c in COLS} for r in csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE)]
+        back = to_rows(parse_one(pretty(t)))   # 書いたものを読み戻し、元の一覧と同じかを確かめてから出す
+        for a, b in zip(want, back):
+            if any(a[c] != b[c] for c in COLS):
+                die(f"{a['id']} cannot be written as an S-expression (a \\ just before a quote, or at the end?)")
+        print(pretty(t))
+    elif sys.argv[2] == "tsv":
+        sys.stdout.write(show(to_rows(parse_one(src))))
+    elif sys.argv[2] == "tree":
+        for r in to_rows(parse_one(src)):
+            if not is_terminal(r["tree"]):
+                print(r["text"] + "\t" + to_string(r["tree"]))
     else:
-        rows = to_rows(parse_one(src))
-        if sys.argv[3] == "tsv":
-            print("\t".join(COLS))
-            for r in rows:
-                print("\t".join(r[c] for c in COLS))
-        else:
-            for r in rows:
-                if not is_terminal(r["tree"]):
-                    print(r["text"] + "\t" + to_string(r["tree"]))
-except SexprError as e:
+        for r in to_rows(parse_one(src)):
+            if is_terminal(r["tree"]) and r["kind"] in ("fact", "rule", "permit"):
+                print(r["text"])
+except (SexprError, UnicodeDecodeError) as e:
     die(str(e))
