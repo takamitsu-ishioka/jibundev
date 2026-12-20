@@ -5,7 +5,7 @@ rem   1. Check that the Linux feature of Windows (WSL 2) works; if not, enable i
 rem   2. Create a dedicated Linux environment, "JibunDev" (existing environments are not touched)
 rem   3. Get the repository inside it and run make build (when run again: update it, keeping what the user changed)
 rem   4. Put a "JibunDev" shortcut with an icon on the desktop
-rem usage: install.cmd [repo]   (without repo, the public repository is used; a path to a git bundle also works, for testing)
+rem usage: JibunDev_install.cmd [repo]   (without repo, the public repository is used; a path to a git bundle also works, for testing)
 rem exit code: 0 success / 1 failure / 2 administrator rights or a restart needed / 3 canceled
 setlocal EnableExtensions
 set "DISTRO=JibunDev"

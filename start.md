@@ -12,7 +12,7 @@
 
 ## 必要なものと手順
 
-- **ダウンロード**: [最新版のインストーラー（install.cmd）](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
+- **ダウンロード**: [最新版のインストーラー（JibunDev_install.cmd）](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
 - 作者の言葉: **「JibunDev は、Windows Update と同程度に危険です。心配な方は専用の PC に入れてください。」**
 - 必要なもの（ダウンロードの前に確かめてください）
   - **Windows 11**、または **Windows 10 バージョン 2004（ビルド 19041）以降**。Windows 7・8 では動きません
@@ -23,9 +23,9 @@
   - インターネットへの接続（準備の途中で、必要なものをダウンロードします）
   - 準備の途中で、Windows の機能を有効にするため、管理者の許可と再起動を求められることがあります
   - 動作を確かめたのは、いまのところ Windows 11 だけです
-- ダウンロードした install.cmd を開くと、Windows が次の警告を出します。**「実行」を押してください。**
+- ダウンロードした JibunDev_install.cmd を開くと、Windows が次の警告を出します。**「実行」を押してください。**
   個人で作っているので、デジタル署名（Windows に「誰が作ったか」を証明する有料の印）を付けていないためです。
-  install.cmd は文字だけのファイルなので、メモ帳で開けば中身を誰でも読めます。
+  JibunDev_install.cmd は文字だけのファイルなので、メモ帳で開けば中身を誰でも読めます。
 
   <img src="assets/install/security_warning.png" alt="セキュリティの警告（発行元を確認できませんでした）" width="480">
 

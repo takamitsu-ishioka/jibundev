@@ -1,5 +1,5 @@
 #!/bin/bash
-# JibunDev を、自分で直したところを失わずに、最新版にする。install.cmd をもう一度動かしたときも、これが動く。
+# JibunDev を、自分で直したところを失わずに、最新版にする。JibunDev_install.cmd をもう一度動かしたときも、これが動く。
 #   1. 作者の憲法のファイルを直接直していたら、自分用の憲法（constitution/_mine/）に移す（constitution_mine_init.sh）
 #   2. 作者の最新版を取り込む。直した道具や文書は残す（git_repo_update.sh）
 #   3. make build（憲法の変更の取り込み、LLint・Ghost・PLATON の更新を含む）

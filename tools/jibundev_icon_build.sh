@@ -27,7 +27,7 @@ if [ -t 0 ]; then
 fi
 
 if python3 -I "$SCRIPT_DIR/jibundev_icon_build.py"; then
-  echo "$BASENAME: Next: git add windows/JibunDev.ico して commit し、install.cmd を実行し直すとデスクトップの絵が変わります" >&2
+  echo "$BASENAME: Next: git add windows/JibunDev.ico して commit し、JibunDev_install.cmd を実行し直すとデスクトップの絵が変わります" >&2
 else
   echo "$BASENAME: Next: 入力が PNG か、Pillow が入っているか(python3 -c 'import PIL')を確かめてください" >&2
   exit 1

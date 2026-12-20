@@ -12,7 +12,7 @@
 |---|---|
 | `constitution/` | 憲法。AI に与える世界モデル・倫理・行動原則。AI が読む `CLAUDE.md` は、一覧 `constitution.tsv` から作る。ヒトは `constitution_review.sh` で 1 行ずつ認め、認めたままかは `constitution_check.sh` で確かめる。自分用に直すときは `constitution_mine_init.sh` で `_mine/` に自分の憲法を作る（作者の更新とぶつからない） |
 | `precedents/` | 判例集。探索・比較・判断・失敗の記録 |
-| `windows/install.cmd` | Windows 用インストーラー（薄いラッパー） |
+| `windows/JibunDev_install.cmd` | Windows 用インストーラー（薄いラッパー） |
 | `windows/uninstall.cmd` | アンインストーラー |
 | `linux/` | Linux 側の構築・検査スクリプト |
 | `bin/` | 標準の道具（PATH に入る）。一つの道具は一つの仕事だけ。`claude_launch.sh`（Claude Code の起動）、`claude_session_*.sh`（会話の一覧・特定・今日の会話・Markdown への書き出し）、`browser.sh`、`vscode.sh`、更新と修復、作者へのメールの作成。一覧は `bin/README.md` |
@@ -31,7 +31,7 @@
 
 ## インストールの流れ
 
-1. 利用者が `windows/install.cmd` をダウンロードして実行する。
+1. 利用者が `windows/JibunDev_install.cmd` をダウンロードして実行する。
 2. インストーラーが専用の Linux 環境（名前: JibunDev）を作る。利用者の既存の環境には触れない。
 3. その中で、このリポジトリを取得して `make build` を実行する。LLint（憲法を眺める・認める・選ぶ画面を含む）・Ghost（自分の分身への質問）・PLATON（対話を動くページにする）を隣に入れ、会話を始めるときに憲法を確かめる部品を Claude Code の設定に足す。
    もう一度実行したときは、利用者が直した道具と憲法を残したまま、最新版にする（`bin/jibundev_update.sh`）。

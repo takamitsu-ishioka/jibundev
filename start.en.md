@@ -12,7 +12,7 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > **Note:** Everything up to opening the terminal is in English, and from there the AI answers in the language you use. Behind the scenes, the AI's constitution and precedents, and some messages from the tools, are still in Japanese. So far, I have only confirmed that JibunDev works on Japanese-language Windows.
 
-- **Download**: [Latest installer (install.cmd)](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
+- **Download**: [Latest installer (JibunDev_install.cmd)](https://github.com/takamitsu-ishioka/jibundev/releases/latest)
 - From the author: **"JibunDev is about as dangerous as Windows Update. If you're worried, install it on a dedicated PC."**
 - What you need (please check before downloading)
   - **Windows 11**, or **Windows 10 version 2004 (build 19041) or later**. It does not work on Windows 7 or 8.
@@ -23,9 +23,9 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
   - An internet connection (you will download the things you need partway through the setup)
   - During setup, you may be asked for administrator permission and a restart in order to enable Windows features.
   - So far, I have only confirmed that it works on Windows 11.
-- When you open the downloaded install.cmd, Windows will display the following warning. **Click "Run."**
+- When you open the downloaded JibunDev_install.cmd, Windows will display the following warning. **Click "Run."**
 This is because I make this as an individual, so it doesn't have a digital signature (a paid seal that proves to Windows "who made this").
-install.cmd is a text-only file, so anyone can read its contents by opening it in Notepad.
+JibunDev_install.cmd is a text-only file, so anyone can read its contents by opening it in Notepad.
 
 <img src="assets/install/security_warning.png" alt="Security warning (the publisher could not be verified)" width="480">
 
