@@ -120,6 +120,8 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
 <button class="cand" type="button">Claude Code 以外の AI（Codex など）でも使えますか？</button>
 <button class="cand" type="button">Ghost と PLATON は、それぞれ何をする部品ですか？</button>
 <button class="cand" type="button">DJC（Don't judge. Converge.）は、テストとどう違うのですか？</button>
+<button class="cand" type="button">憲法の「倫理」は、アシモフのロボット工学三原則とどこが違うのですか？</button>
+<button class="cand" type="button">作者はなぜ、AI を「道具ではなく、部下であり同僚であり友人」と書くのですか？</button>
 </div>
 <div class="box" data-audience="general">
 <h3>はじめての方へ</h3>
@@ -129,6 +131,8 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
 <button class="cand" type="button">パソコンが壊れたり、情報が漏れたりしませんか？</button>
 <button class="cand" type="button">Mac でも使えますか？</button>
 <button class="cand" type="button">やめたくなったら、どうすればいいですか？</button>
+<button class="cand" type="button">作者はなぜ自由主義にこだわるのですか？</button>
+<button class="cand" type="button">AI に止められても、自分で選んだ愚かなことをしてもいいのですか？</button>
 </div>
 </div>
 </aside>
@@ -182,13 +186,17 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
       "If I edit my constitution or tools, what happens when the author updates them?",
       "Does it work with AIs other than Claude Code (Codex, etc.)?",
       "What do the Ghost and PLATON each do?",
-      "How is DJC (Don't judge. Converge.) different from testing?"];
+      "How is DJC (Don't judge. Converge.) different from testing?",
+      "How does the \"ethics\" in the constitution differ from Asimov's Three Laws of Robotics?",
+      "Why does the author call the AI \"not a tool, but a subordinate, a colleague and a friend\"?"];
     var CG = ["Can I use it without knowing much about computers?",
       "What can I use it for? Please give examples.",
       "How much does it cost? Are there other costs?",
       "Could it break my computer or leak my information?",
       "Does it work on a Mac?",
-      "How do I stop using it?"];
+      "How do I stop using it?",
+      "Why does the author care so much about liberalism?",
+      "If the AI warns me, may I still do something foolish that I chose myself?"];
     [[".box[data-audience=expert] .cand", CE], [".box[data-audience=general] .cand", CG]].forEach(function (x) {
       var bs = document.querySelectorAll(x[0]);
       for (var i = 0; i < bs.length && i < x[1].length; i++) bs[i].textContent = x[1][i];
