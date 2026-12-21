@@ -20,3 +20,24 @@ JibunDev has the philosophy that Kisaburo Yamada built over 40 years written int
 Developing together with JibunDev has reached the same level as developing together with Zorac.
 
 <small>※ Zorac: An artificial intelligence that appears in science fiction author James P. Hogan's "Giants" series (the Giants Star series). It conducts advanced analysis and reasoning while conversing with humans in natural language, and it not only understands human humor but also makes witty jokes of its own. It is portrayed as an intellectual partner to humans.</small>
+
+## Things I Like
+
+Listed in order of preference.
+
+- *Demon Slayer: Kimetsu no Yaiba* (Koyoharu Gotouge)
+- *Glass Mask* (Suzue Miuchi)
+- *Chiikawa* (Nagano) (tentative)
+- Isaac Asimov's Galactic Empire series and Robot series
+- "Sentry," a short-short by Fredric Brown (in the Japanese collection 『スポンサーから一言』)
+- *Phoenix* (Osamu Tezuka)
+- Sakyo Komatsu
+- Yasutaka Tsutsui
+- Fujiko F. Fujio's short stories, especially "The Lot of Cambyses"
+- *Words in Context* (Takao Suzuki)
+- *What Is History?* (E. H. Carr)
+- Jun'ya Yokota
+- *Belle* (Mamoru Hosoda)
+- Countless others. If it's a famous work, I've usually seen it.
+
+I could go on forever, so I'll cut it off here.
