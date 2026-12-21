@@ -143,13 +143,71 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
 </div>
 <script>
 (function () {
+  // 表示の言語: ?lang=en なら英語（英語のトップから来たとき）。訳は表示だけで、Ghost は質問の言語で答える
+  var EN = new URLSearchParams(location.search).get("lang") === "en";
+  function L(ja, en) { return EN ? en : ja; }
+  var EX = L("例: ", "e.g. ");
+  // 入口の断りは日本語で返る。英語の表示では、理由の印（error）から英語で出す
+  var CONTACT_EN = "Experts: the [discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions). Others: the contact on the [author's page](https://jibundev.starship.jp/author.html).";
+  var EN_ERR = {
+    closed: "Questions are paused for now. " + CONTACT_EN,
+    total: "Today's questions are used up. Please come back tomorrow, or ask the author. " + CONTACT_EN,
+    per_ip: "You have used today's questions. Please come back tomorrow, or ask the author. " + CONTACT_EN,
+    busy: "The Ghost is answering other questions. Wait a moment and send again.",
+    bad: "The question could not be accepted (empty or too long).",
+    name: "Please write a name of up to 32 characters.",
+    fail: "Could not make an answer. Please try again later."
+  };
+  if (EN) {
+    document.documentElement.lang = "en";
+    document.title = "Ask the JibunDev Ghost";
+    var H = {
+      ".side h1": "Ask the JibunDev Ghost",
+      ".side h1 + p": "Ask the author's AI double whether JibunDev fits your problem.",
+      ".side .rec": "<strong>Questions and answers are recorded with your name.</strong> Do not write personal information.",
+      ".side summary": "Before you ask (records, limits, contact)",
+      ".side details p": "・The Ghost answers only from the published introduction, book, case collection, paper, and the author's constitution (mostly in Japanese; it answers in your language).<br>・Up to 10 questions a day. Ask with the same name from the same browser to continue the conversation.<br>・The author uses the records to improve the introduction and the book. They are also sent to the AI company (Anthropic) to make the answers.<br>・AI answers can be wrong. To ask the author directly: experts, use the <a href=\"https://github.com/takamitsu-ishioka/jibundev/discussions\" target=\"_blank\" rel=\"noopener\">discussion board</a>; others, the contact on the <a href=\"https://jibundev.starship.jp/author.html\" target=\"_blank\" rel=\"noopener\">author's page</a>.",
+      "label[for=n]": "Your name (a nickname is fine)",
+      ".pick h2": "Example questions (click to put one in the box)",
+      ".box[data-audience=expert] h3": "For experts",
+      ".box[data-audience=general] h3": "For first-time visitors",
+      "#log .empty": "Questions and answers appear here.",
+      ".hint": "Ctrl+Enter sends. Tab in an empty box inserts the example."
+    };
+    Object.keys(H).forEach(function (s) { var e = document.querySelector(s); if (e) e.innerHTML = H[s]; });
+    var CE = ["How is this different from writing rules in CLAUDE.md or AGENTS.md?",
+      "What does LLint check? If an answer contradicts the constitution, who decides?",
+      "Why is the master copy of the constitution written in S-expressions?",
+      "How do you guard against prompt injection?",
+      "If I edit my constitution or tools, what happens when the author updates them?",
+      "Does it work with AIs other than Claude Code (Codex, etc.)?",
+      "What do the Ghost and PLATON each do?",
+      "How is DJC (Don't judge. Converge.) different from testing?"];
+    var CG = ["Can I use it without knowing much about computers?",
+      "What can I use it for? Please give examples.",
+      "How much does it cost? Are there other costs?",
+      "Could it break my computer or leak my information?",
+      "Does it work on a Mac?",
+      "How do I stop using it?"];
+    [[".box[data-audience=expert] .cand", CE], [".box[data-audience=general] .cand", CG]].forEach(function (x) {
+      var bs = document.querySelectorAll(x[0]);
+      for (var i = 0; i < bs.length && i < x[1].length; i++) bs[i].textContent = x[1][i];
+    });
+    document.getElementById("q").placeholder = "e.g. I make the monthly newsletter for my neighborhood. Would JibunDev make it easier?";
+    document.getElementById("reset").textContent = "Start over";
+    document.getElementById("reset").title = "Start a new conversation";
+    document.getElementById("b").textContent = "Ask";
+    document.getElementById("meter").title = "Questions left today";
+    var top0 = document.querySelector('.side a[href="https://jibundev.starship.jp/"]');
+    if (top0) top0.href = "https://jibundev.starship.jp/index.en.html";
+  }
   // 公開先の入口（2026-12-21 山田が決定）。試すときは ?api= で、この PC の入口だけを指せる
   var API = "https://jibundev.ghost.starship.jp";
   var p = new URLSearchParams(location.search).get("api");
   if (p && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(p)) {
     API = p;
     var t = document.getElementById("test");
-    t.textContent = "試験中: この PC の入口（" + p + "）につないでいます。";
+    t.textContent = L("試験中: この PC の入口（" + p + "）につないでいます。", "Test: connected to the entrance on this PC (" + p + ").");
     t.hidden = false;
   }
   var f = document.getElementById("f"), q = document.getElementById("q"), n = document.getElementById("n"),
@@ -166,7 +224,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     token = newToken(); localStorage.setItem("ghost_token", token);
     localStorage.removeItem("ghost_log");
     while (log.firstChild) log.removeChild(log.firstChild);
-    var e = document.createElement("p"); e.className = "empty"; e.textContent = "新しい会話を始めました。前の問答は、Ghost に渡しません。"; log.appendChild(e);
+    var e = document.createElement("p"); e.className = "empty"; e.textContent = L("新しい会話を始めました。前の問答は、Ghost に渡しません。", "A new conversation has started. The Ghost will not see the earlier questions."); log.appendChild(e);
   });
   // 問答の中に埋め込んで見せるページ（このサイトの中の、決まったものだけ）
   var EMBED = {"https://jibundev.starship.jp/explorer/constitution.html": "憲法を眺める画面"};
@@ -197,12 +255,12 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
   // SVG は <img> で見せる（中にスクリプトがあっても動かない）。PNG はブラウザーの中で描き直して保存する
   function figure(el, svg) {
     var box = document.createElement("div"); box.className = "fig";
-    var img = document.createElement("img"); img.alt = "Ghost が描いた図";
+    var img = document.createElement("img"); img.alt = L("Ghost が描いた図", "Figure drawn by the Ghost");
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     var stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "");
-    var bs = document.createElement("button"); bs.type = "button"; bs.textContent = "SVG で保存";
+    var bs = document.createElement("button"); bs.type = "button"; bs.textContent = L("SVG で保存", "Save as SVG");
     bs.addEventListener("click", function () { save(new Blob([svg], {type: "image/svg+xml"}), "ghost_" + stamp + ".svg"); });
-    var bp = document.createElement("button"); bp.type = "button"; bp.textContent = "PNG で保存";
+    var bp = document.createElement("button"); bp.type = "button"; bp.textContent = L("PNG で保存", "Save as PNG");
     bp.addEventListener("click", function () {
       var r = img.getBoundingClientRect(), scale = 2;
       var w = img.naturalWidth || r.width, h = img.naturalHeight || r.height;
@@ -297,7 +355,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     }
     document.getElementById("mused").textContent = used;
     document.getElementById("mlimit").textContent = limit;
-    meter.title = "今日の質問: あと " + remaining + " 問";
+    meter.title = L("今日の質問: あと " + remaining + " 問", remaining + " questions left today");
     meter.hidden = false;
   }
   if (API) fetch(API + "/quota").then(function (r) { return r.json(); })
@@ -306,8 +364,8 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
   var wrap = document.querySelector(".wrap"), fold = document.getElementById("fold");
   function setFold(on) {
     wrap.classList.toggle("folded", on);
-    fold.textContent = on ? "»" : "« 閉じる";
-    fold.title = on ? "説明を開く" : "説明を閉じる";
+    fold.textContent = on ? "»" : L("« 閉じる", "« Hide");
+    fold.title = on ? L("説明を開く", "Show the description") : L("説明を閉じる", "Hide the description");
     fold.setAttribute("aria-expanded", on ? "false" : "true");
     localStorage.setItem("ghost_fold", on ? "1" : "");
   }
@@ -320,15 +378,15 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
   });
   function nextExample() {
     var cs = group.querySelectorAll(".cand");
-    for (var i = 0; i < cs.length; i++) if (!asked[cs[i].textContent]) return "例: " + cs[i].textContent;
-    return "続けて聞いてください。";
+    for (var i = 0; i < cs.length; i++) if (!asked[cs[i].textContent]) return EX + cs[i].textContent;
+    return L("続けて聞いてください。", "Go on asking.");
   }
   // Enter は改行（日本語の変換の確定にも使うため）。送るのは Ctrl+Enter（Mac は Command+Enter）
   q.addEventListener("keydown", function (e) {
     // 空のときの Tab: 例の文（「例: 」を除く）を入れる。Shift+Tab は今までどおり前へ
     if (e.key === "Tab" && !e.shiftKey && !q.value) {
       e.preventDefault();
-      if (/^例:/.test(q.placeholder)) q.value = q.placeholder.replace(/^例:\s*/, "");
+      if (q.placeholder.indexOf(EX) === 0) q.value = q.placeholder.slice(EX.length);
       return;
     }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) {
@@ -345,10 +403,10 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     var d = document.createElement("div"); d.className = "qa";
     var tq = document.createElement("div"); tq.className = "turn";
     var qq = document.createElement("span"); qq.className = "q"; qq.textContent = question;
-    tq.appendChild(label("user", (n.value.trim() || "あなた") + "：")); tq.appendChild(qq);
+    tq.appendChild(label("user", (n.value.trim() || L("あなた", "You")) + L("：", ":"))); tq.appendChild(qq);
     var ta = document.createElement("div"); ta.className = "turn";
     var aa = document.createElement("div"); aa.className = isErr ? "a err" : "a"; aa.textContent = text;
-    ta.appendChild(label("ghost", "Ghost：")); ta.appendChild(aa);
+    ta.appendChild(label("ghost", L("Ghost：", "Ghost:"))); ta.appendChild(aa);
     d.appendChild(tq); d.appendChild(ta); log.appendChild(d);
     return aa;
   }
@@ -359,14 +417,15 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     if (!question) return;
     asked[question] = true; q.placeholder = nextExample();
     localStorage.setItem("ghost_name", name);
-    if (!API) { add(question, "まだ公開していません。", true); return; }
-    b.disabled = true; b.textContent = "考えています";
+    if (!API) { add(question, L("まだ公開していません。", "Not open yet."), true); return; }
+    b.disabled = true; b.textContent = L("考えています", "Thinking");
     var a = add(question, "", false), started = Date.now(), dots = 0;
     a.className = "a wait";
     // 地味な「考えています」: 点が増え、経った秒数を出す
     function tick() {
       dots = (dots + 1) % 4;
-      a.textContent = "考えています（" + Math.floor((Date.now() - started) / 1000) + " 秒）" + "．．．".slice(0, dots);
+      var sec = Math.floor((Date.now() - started) / 1000);
+      a.textContent = L("考えています（" + sec + " 秒）" + "．．．".slice(0, dots), "Thinking (" + sec + " s)" + "...".slice(0, dots));
     }
     tick(); var timer = setInterval(tick, 500);
     show(a.parentNode.parentNode);
@@ -386,10 +445,10 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
           render(a, text); q.value = "";
           keep(name, question, text);
         }
-        else { render(a, j.message || "答えを作れませんでした。"); a.className = "a err"; }
+        else { render(a, (EN && EN_ERR[j.error]) || j.message || L("答えを作れませんでした。", "Could not make an answer.")); a.className = "a err"; }
       })
-      .catch(function () { clearInterval(timer); a.textContent = "入口につながりませんでした。"; a.className = "a err"; })
-      .then(function () { b.disabled = false; b.textContent = "聞く"; show(a.parentNode.parentNode); });
+      .catch(function () { clearInterval(timer); a.textContent = L("入口につながりませんでした。", "Could not reach the entrance."); a.className = "a err"; })
+      .then(function () { b.disabled = false; b.textContent = L("聞く", "Ask"); show(a.parentNode.parentNode); });
   });
   // 画面の写し: 開き直しても前の問答を出すため、このブラウザーに残す（新しい 50 問まで）。
   // Ghost が読む会話の記録は別にある（サーバーの側）。これは画面のためだけの写し

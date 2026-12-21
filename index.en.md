@@ -6,7 +6,7 @@
 
 <img src="assets/icon/JibunDev1.png" alt="JibunDev" width="160">
 
-<p style="margin:20px 0;padding:18px 22px;border-radius:14px;background:#0d1117;color:#e6edf3"><img src="assets/icon/ghost.svg" alt="Ghost" width="72" style="float:left;margin:0 14px 6px 0;background:#fff;border-radius:50%;padding:4px"><b style="font-size:1.3em">Ask the JibunDev Ghost</b><br>Ask the author's AI double whether JibunDev fits your problem. The page is in Japanese; the Ghost answers in your language.<br><a href="ghost.html" style="display:inline-block;margin-top:10px;padding:.5em 1.4em;border-radius:999px;background:#2f81f7;color:#fff;font-weight:700;text-decoration:none">Ask →</a></p>
+<p style="margin:20px 0;padding:18px 22px;border-radius:14px;background:#0d1117;color:#e6edf3"><img src="assets/icon/ghost.svg" alt="Ghost" width="72" style="float:left;margin:0 14px 6px 0;background:#fff;border-radius:50%;padding:4px"><b style="font-size:1.3em">Ask the JibunDev Ghost</b><br>Ask the author's AI double whether JibunDev fits your problem. The page is in Japanese; the Ghost answers in your language.<br><a href="ghost.html?lang=en" style="display:inline-block;margin-top:10px;padding:.5em 1.4em;border-radius:999px;background:#2f81f7;color:#fff;font-weight:700;text-decoration:none">Ask →</a></p>
 
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
 
