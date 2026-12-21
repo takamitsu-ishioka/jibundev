@@ -5,10 +5,12 @@
 set -euo pipefail
 BASENAME="$(basename "$0")"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ "$#" -ne 1 ] || [ ! -x "$1/llint_view.sh" ]; then
-  { echo "$BASENAME: Needs the bin directory of LLint"
-    echo "usage: $BASENAME <llint_bin_dir>"
-    echo "example: $BASENAME ~/llint/bin"
+if [ "$#" -ne 2 ] || [ ! -x "$1/llint_view.sh" ] || ! [[ "$2" =~ ^(orig|[a-z]{2}(-[A-Z]{2})?)$ ]]; then
+  { echo "$BASENAME: Needs the bin directory of LLint, and orig or a language code"
+    echo "usage: $BASENAME <llint_bin_dir> <orig|lang>"
+    echo "  <orig|lang>: orig = 原文だけ。言語コード（例: en）= 原文の下に、その言語の訳を並べる（訳は表示だけ）"
+    echo "example: $BASENAME ~/llint/bin orig"
+    echo "example: $BASENAME ~/llint/bin en"
     echo; awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"; } >&2
   exit 2
 fi
@@ -16,7 +18,12 @@ W="$DIR/_review"; mkdir -p "$W"
 TSV="$DIR/constitution.tsv"; cat "$DIR/constitution.accept.jsonl" > "$W/accept.view.jsonl"
 if [ -f "$DIR/_mine/constitution.tsv" ]; then TSV="$DIR/_mine/constitution.tsv"; cat "$DIR/_mine/accept.jsonl" >> "$W/accept.view.jsonl"; fi
 echo "input : $TSV" >&2; echo "output: $W/view.html" >&2
-"$DIR/constitution_review_input.sh" < "$TSV" 2>/dev/null | "$1/llint_view.sh" "$W/accept.view.jsonl" > "$W/view.html"
+"$DIR/constitution_review_input.sh" < "$TSV" 2>/dev/null > "$W/view.json"
+if [ "$2" != orig ]; then
+  "$DIR/constitution_translate.sh" "$2" < "$W/view.json" > "$W/view.tr.json" && mv "$W/view.tr.json" "$W/view.json" \
+    || echo "$BASENAME: the translation failed; showing the original only" >&2
+fi
+"$1/llint_view.sh" "$W/accept.view.jsonl" < "$W/view.json" > "$W/view.html"
 for o in chrome.sh browser.sh; do
   if command -v "$o" >/dev/null; then "$o" "$W/view.html" >&2; echo "$BASENAME: OK. Next: look at the browser" >&2; exit 0; fi
 done

@@ -136,7 +136,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
 <div id="log"><p class="empty">ここに問答が並びます。</p></div>
 <form id="f">
 <textarea id="q" maxlength="2000" placeholder="例: 町内会のお知らせを毎月作っています。JibunDev で楽になりますか？" required></textarea>
-<span class="meter" id="meter" hidden title="今日の質問の残り"><span class="segs" id="segs"></span><span>今日 <b id="mused">0</b>/<span id="mlimit">10</span></span></span>
+<span class="meter" id="meter" hidden title="今日の質問の残り"><span class="segs" id="segs"></span><span><span id="mtoday">今日</span> <b id="mused">0</b>/<span id="mlimit">10</span></span></span>
 <button id="b" class="btn" type="submit">聞く</button><span class="hint">Ctrl+Enter で送ります。空のときに Tab を押すと、例の文が入ります</span>
 </form>
 </main>
@@ -198,6 +198,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     document.getElementById("reset").title = "Start a new conversation";
     document.getElementById("b").textContent = "Ask";
     document.getElementById("meter").title = "Questions left today";
+    document.getElementById("mtoday").textContent = "Today";
     var top0 = document.querySelector('.side a[href="https://jibundev.starship.jp/"]');
     if (top0) top0.href = "https://jibundev.starship.jp/index.en.html";
   }
@@ -231,6 +232,8 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
   function embed(el, url) {
     // 試験中は、この PC の写しを埋め込む
     var src = API ? location.origin + url.replace(/^https:\/\/jibundev\.starship\.jp/, "") : url;
+    // 英語の表示では、原文の下に英訳を並べた写しを埋め込む
+    if (EN) src = src.replace(/\/explorer\/constitution\.html$/, "/explorer/constitution.en.html");
     var box = document.createElement("div"); box.className = "embed";
     var f2 = document.createElement("iframe"); f2.src = src; f2.title = EMBED[url]; f2.loading = "lazy";
     f2.setAttribute("sandbox", "allow-scripts");

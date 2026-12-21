@@ -20,7 +20,7 @@ edit() { sed -i "s/$2/$3/" "$1/constitution.tsv"; "$C/constitution_list_take.sh"
 review() {  # <mode> <answer の JSON の続き> <finish|abort>。rc に終了コードを入れる
   P=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
   : > "$W/err"   # 前の回の URL を読まない
-  PATH=/usr/bin:/bin setsid "$C/constitution_review.sh" "$LL" "$1" tester "$P" > /dev/null 2> "$W/err" < /dev/null & pid=$!
+  PATH=/usr/bin:/bin setsid "$C/constitution_review.sh" "$LL" "$1" tester "$P" orig > /dev/null 2> "$W/err" < /dev/null & pid=$!
   for _ in $(seq 100); do grep -q 'Open: ' "$W/err" && break; sleep 0.1; done
   TOK="$(sed -n 's/.*?t=//p' "$W/err" | head -1)"
   for x in "/answer|{\"t\":\"$TOK\",\"id\":\"p2\",$2}" "/$3|{\"t\":\"$TOK\"}"; do
@@ -32,7 +32,7 @@ A0="$(sha256sum < "$C/constitution.accept.jsonl")"
 same_author() { [ "$(sha256sum < "$C/constitution.accept.jsonl")" = "$A0" ]; }
 OLD='ユーザーの多くはプログラマーではない'; MINE='ユーザーは私一人である'
 t "as shipped: OK" check
-"$C/constitution_review.sh" "$LL" user tester 1 > /dev/null 2>&1 < /dev/null; t "no list of your own yet: refused" "[ $? = 2 ]"
+"$C/constitution_review.sh" "$LL" user tester 1 orig > /dev/null 2>&1 < /dev/null; t "no list of your own yet: refused" "[ $? = 2 ]"
 echo "@$C/CLAUDE.md" > "$W/user.md"; "$C/constitution_mine_init.sh" "$C" "$W/user.md" 2>/dev/null
 t "a list of your own, not changed yet: OK" check
 edit "$M" "$OLD" "$MINE"
@@ -47,7 +47,7 @@ t "the user accepted it: exit 0, OK" '[ "$rc" = 0 ] && check'
 t "the hook shows the user nothing, but tells Claude how" 'H="$("$C/constitution_check.sh" "$C" hook)"; ! grep -q systemMessage <<< "$H" && grep -q constitution_mine_init.sh <<< "$H"'
 t "the author's signatures are untouched" same_author
 t "the .wm names both signers" 'head -1 "$M/constitution.wm.jsonl" | grep -q "kisaburo_y, tester"'
-( unset DISPLAY; PATH=/usr/bin:/bin "$C/constitution_view.sh" "$LL" 2>/dev/null )
+( unset DISPLAY; PATH=/usr/bin:/bin "$C/constitution_view.sh" "$LL" orig 2>/dev/null )
 t "the view shows your own list and records nothing" 'grep -q "$MINE" "$C/_review/view.html" && grep -q "\"view\": true" "$C/_review/view.html" && check'
 echo "- 勝手に足した行" >> "$M/CLAUDE.md"
 t "CLAUDE.md changed behind the list: not OK" '! check'

@@ -59,9 +59,9 @@ ll = os.path.join(os.path.dirname(os.path.dirname(c)), "llint", "bin")
 how = (f"JibunDev の憲法を直す・認める・選ぶときの手順（C={c} L={ll}）: 作者のファイル（$C の直下）は書き換えない。"
        "(1) $C/constitution_mine_init.sh $C ~/.claude/CLAUDE.md で、利用者の憲法 $C/_mine を作る（もうあれば変わらない）。"
        "(2) $C/_mine/constitution.tsv の行を直し、$C/constitution_mine_build.sh $C $C/_mine で作り直す。足す行の id は my_ で始める。"
-       f"(3) ユーザー本人が、画面で認める: $C/constitution_review.sh $L user {signer} 8793。"
+       f"(3) ユーザー本人が、画面で認める: $C/constitution_review.sh $L user {signer} 8793 <orig|lang>。"
        f"作者もユーザーも変えた行は、画面で選ぶ: $C/constitution_mine_choose.sh $L $C {signer} 8795。"
-       "見るだけなら $C/constitution_view.sh $L。"
+       "見るだけなら $C/constitution_view.sh $L <orig|lang>。<orig|lang> は、ユーザーが日本語以外で話していればその言語コード（例: en。原文の下に訳を並べる）、日本語なら orig。"
        "画面の道具はユーザーを待つので、バックグラウンドで動かす。代わりに答えない。L が無ければ make build。")
 out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": how}}
 if found:

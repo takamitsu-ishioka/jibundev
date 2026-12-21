@@ -8,15 +8,16 @@
 set -euo pipefail
 BASENAME="$(basename "$0")"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ "$#" -ne 4 ] || { [ "$2" != author ] && [ "$2" != user ]; }; then
+if [ "$#" -ne 5 ] || { [ "$2" != author ] && [ "$2" != user ]; } || ! [[ "$5" =~ ^(orig|[a-z]{2}(-[A-Z]{2})?)$ ]]; then
   { echo "$BASENAME: Wrong number of arguments, or not author|user"
-    echo "usage: $BASENAME <llint_bin_dir> <author|user> <signer> <port>"
-    echo "example: $BASENAME ~/projects/llint/bin author kisaburo_y 8793"
-    echo "example: $BASENAME ~/llint/bin user taro 8793"
+    echo "usage: $BASENAME <llint_bin_dir> <author|user> <signer> <port> <orig|lang>"
+    echo "  <orig|lang>: orig = 原文だけ。言語コード（例: en）= 原文の下に、その言語の訳を並べる（訳は表示だけ。認めるのは原文）"
+    echo "example: $BASENAME ~/projects/llint/bin author kisaburo_y 8793 orig"
+    echo "example: $BASENAME ~/llint/bin user taro 8793 en"
     echo; awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"; } >&2
   exit 2
 fi
-LL="$1"; MODE="$2"; SIGNER="$3"; PORT="$4"
+LL="$1"; MODE="$2"; SIGNER="$3"; PORT="$4"; LANG_TR="$5"
 [ -x "$LL/llint_review.sh" ] || { echo "$BASENAME: llint_review.sh not found in $LL" >&2; exit 2; }
 TSV="$DIR/constitution.tsv"; OUT="$DIR"; NAME=jibundev_constitution
 AUTHOR="$DIR/constitution.accept.jsonl"; W="$DIR/_review"
@@ -37,6 +38,10 @@ trap keep EXIT
   echo "output: answers appended to $ACC (signer: $SIGNER); fixes go into $TSV (author: after a y/N); then $OUT/constitution.sexpr takes them in, and the rest is rebuilt"
 } >&2
 "$DIR/constitution_review_input.sh" < "$TSV" > "$W/doc.json" 2>/dev/null
+if [ "$LANG_TR" != orig ]; then
+  "$DIR/constitution_translate.sh" "$LANG_TR" < "$W/doc.json" > "$W/doc.tr.json" && mv "$W/doc.tr.json" "$W/doc.json" \
+    || echo "$BASENAME: the translation failed; showing the original only" >&2
+fi
 rc=0; "$LL/llint_review.sh" "$LOG" "$SIGNER" "$PORT" < "$W/doc.json" > "$W/session.jsonl" || rc=$?
 keep
 [ "$rc" = 2 ] && exit 2
