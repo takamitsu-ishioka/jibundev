@@ -4,23 +4,20 @@
 
 ### JibunDev は、あなたの相棒です。暮らしの「段差」を減らします。
 
-<!-- JibunDev: PLATON で再生する紹介。中身は intro/（intro_source/ で作る） -->
 <style>
-.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:20px 0}
-.intro>div{border:1px solid #d0d7de;border-radius:12px;padding:16px;text-align:center}
-.intro h3{margin:8px 0 2px;font-size:1.15em}.intro p{margin:0 0 10px;color:#57606a}
-.intro .pic{height:200px;object-fit:contain;max-width:100%}
-.intro iframe{width:100%;height:330px;border:0}
+.ask{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:24px 0;padding:22px 26px;border-radius:16px;background:linear-gradient(135deg,#0d1117,#1f2a44);color:#e6edf3}
+.ask img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
+.ask .t{flex:1;min-width:240px}
+.ask h2{margin:0 0 6px;border:0;color:#fff;font-size:1.5em}
+.ask p{margin:0;color:#c9d1d9}
+.ask a.go{display:inline-block;padding:.7em 1.6em;border-radius:999px;background:#2f81f7;color:#fff;font-weight:700;font-size:1.1em;text-decoration:none;box-shadow:0 0 14px rgba(47,129,247,.6)}
+.ask a.go:hover{background:#4493f8}
 </style>
-<div class="intro">
-<div><img class="pic" src="assets/icon/JibunDev1.png" alt="JibunDev"><h3>困りごとを話すと、道具が残る</h3><p>はじめての方へ（約 1 分 40 秒）</p><iframe src="intro/general/index.html?embed" title="はじめての方への紹介"></iframe></div>
-<div><img class="pic" src="intro/onion.svg" alt="JibunDev の玉ねぎ"><h3>規則が育つ AI 環境</h3><p>技術者の方へ（約 1 分 30 秒）</p><iframe src="intro/pro/index.html?embed" title="技術者の方への紹介"></iframe></div>
-<div style="grid-column:1/-1"><h3>説明は他人のためならず</h3><p>作者と AI の 1 日。本当の対話（約 25 分、声つき）</p><iframe src="intro/day_2026_12_20/index.html?embed" title="作者と AI の本当の対話" style="height:420px"></iframe></div>
+<div class="ask">
+<img src="assets/icon/JibunDev1.png" alt="JibunDev">
+<div class="t"><h2>JibunDev Ghost に聞く</h2><p>JibunDev があなたの困りごとに効くか、作者の分身（AI）に聞けます。はじめての方の相談にも、専門家の質問にも答えます。</p></div>
+<a class="go" href="ghost.html">聞いてみる →</a>
 </div>
-
-<p style="text-align:center">長いと思ったら、ツールバーをいじってみてください。</p>
-
-<p><small>上の 2 つは紹介のための創作、下の 1 つは実際の対話です（作者の発言は原文、AI の応答は要約。私用の話は省きました）。Powered by AivisSpeech（声: AI声優-銀芽、AI声優-金苗、まお、コハク、阿井田 茂、ろてじん）。<a href="https://takamitsu-ishioka.github.io/systems/platon.html">PLATON</a> で再生しています。</small></p>
 
 **AI に頼めば、チラシが 1 枚できます。JibunDev なら、次からもチラシを作ってくれる仕組みができます。**
 
