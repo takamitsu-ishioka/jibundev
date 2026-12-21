@@ -8,7 +8,8 @@
 
 | 日時 | 版 | 変えたこと |
 |---|---|---|
-| 2026-12-21 10:17 | [`3cfa41a` **最新版**](https://github.com/takamitsu-ishioka/jibundev/blob/3cfa41a44f165f1d16b5b30103717b3f0d5f922d/paper/draft.md) | 論文の草稿: 8 章に「小さな LLM に LLint を付ける」仮説と、LINC（EMNLP 2023）を参考文献 [20] として足す |
+| 2026-12-21 14:32 | [`f76b192` **最新版**](https://github.com/takamitsu-ishioka/jibundev/blob/f76b19287698a68353b42ac628348c9f9fb17ce6/paper/draft.md) | JibunDev Ghost に聞くページと、資料を集める道具を足す。論文 6.3 節を「残っているのは接合部」に直す |
+| 2026-12-21 10:17 | [`3cfa41a`](https://github.com/takamitsu-ishioka/jibundev/blob/3cfa41a44f165f1d16b5b30103717b3f0d5f922d/paper/draft.md) | 論文の草稿: 8 章に「小さな LLM に LLint を付ける」仮説と、LINC（EMNLP 2023）を参考文献 [20] として足す |
 | 2026-12-21 09:34 | [`5e0cfd3`](https://github.com/takamitsu-ishioka/jibundev/blob/5e0cfd3e671c2498b37a3f47d900e49bd3aa8a97/paper/draft.md) | 論文の草稿: 4.3 節に開発の実行環境（PC・OS・WSL・AI とプラン）を書く |
 | 2026-12-21 09:12 | [`c318c37`](https://github.com/takamitsu-ishioka/jibundev/blob/c318c37e4fd81f413054f2c4654c7d98d90d6e15/paper/draft.md) | 論文の草稿: 憲法の cons セルの数（共有なし 6,681 個、共有で 4,147 個）を 2.2 節に入れる |
 | 2026-12-21 09:05 | [`4957958`](https://github.com/takamitsu-ishioka/jibundev/blob/4957958ce866bd9909d178c5912a4d9599ed02cc/paper/draft.md) | 論文の草稿: 12-19 以降の変化を入れる（1 行ずつの署名と利用者の憲法、S 式の正本と cons セル、正本の言語を特定しない、説明で欠落に気づいた経緯、始めるときの確認、効果は未測定） |
