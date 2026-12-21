@@ -215,6 +215,8 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 
 本稿では、利用者の世界モデルを核とし、整合性検査・対内・対外の層が同心に包む知的生産支援環境 JibunDev を報告した。この 4 層構造は、別々の目的で作られた部品の関係として、AI との議論の中で見つかった。最初のコミットから構造が定まるまでは約 6 日、作業時間の下限は約 15 時間であった。今後は、ほかの利用者による実践、LLint の実装、層の間の通信・許可の手順の設計と、安全性に関する仮説の検証を行う。
 
+もう一つの仮説として、小さな LLM に LLint を付けると、推論の力が補われる可能性がある。LINC[20]は、LLM には文を一階述語論理の式に訳させるだけにし、推論を定理証明器に任せることで、155 億パラメータの LLM が、思考の連鎖を用いた GPT-4 を ProofWriter で上回ることを示した（FOLIO では差は小さかった）。LINC が形式論理の問題を厳密に解くのに対し、LLint は現実の文書を対象とし、命題の一致を近似で判定するので、同じ効果が得られるかは確かめる必要がある。効果が確かめられれば、LLM を利用者の PC や LAN の中に置き、世界モデルと仕事の記録を外に出さずに済む構成が考えられる。応答の速さは、置く機械の計算資源に依存する。
+
 # 謝辞
 
 本稿の草稿は、著者の公開記録（リポジトリ・記事・対話の記録）をもとに AI（Claude Code、Anthropic）が生成し、著者が校閲・加筆した。関連研究の候補の探索と英語版の翻訳にも AI を用いた。JibunDev の開発には、Claude Code・ChatGPT（OpenAI）・Codex（OpenAI）を用いた。本稿の内容の責任は著者が負う。
@@ -240,3 +242,4 @@ LLint を防衛の境界とする考え方として、「外部からの命題�
 17. I. Weber: Feasibility of AI-Assisted Programming for End-User Development, Lecture Notes in Networks and Systems, pp.1043-1053, Springer (2026). doi:10.1007/978-3-032-20897-2_73
 18. JibunDev: https://github.com/takamitsu-ishioka/jibundev
 19. jibundevモデル（理想と現実）: https://jibundev.starship.jp/jibundev_model/
+20. T. Olausson, A. Gu, B. Lipkin, C. Zhang, A. Solar-Lezama, J. Tenenbaum, R. Levy: LINC: A Neurosymbolic Approach for Logical Reasoning by Combining Language Models with First-Order Logic Provers, Proc. EMNLP 2023, pp.5153-5176 (2023). doi:10.18653/v1/2023.emnlp-main.313
