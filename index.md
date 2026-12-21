@@ -39,6 +39,7 @@ Windows 10・11 と、Claude の有料プランが要ります。開くと Windo
 - [作ったひと](author.md)
 - [入門書『実行可能な哲学書』](book/README.md)
 - [事例集（判例）](precedents/README.md)
+- [論文の版](paper/versions.md) ― 査読中の論文と、その後の版
 - <a href="jibundev_model/" target="_blank">jibundevモデル</a> ― JibunDev の理想と現実
 - [料金と利用条件](/docs/terms.html)
 - [質問・相談の掲示板](https://github.com/takamitsu-ishioka/jibundev/discussions)

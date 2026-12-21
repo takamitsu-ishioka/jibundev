@@ -23,6 +23,7 @@ If you find it useful, please pay 9,800 yen. If not, it is free. Payments will b
 - [The Creator](author.en.md)
 - [Introductory book *Executable Philosophy*](book/README.en.md)
 - [Case Collection (Precedents)](precedents/README.en.md)
+- [Versions of the Paper](paper/versions.en.md) ― the paper under review and its later versions (in Japanese)
 - <a href="jibundev_model/" target="_blank">The jibundev Model</a> — JibunDev's ideal and reality (in Japanese)
 - [Pricing and Terms of Use](docs/terms.en.md)
 - [Questions and discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions)
