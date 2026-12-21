@@ -1,0 +1,3 @@
+# 公開用の Ghost の資料に足す、作者の note 記事（guid を 1 行に 1 つ）。tools/ghost_material_build.sh が読む。
+# 自由主義とは何か（2026-12-21 山田が追加を決定。資料に自由主義の定義が無かったため）
+n000cebac47c8

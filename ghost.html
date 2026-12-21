@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JibunDev Ghost に聞く</title>
+<!--
+  公開用の Ghost に質問するページ。答えるのは ghost リポジトリの bin/ghost_public_answer.sh、
+  受け付けて回数を数えるのは platon リポジトリの scripts/platon_web_serve.sh。
+  試すとき: ?api=http://127.0.0.1:<port> を付けると、この PC の入口につなぐ（127.0.0.1 と localhost だけ受け付ける）。
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.7;color:#1f2328}
+.wrap{display:grid;grid-template-columns:minmax(13em,19em) minmax(15em,21em) 1fr;height:100vh;max-width:96em;margin:0 auto}
+/* 左: 動かない部品 */
+.side{display:flex;flex-direction:column;height:100vh;padding:.6em 1em;border-right:1px solid #d0d7de;background:#f6f8fa;font-size:.92em;overflow-y:auto}
+#fold{align-self:flex-end;font:inherit;font-size:.85em;padding:.1em .6em;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:#57606a;cursor:pointer}
+.wrap.folded{grid-template-columns:2.6em minmax(15em,21em) 1fr}
+.wrap.folded .side{padding:.6em .25em}
+.wrap.folded .side>*:not(#fold){display:none}
+.wrap.folded #fold{align-self:center}
+.pick{display:flex;flex-direction:column;height:100vh;padding:.6em .8em;border-right:1px solid #d0d7de;background:#fafbfc;font-size:.92em}
+.side p{margin:.35em 0}
+.side h1{font-size:1.25em;margin:.2em 0}
+.side details{font-size:.85em;color:#57606a}
+.side summary{cursor:pointer;color:#1f6feb}
+.rec{font-size:.85em}
+.namerow{display:flex;gap:.4em;align-items:center}
+.namerow input{flex:1;min-width:0}
+#cands{flex:1;overflow-y:auto;min-height:8em}
+.note{color:#57606a;font-size:.85em}
+.pick h2{font-size:.95em;margin:.3em 0 .2em}
+.cand{display:block;width:100%;text-align:left;font:inherit;font-size:.88em;padding:.3em .6em;margin:.25em 0;border:1px solid #d0d7de;border-radius:8px;background:#fff;cursor:pointer;line-height:1.5}
+.cand:hover{border-color:#1f6feb}
+.box{border:1px solid #d0d7de;border-radius:10px;background:#fff;padding:.2em .6em .4em;margin:.5em 0}
+.box h3{font-size:.95em;margin:.4em 0 .2em}
+.box .cand{background:#f6f8fa}
+.btn{font:inherit;padding:.4em 1.2em;border:0;border-radius:8px;background:#1f6feb;color:#fff;cursor:pointer}
+.btn.line{background:#fff;color:#1f6feb;border:1px solid #1f6feb}
+.btn.line:hover{background:#ddf4ff}
+.btn:disabled{background:#8c959f;cursor:wait}
+input#n{font:inherit;padding:.3em;width:100%;border:1px solid #d0d7de;border-radius:6px}
+.test{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:.4em .8em;font-size:.85em}
+/* 右: 対話 */
+.chat{display:flex;flex-direction:column;height:100vh;min-width:0}
+#log{flex:1;overflow-y:auto;padding:.5em 1.5em}
+.empty{color:#8c959f;margin-top:2em}
+.qa{border-bottom:1px solid #d0d7de;padding:.9em 0;scroll-margin-top:.5em;scroll-margin-bottom:.5em}
+.q{font-weight:bold;white-space:pre-wrap;display:block;margin-top:.2em}
+.turn{margin:.2em 0}
+.turn+.turn{margin-top:1.4em}
+.who{display:inline-block;font-weight:bold;padding:.05em .5em;border-radius:6px;margin-right:.3em}
+.who.user{background:#ddf4ff;color:#0550ae}
+.who.ghost{background:#fbefff;color:#6639ba}
+.a{white-space:pre-wrap;display:block;margin-top:.2em}
+.err{color:#cf222e}
+.embed{margin:.5em 0}
+.embed iframe{width:100%;height:65vh;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+.tbl{overflow-x:auto;margin:.6em 0;border:1px solid #d0d7de;border-radius:10px;white-space:normal}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93em}
+.tbl th{background:#24292f;color:#f6f8fa;font-weight:600;text-align:left;padding:.5em .8em;white-space:nowrap}
+.tbl td{padding:.5em .8em;border-top:1px solid #d8dee4;vertical-align:top}
+.tbl tr:nth-child(even) td{background:#f6f8fa}
+.tbl tr:hover td{background:#ddf4ff}
+.tbl td:first-child{font-weight:600;color:#24292f;white-space:nowrap}
+.fig{margin:.5em 0}
+.fig img{max-width:100%;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+.fig button{font:inherit;font-size:.8em;margin:.2em .4em 0 0;padding:.15em .7em;border:1px solid #1f6feb;border-radius:6px;background:#fff;color:#1f6feb;cursor:pointer}
+.a pre{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:.6em .8em;overflow-x:auto;font-family:ui-monospace,"BIZ UDGothic",Consolas,monospace;font-size:.9em;line-height:1.4;margin:.4em 0;white-space:pre}
+.wait{color:#57606a;font-variant-numeric:tabular-nums}
+#f{border-top:1px solid #d0d7de;padding:.7em 1.5em 1em;background:#fff}
+textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inherit;padding:.6em;border:1px solid #d0d7de;border-radius:8px}
+.meter{display:inline-flex;align-items:center;gap:.55em;float:right;margin-top:.4em;padding:.3em .7em;background:#0d1117;border-radius:999px;font-family:ui-monospace,Consolas,monospace;font-size:.78em;color:#8b949e}
+.meter .segs{display:inline-flex;gap:3px}
+.meter .seg{width:7px;height:14px;border-radius:2px;background:#21262d;transition:background .4s,box-shadow .4s}
+.meter .seg.on{box-shadow:0 0 6px currentColor}
+.meter b{color:#e6edf3;font-weight:600}
+.hint{color:#57606a;font-size:.85em;margin-left:.8em}
+/* 狭い画面: 縦に並べ、入力欄を画面の下に貼る */
+@media (max-width:800px){
+  .wrap{display:block;height:auto}
+  .side,.pick{border-right:0;border-bottom:1px solid #d0d7de;height:auto}
+  #cands{overflow:visible}
+  .chat{height:auto}
+  #log{overflow:visible}
+  #f{position:sticky;bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+<button id="fold" type="button" title="説明を閉じる" aria-expanded="true">« 閉じる</button>
+<p><a href="https://jibundev.starship.jp/">← JibunDev</a></p>
+<h1>JibunDev Ghost に聞く</h1>
+<p>JibunDev があなたの困りごとに効くか、作者の分身（AI）に聞けます。</p>
+<p class="rec"><strong>質問と答えは、名前と一緒に記録します。</strong>個人情報は書かないでください。</p>
+<details open><summary>ご利用の前に（記録・回数・連絡先）</summary>
+<p>・答えの根拠は、公開している紹介・入門書・事例集・論文と、作者の憲法だけです。<br>
+・質問は 1 日 10 問まで。同じ名前で、同じブラウザーから聞けば、前の話の続きになります。<br>
+・記録は、作者が紹介や入門書の分かりにくい所を直すのに使います。答えを作るために、AI の会社（Anthropic）にも送られます。<br>
+・AI の答えは間違えることがあります。作者に直接聞くときは、専門家の方は<a href="https://github.com/takamitsu-ishioka/jibundev/discussions" target="_blank" rel="noopener">掲示板</a>へ、そうでない方は<a href="https://jibundev.starship.jp/author.html" target="_blank" rel="noopener">作ったひと</a>のページの連絡先へ。</p>
+</details>
+<p id="test" class="test" hidden></p>
+<p><label for="n">名前（ニックネームで構いません）</label></p>
+<div class="namerow"><input id="n" maxlength="32" required><button id="reset" class="btn line" type="button" title="会話を最初からにする">会話を最初から</button></div>
+</aside>
+<aside class="pick">
+<h2>質問の例（押すと入力欄に入ります）</h2>
+<div id="cands">
+<div class="box" data-audience="expert">
+<h3>専門家の方へ</h3>
+<button class="cand" type="button">CLAUDE.md や AGENTS.md に規則を書くのと、何が違うのですか？</button>
+<button class="cand" type="button">LLint は何を検査しますか？ 答えが憲法と食い違ったら、誰が決めますか？</button>
+<button class="cand" type="button">憲法の正本を S 式にしたのはなぜですか？</button>
+<button class="cand" type="button">指示の乗っ取り（プロンプトインジェクション）には、どう備えていますか？</button>
+<button class="cand" type="button">自分で直した憲法や道具は、作者が更新したらどうなりますか？</button>
+<button class="cand" type="button">Claude Code 以外の AI（Codex など）でも使えますか？</button>
+<button class="cand" type="button">Ghost と PLATON は、それぞれ何をする部品ですか？</button>
+<button class="cand" type="button">DJC（Don't judge. Converge.）は、テストとどう違うのですか？</button>
+</div>
+<div class="box" data-audience="general">
+<h3>はじめての方へ</h3>
+<button class="cand" type="button">パソコンに詳しくなくても使えますか？</button>
+<button class="cand" type="button">どんなことに使えますか？ 例を教えてください。</button>
+<button class="cand" type="button">料金はいくらですか？ ほかにお金はかかりますか？</button>
+<button class="cand" type="button">パソコンが壊れたり、情報が漏れたりしませんか？</button>
+<button class="cand" type="button">Mac でも使えますか？</button>
+<button class="cand" type="button">やめたくなったら、どうすればいいですか？</button>
+</div>
+</div>
+</aside>
+<main class="chat">
+<div id="log"><p class="empty">ここに問答が並びます。</p></div>
+<form id="f">
+<textarea id="q" maxlength="2000" placeholder="例: 町内会のお知らせを毎月作っています。JibunDev で楽になりますか？" required></textarea>
+<span class="meter" id="meter" hidden title="今日の質問の残り"><span class="segs" id="segs"></span><span>今日 <b id="mused">0</b>/<span id="mlimit">10</span></span></span>
+<button id="b" class="btn" type="submit">聞く</button><span class="hint">Ctrl+Enter で送ります。空のときに Tab を押すと、例の文が入ります</span>
+</form>
+</main>
+</div>
+<script>
+(function () {
+  // 公開先の入口（2026-12-21 山田が決定）。試すときは ?api= で、この PC の入口だけを指せる
+  var API = "https://jibundev.ghost.starship.jp";
+  var p = new URLSearchParams(location.search).get("api");
+  if (p && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(p)) {
+    API = p;
+    var t = document.getElementById("test");
+    t.textContent = "試験中: この PC の入口（" + p + "）につないでいます。";
+    t.hidden = false;
+  }
+  var f = document.getElementById("f"), q = document.getElementById("q"), n = document.getElementById("n"),
+      b = document.getElementById("b"), log = document.getElementById("log");
+  // 合言葉: このブラウザーだけが覚える。同じ名前でも、別のブラウザーからは別の会話になる
+  function newToken() {
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
+  var token = localStorage.getItem("ghost_token") || newToken();
+  localStorage.setItem("ghost_token", token);
+  n.value = localStorage.getItem("ghost_name") || "";
+  document.getElementById("reset").addEventListener("click", function () {
+    token = newToken(); localStorage.setItem("ghost_token", token);
+    localStorage.removeItem("ghost_log");
+    while (log.firstChild) log.removeChild(log.firstChild);
+    var e = document.createElement("p"); e.className = "empty"; e.textContent = "新しい会話を始めました。前の問答は、Ghost に渡しません。"; log.appendChild(e);
+  });
+  // 問答の中に埋め込んで見せるページ（このサイトの中の、決まったものだけ）
+  var EMBED = {"https://jibundev.starship.jp/explorer/constitution.html": "憲法を眺める画面"};
+  function embed(el, url) {
+    // 試験中は、この PC の写しを埋め込む
+    var src = API ? location.origin + url.replace(/^https:\/\/jibundev\.starship\.jp/, "") : url;
+    var box = document.createElement("div"); box.className = "embed";
+    var f2 = document.createElement("iframe"); f2.src = src; f2.title = EMBED[url]; f2.loading = "lazy";
+    f2.setAttribute("sandbox", "allow-scripts");
+    box.appendChild(f2); el.appendChild(box);
+  }
+  // リンクにするのは、このサイトと作者の GitHub だけ。ほかの URL は文字のまま見せる
+  var OK = /^https:\/\/(jibundev\.starship\.jp\/|github\.com\/takamitsu-ishioka\/|note\.com\/kisaburo_y\/|zenn\.dev\/kisaburo_y\/)[^\s)<>"]*$/;
+  // 文字を足す。**…** だけは太字にする（HTML としては解釈しない）
+  function appendText(el, s) {
+    var parts = s.split(/\*\*([^*\n]+?)\*\*/);
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2) { var b = document.createElement("strong"); b.textContent = parts[i]; el.appendChild(b); }
+      else if (parts[i]) el.appendChild(document.createTextNode(parts[i]));
+    }
+  }
+  // 保存する
+  function save(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  // SVG は <img> で見せる（中にスクリプトがあっても動かない）。PNG はブラウザーの中で描き直して保存する
+  function figure(el, svg) {
+    var box = document.createElement("div"); box.className = "fig";
+    var img = document.createElement("img"); img.alt = "Ghost が描いた図";
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    var stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "");
+    var bs = document.createElement("button"); bs.type = "button"; bs.textContent = "SVG で保存";
+    bs.addEventListener("click", function () { save(new Blob([svg], {type: "image/svg+xml"}), "ghost_" + stamp + ".svg"); });
+    var bp = document.createElement("button"); bp.type = "button"; bp.textContent = "PNG で保存";
+    bp.addEventListener("click", function () {
+      var r = img.getBoundingClientRect(), scale = 2;
+      var w = img.naturalWidth || r.width, h = img.naturalHeight || r.height;
+      var c = document.createElement("canvas"); c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { if (b) save(b, "ghost_" + stamp + ".png"); }, "image/png");
+    });
+    box.appendChild(img); box.appendChild(document.createElement("br")); box.appendChild(bs); box.appendChild(bp);
+    el.appendChild(box);
+  }
+  // ``` で囲んだ所: svg なら図に、ほかは等幅の枠に。囲みの外は文とリンクに
+  function render(el, text) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    var re = /^```([A-Za-z0-9_-]*)[^\n]*\n([\s\S]*?)^```[ \t]*$/gm, last = 0, m;
+    while ((m = re.exec(text))) {
+      renderInline(el, text.slice(last, m.index));
+      var body = m[2].replace(/\n$/, "");
+      if (m[1].toLowerCase() === "svg" && /^\s*<svg[\s>]/i.test(body)) figure(el, body);
+      else { var pre = document.createElement("pre"); pre.textContent = body; el.appendChild(pre); }
+      last = re.lastIndex;
+    }
+    renderInline(el, text.slice(last));
+    // 埋め込むページは、答えの最後にまとめて 1 つずつ
+    var seen = {};
+    pending.forEach(function (u) { if (!seen[u]) { seen[u] = 1; embed(el, u); } });
+    pending = [];
+  }
+  var pending = [];
+  // 表（| で始まる行が続き、2 行目が |---| の区切り）を <table> に。ほかは renderLine へ
+  function cells(line) {
+    return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+  }
+  function renderInline(el, text) {
+    var lines = text.split("\n"), buf = [], i = 0;
+    function flush() { if (buf.length) { renderLine(el, buf.join("\n")); buf = []; } }
+    while (i < lines.length) {
+      if (/^\s*\|/.test(lines[i]) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        flush();
+        var box = document.createElement("div"); box.className = "tbl";
+        var tb = document.createElement("table"), tr = document.createElement("tr");
+        cells(lines[i]).forEach(function (c) { var th = document.createElement("th"); renderLine(th, c); tr.appendChild(th); });
+        tb.appendChild(tr); i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          var r = document.createElement("tr");
+          cells(lines[i]).forEach(function (c) { var td = document.createElement("td"); renderLine(td, c); r.appendChild(td); });
+          tb.appendChild(r); i++;
+        }
+        box.appendChild(tb); el.appendChild(box);
+        if (i < lines.length && lines[i] === "") i++;  // 表の直後の空行は詰める
+        continue;
+      }
+      buf.push(lines[i]); i++;
+    }
+    flush();
+  }
+  function renderLine(el, text) {
+    var re = /\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s)<>"、。]+)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      appendText(el, text.slice(last, m.index));
+      var url = m[2] || m[3], label = m[1] || m[3];
+      if (OK.test(url)) {
+        var a = document.createElement("a"); a.href = url; a.textContent = label;
+        a.target = "_blank"; a.rel = "noopener"; el.appendChild(a);
+        if (EMBED[url]) pending.push(url);
+      } else {
+        el.appendChild(document.createTextNode(m[0]));
+      }
+      last = re.lastIndex;
+    }
+    appendText(el, text.slice(last));
+  }
+  // 全体が画面に入るなら全体を、入らなければ頭を見せる
+  function show(el) {
+    var box = window.matchMedia("(max-width:800px)").matches ? window.innerHeight : log.clientHeight;
+    var big = el.getBoundingClientRect().height > box;
+    el.scrollIntoView({block: big ? "start" : "end", behavior: "smooth"});
+  }
+  // 質問の残りのメーター: 暗い棒が、使った分だけ左から光る。残りが減るほど色が青緑から赤へ
+  var meter = document.getElementById("meter"), segs = document.getElementById("segs");
+  function setMeter(remaining, limit) {
+    if (typeof remaining !== "number" || typeof limit !== "number" || limit <= 0) return;
+    var used = Math.min(limit, Math.max(0, limit - remaining));
+    while (segs.firstChild) segs.removeChild(segs.firstChild);
+    for (var i = 0; i < limit; i++) {
+      var s = document.createElement("span"); s.className = "seg";
+      if (i < used) {
+        var hue = Math.round(170 - 170 * (i / Math.max(1, limit - 1)));  // 170（青緑）→ 0（赤）
+        s.className = "seg on"; s.style.background = "hsl(" + hue + ",85%,55%)"; s.style.color = "hsl(" + hue + ",85%,55%)";
+      }
+      segs.appendChild(s);
+    }
+    document.getElementById("mused").textContent = used;
+    document.getElementById("mlimit").textContent = limit;
+    meter.title = "今日の質問: あと " + remaining + " 問";
+    meter.hidden = false;
+  }
+  if (API) fetch(API + "/quota").then(function (r) { return r.json(); })
+    .then(function (j) { setMeter(j.remaining, j.limit); }).catch(function () {});
+  // 左の列（能書き）の開け閉め。状態はこのブラウザーが覚える
+  var wrap = document.querySelector(".wrap"), fold = document.getElementById("fold");
+  function setFold(on) {
+    wrap.classList.toggle("folded", on);
+    fold.textContent = on ? "»" : "« 閉じる";
+    fold.title = on ? "説明を開く" : "説明を閉じる";
+    fold.setAttribute("aria-expanded", on ? "false" : "true");
+    localStorage.setItem("ghost_fold", on ? "1" : "");
+  }
+  setFold(!!localStorage.getItem("ghost_fold"));
+  fold.addEventListener("click", function () { setFold(!wrap.classList.contains("folded")); });
+  // 質問の例: 押すと入力欄に入る（送るのは本人）。押した例の枠を覚え、プレースホルダーをその枠の次の例にする
+  var boxes = document.querySelectorAll("#cands .box"), group = boxes[boxes.length - 1], asked = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".cand"), function (c) {
+    c.addEventListener("click", function () { q.value = c.textContent; group = c.parentNode; q.focus(); });
+  });
+  function nextExample() {
+    var cs = group.querySelectorAll(".cand");
+    for (var i = 0; i < cs.length; i++) if (!asked[cs[i].textContent]) return "例: " + cs[i].textContent;
+    return "続けて聞いてください。";
+  }
+  // Enter は改行（日本語の変換の確定にも使うため）。送るのは Ctrl+Enter（Mac は Command+Enter）
+  q.addEventListener("keydown", function (e) {
+    // 空のときの Tab: 例の文（「例: 」を除く）を入れる。Shift+Tab は今までどおり前へ
+    if (e.key === "Tab" && !e.shiftKey && !q.value) {
+      e.preventDefault();
+      if (/^例:/.test(q.placeholder)) q.value = q.placeholder.replace(/^例:\s*/, "");
+      return;
+    }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+      e.preventDefault();
+      if (!b.disabled) f.requestSubmit();
+    }
+  });
+  // 問い: 「名前：」、答え: 「Ghost：」を、色を分けて前に付ける
+  function label(cls, text) {
+    var s = document.createElement("span"); s.className = "who " + cls; s.textContent = text; return s;
+  }
+  function add(question, text, isErr) {
+    var e0 = log.querySelector(".empty"); if (e0) log.removeChild(e0);
+    var d = document.createElement("div"); d.className = "qa";
+    var tq = document.createElement("div"); tq.className = "turn";
+    var qq = document.createElement("span"); qq.className = "q"; qq.textContent = question;
+    tq.appendChild(label("user", (n.value.trim() || "あなた") + "：")); tq.appendChild(qq);
+    var ta = document.createElement("div"); ta.className = "turn";
+    var aa = document.createElement("div"); aa.className = isErr ? "a err" : "a"; aa.textContent = text;
+    ta.appendChild(label("ghost", "Ghost：")); ta.appendChild(aa);
+    d.appendChild(tq); d.appendChild(ta); log.appendChild(d);
+    return aa;
+  }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var question = q.value.trim(), name = n.value.trim();
+    if (!name) { setFold(false); n.focus(); n.reportValidity(); return; }
+    if (!question) return;
+    asked[question] = true; q.placeholder = nextExample();
+    localStorage.setItem("ghost_name", name);
+    if (!API) { add(question, "まだ公開していません。", true); return; }
+    b.disabled = true; b.textContent = "考えています";
+    var a = add(question, "", false), started = Date.now(), dots = 0;
+    a.className = "a wait";
+    // 地味な「考えています」: 点が増え、経った秒数を出す
+    function tick() {
+      dots = (dots + 1) % 4;
+      a.textContent = "考えています（" + Math.floor((Date.now() - started) / 1000) + " 秒）" + "．．．".slice(0, dots);
+    }
+    tick(); var timer = setInterval(tick, 500);
+    show(a.parentNode.parentNode);
+    fetch(API + "/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+                         body: JSON.stringify({question: question, name: name, token: token})})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearInterval(timer); a.className = "a"; setMeter(j.remaining, j.limit);
+        if (j.answer) {
+          // Ghost が最後に書く相手の判断（[[audience:…]]）を読んで消し、質問の例の枠を合わせる
+          var text = j.answer, m2 = text.match(/\s*\[\[audience:(expert|general|unknown)\]\]\s*$/);
+          if (m2) {
+            text = text.slice(0, m2.index);
+            var bx = document.querySelector('#cands .box[data-audience="' + m2[1] + '"]');
+            if (bx) { group = bx; q.placeholder = nextExample(); }
+          }
+          render(a, text); q.value = "";
+          keep(name, question, text);
+        }
+        else { render(a, j.message || "答えを作れませんでした。"); a.className = "a err"; }
+      })
+      .catch(function () { clearInterval(timer); a.textContent = "入口につながりませんでした。"; a.className = "a err"; })
+      .then(function () { b.disabled = false; b.textContent = "聞く"; show(a.parentNode.parentNode); });
+  });
+  // 画面の写し: 開き直しても前の問答を出すため、このブラウザーに残す（新しい 50 問まで）。
+  // Ghost が読む会話の記録は別にある（サーバーの側）。これは画面のためだけの写し
+  function readLog() { try { return JSON.parse(localStorage.getItem("ghost_log") || "[]"); } catch (e) { return []; } }
+  function keep(name, question, answer) {
+    var l = readLog(); l.push({name: name, q: question, a: answer});
+    try { localStorage.setItem("ghost_log", JSON.stringify(l.slice(-50))); } catch (e) {}
+  }
+  var past = readLog().filter(function (x) { return x.name === n.value.trim(); });
+  past.forEach(function (x) { render(add(x.q, "", false), x.a); });
+  if (past.length) log.scrollTop = log.scrollHeight;
+})();
+</script>
+</body>
+</html>
