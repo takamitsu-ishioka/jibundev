@@ -642,3 +642,5 @@
 - 答えの形: 頼まれたら図（SVG。PNG でも保存できる）、表。憲法の中身を聞かれたら、WorldModelExplorer の眺めるモードの写し（explorer/constitution.html）を答えの中に埋め込む。リンクは、このサイト・作者の GitHub・作者の note と Zenn だけ
 - 論文の 6.3 節を「残っているのは接合部」に直した。Ghost が「目指しています」と、できていない感の強い答えをしたため（山田「できてないのは…接合部だけですよね？」）
 - 公開先（山田）: 入口は `jibundev.ghost.starship.jp`（starship.jp とは別の EC2、t4g.nano と公開 IPv4 で月 約 7〜8 ドル）。https は Caddy が受け持つ
+- サーバー（2026-12-21）: EC2 `jibundev-ghost`（t3a.nano。道具が x86 のイメージしか引けないので t4g から変えた）、固定 IP、Route 53 の A レコード。組み立ては tools/ghost_server_setup.sh（何度流しても同じ状態）。Caddy には要求ごとの記録を書かせない（訪問者の IP が入るため）
+- 自動更新（山田「A で。」）: Ubuntu のセキュリティの修正だけは自動で入れる（unattended-upgrades、初期の状態のまま）。憲法の「系 更新」とぶつかるが、外に開いたサーバーで穴をふさがない危険の方が大きく、壊れても困るのは Ghost だけと判断した
