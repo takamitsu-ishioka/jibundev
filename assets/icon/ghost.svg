@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Ghost: note 記事「Ghost — 同期通信からの解放」のタイトル画像のおばけ（薄い水色の体、紺の線、おなかに端末）をもとに描いた -->
+  <title>Ghost</title>
+  <path d="M100 18 C58 18 40 52 40 92 L40 150 C40 160 30 166 26 172
+           C36 178 46 172 54 168 C62 178 72 180 80 170 C88 180 100 182 108 170
+           C116 180 128 180 136 170 C144 178 156 176 162 168 C170 172 178 176 184 170
+           C172 160 160 154 160 140 L160 92 C160 52 142 18 100 18 Z"
+        fill="#e4f6f3" stroke="#14213d" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="60" rx="6" ry="8" fill="#14213d"/>
+  <ellipse cx="118" cy="60" rx="6" ry="8" fill="#14213d"/>
+  <path d="M88 76 Q100 88 112 76" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+  <rect x="62" y="94" width="76" height="56" rx="6" fill="#1b2a3a" stroke="#14213d" stroke-width="3"/>
+  <rect x="62" y="94" width="76" height="11" rx="5" fill="#2a9d8f"/>
+  <circle cx="70" cy="99.5" r="2.4" fill="#e76f51"/>
+  <circle cx="78" cy="99.5" r="2.4" fill="#f4a261"/>
+  <circle cx="86" cy="99.5" r="2.4" fill="#e9ecef"/>
+  <path d="M70 113 L77 118 L70 123" fill="none" stroke="#2ec4b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="81" y1="124" x2="91" y2="124" stroke="#e9ecef" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="71" cy="132" r="1.8" fill="#2ec4b6"/><line x1="77" y1="132" x2="122" y2="132" stroke="#e9ecef" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="71" cy="140" r="1.8" fill="#2ec4b6"/><line x1="77" y1="140" x2="110" y2="140" stroke="#e9ecef" stroke-width="3" stroke-linecap="round"/>
+</svg>

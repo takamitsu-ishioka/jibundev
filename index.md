@@ -7,6 +7,7 @@
 <style>
 .ask{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:24px 0;padding:22px 26px;border-radius:16px;background:linear-gradient(135deg,#0d1117,#1f2a44);color:#e6edf3}
 .ask img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
+.ask .pair{display:flex;gap:10px}
 .ask .t{flex:1;min-width:240px}
 .ask h2{margin:0 0 6px;border:0;color:#fff;font-size:1.5em}
 .ask p{margin:0;color:#c9d1d9}
@@ -14,7 +15,7 @@
 .ask a.go:hover{background:#4493f8}
 </style>
 <div class="ask">
-<img src="assets/icon/JibunDev1.png" alt="JibunDev">
+<span class="pair"><img src="assets/icon/ghost.svg" alt="Ghost"><img src="assets/icon/JibunDev1.png" alt="JibunDev"></span>
 <div class="t"><h2>JibunDev Ghost に聞く</h2><p>JibunDev があなたの困りごとに効くか、作者の分身（AI）に聞けます。はじめての方の相談にも、専門家の質問にも答えます。</p></div>
 <a class="go" href="ghost.html">聞いてみる →</a>
 </div>
