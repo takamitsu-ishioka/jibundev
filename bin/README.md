@@ -10,7 +10,11 @@
 | `claude_session_list.sh` | 会話の一覧を出す（`tsv` か `json`） | python3 |
 | `claude_session_resolve.sh` | 会話番号か題名から、会話を一つに決める（`claude_launch.sh` が使う） | python3 |
 | `claude_session_today_find.sh` | 今日このフォルダーで話した会話を探す（`claude_launch.sh` が使う） | python3 |
-| `claude_session_to_markdown.sh` | 会話を Markdown にして画面に出す。保存は `>` で行う | python3 |
+| `claude_session_to_tsv.sh` | 会話を、対話ログの原本（TSV、1 行 1 発言: 時刻・会話の ID・User か AI・本文）にして画面に出す。本文の改行は `\n` になるので、`grep` で発言が丸ごと見つかる。考えている途中の独り言や道具の出力は入らない | python3 |
+| `claude_session_save.sh` | 会話の原本を `~/_dialogue_log/<始めた日時>_<会話の ID>.tsv` に保存する（`latest` か会話の ID）。Claude Code の生の記録は約 30 日で消えるが、原本は残る | python3 |
+| `claude_session_to_markdown.sh` | 会話を Markdown にして画面に出す（原本を作ってから Markdown にする）。保存は `>` で行う | python3 |
+| `dialogue_tsv_md.sh` | 原本（TSV）から、読む用の Markdown を作る。AI の名前を引数で渡す | python3 |
+| `dialogue_tsv_text.sh` | `grep` で見つけた原本の行を、読める形に戻す | python3 |
 | `browser.sh` | URL やファイルを、Windows の既定のブラウザーで開く | Windows 側のブラウザー |
 | `vscode.sh` | Windows 側の VS Code で、ファイルやフォルダーを開く | Windows 版の VS Code |
 | `jibundev_update.sh` | JibunDev を最新版にする。自分で直した道具や憲法は残す。`JibunDev_install.cmd` をもう一度動かしたときも、これが動く | git、make、インターネット |
@@ -28,6 +32,8 @@
 claude_launch.sh today
 claude_session_list.sh tsv
 claude_session_to_markdown.sh 55bfa3fa-0ced-4daf-97ff-92a3b666a5ce > _sessions/first.md
+claude_session_save.sh latest
+grep -h 憲法 ~/_dialogue_log/*.tsv | dialogue_tsv_text.sh
 browser.sh https://example.com
 vscode.sh ~/work
 echo 'このフォルダーは何のためのものですか？' | jibundev_ghost_ask.sh ~/work sonnet
