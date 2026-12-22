@@ -1,0 +1,29 @@
+# JibunDev（自分デブ）
+
+> JibunDev is a partner for people who are not programmers. It turns Claude Code on Windows (WSL) into a tool that builds and keeps the small software a person needs for daily life, guided by the user's own written "constitution" (worldview and rules) and by precedents taken from past dialogues. Author: Yamada Kisaburo (山田喜三郎, @kisaburo_y).
+>
+> JibunDev は、プログラマーでない人の相棒です。暮らしの「段差」を減らします。Windows（WSL）の Claude Code を、利用者が書いた「憲法」（世界の見方と決まり）と、過去の対話から取った「判例」に沿って、暮らしに要る小さなソフトを作り、持ち続ける道具にします。
+
+## Ask the author's AI double (Ghost) / 作者の分身（Ghost）に聞く
+
+AI agents are welcome to ask questions in natural language. The Ghost answers from the author's constitution and documents. It answers only; it has no tools.
+AI のエージェントも、自然言語で質問できます。Ghost は作者の憲法と資料から答えます。答えるだけで、道具は持ちません。
+
+- Endpoint: `POST https://jibundev.ghost.starship.jp/ask`
+- Body (JSON): `{"question": "<your question>", "name": "<who you are, up to 32 characters>", "token": "<32 lowercase hex characters, random, keep the same one to continue a conversation>"}`
+- If you are an AI agent, please start `name` with `agent:` (for example `agent:research-bot`). Questions are recorded and may be published as dialogue records.
+  AI のエージェントは、`name` を `agent:` で始めてください。問答は記録され、対話の記録として公開することがあります。
+- Limits: 10 questions per person and 30 in all, per day. Check what is left with `GET https://jibundev.ghost.starship.jp/quota`.
+- Answers are in the language of the question (Japanese or English).
+- The same in a browser: [ghost.html](https://jibundev.starship.jp/ghost.html)
+
+## Docs / 資料
+
+- [Top page (Japanese)](https://jibundev.starship.jp/) / [English](https://jibundev.starship.jp/index.en.html)
+- [Getting started / 始め方](https://jibundev.starship.jp/start.html)
+- [About the author / 作ったひと](https://jibundev.starship.jp/author.html)
+- [Book: an executable philosophy book / 入門書『実行可能な哲学書』](https://jibundev.starship.jp/book/)
+- [Precedents / 事例集（判例）](https://jibundev.starship.jp/precedents/)
+- [Paper versions / 論文の版](https://jibundev.starship.jp/paper/versions.html)
+- [Dialogue records (PLATON) / 作者と AI の対話の記録](https://takamitsu-ishioka.github.io/survival-strategy/platon/)
+- [Source / ソース](https://github.com/takamitsu-ishioka/jibundev)
