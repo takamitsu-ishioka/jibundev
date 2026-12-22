@@ -16,4 +16,7 @@ cp "$S" "$W/once"; add "$S" "a b"; t "again: nothing changes" 'cmp -s "$S" "$W/o
 add "$S" "c"; t "the first original stays" 'cmp -s "$S.before_jibundev" "$W/orig"'
 echo '{broken' > "$W/b.json"; t "broken JSON: refused, unchanged" '! add "$W/b.json" x && [ "$(cat "$W/b.json")" = "{broken" ]'
 echo '{"hooks":[]}' > "$W/c.json"; t "unexpected shape: refused, unchanged" '! add "$W/c.json" x && [ "$(cat "$W/c.json")" = "{\"hooks\":[]}" ]'
+S="$W/e.json"; echo '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"x"}]}]}}' > "$S"
+t "claude_hook_add: another event, next to the rest" '"$DIR/claude_hook_add.sh" "$S" PreCompact 60 "save" 2>/dev/null && [ "$(q "$S" "d[\"hooks\"][\"PreCompact\"][0][\"hooks\"][0][\"command\"]+str(d[\"hooks\"][\"PreCompact\"][0][\"hooks\"][0][\"timeout\"])+d[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]")" = save60x ]'
+t "claude_hook_add: wrong timeout refused" '! "$DIR/claude_hook_add.sh" "$S" PreCompact 0 "save" 2>/dev/null'
 if [ "$fails" = 0 ]; then echo "$BASENAME: all passed" >&2; else echo "$BASENAME: $fails failed" >&2; exit 1; fi

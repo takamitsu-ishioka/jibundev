@@ -12,6 +12,7 @@
 | `claude_session_today_find.sh` | 今日このフォルダーで話した会話を探す（`claude_launch.sh` が使う） | python3 |
 | `claude_session_to_tsv.sh` | 会話を、対話ログの原本（TSV、1 行 1 発言: 時刻・会話の ID・User か AI・本文）にして画面に出す。本文の改行は `\n` になるので、`grep` で発言が丸ごと見つかる。考えている途中の独り言や道具の出力は入らない | python3 |
 | `claude_session_save.sh` | 会話の原本を `~/_dialogue_log/<始めた日時>_<会話の ID>.tsv` に保存する（`latest` か会話の ID）。Claude Code の生の記録は約 30 日で消えるが、原本は残る | python3 |
+| `claude_session_save_hook.sh` | Claude Code が会話を詰め直す直前（PreCompact）と閉じるとき（SessionEnd）に、自動で原本を保存する（`make build` が設定に足す）。`claude -p` の会話は保存しない。結果は `~/_dialogue_log/_hook.log` | python3 |
 | `claude_session_to_markdown.sh` | 会話を Markdown にして画面に出す（原本を作ってから Markdown にする）。保存は `>` で行う | python3 |
 | `dialogue_tsv_md.sh` | 原本（TSV）から、読む用の Markdown を作る。AI の名前を引数で渡す | python3 |
 | `dialogue_tsv_text.sh` | `grep` で見つけた原本の行を、読める形に戻す | python3 |

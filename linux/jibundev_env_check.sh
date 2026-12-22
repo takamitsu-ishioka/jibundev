@@ -48,6 +48,7 @@ optional ghost       '[ -x "$(dirname "$REPO_DIR")/ghost/bin/ghost_ask.sh" ]'
 optional platon      '[ -f "$(dirname "$REPO_DIR")/platon/scripts/build.py" ]'
 optional platon_skill '[ -f "$HOME/.claude/skills/platon/SKILL.md" ]'
 optional start_check 'grep -qF "constitution/constitution_check.sh" "$HOME/.claude/settings.json"'
+optional dialogue_log 'grep -qF "bin/claude_session_save_hook.sh" "$HOME/.claude/settings.json"'
 
 if [ "$fail" -eq 0 ]; then
   echo "$BASENAME: all ok. Next: cd ~/work && claude_launch.sh today" >&2

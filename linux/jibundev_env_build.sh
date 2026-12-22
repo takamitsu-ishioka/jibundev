@@ -71,6 +71,7 @@ MARK_END="# <<< jibundev <<<"
   echo "$BASENAME: parts:        $HOMES_DIR/{llint,ghost,platon} (from github.com/takamitsu-ishioka)"
   echo "$BASENAME: PLATON skill: $PLATON_SKILL (link)"
   echo "$BASENAME: start check:  $SETTINGS (adds one SessionStart hook)"
+  echo "$BASENAME: dialogue log: $SETTINGS (adds PreCompact and SessionEnd hooks; saves to ~/_dialogue_log/)"
   $DRY_RUN && echo "$BASENAME: (dry-run: nothing will be changed)"
 } >&2
 
@@ -81,35 +82,35 @@ run() { if $DRY_RUN; then echo "  would run: $*" >&2; else "$@"; fi; }
 missing=()
 for c in git make curl; do command -v "$c" >/dev/null || missing+=("$c"); done
 if [ "${#missing[@]}" -gt 0 ]; then
-  log "1/8 installing: ${missing[*]}"
+  log "1/9 installing: ${missing[*]}"
   run sudo apt-get update -qq
   run sudo apt-get install -y -qq "${missing[@]}" ca-certificates
 else
-  log "1/8 basic tools: ok"
+  log "1/9 basic tools: ok"
 fi
 
 # 2. Claude Code（公式のインストーラー。再配布はしない）
 export PATH="$HOME/.local/bin:$PATH"
 if command -v claude >/dev/null; then
-  log "2/8 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
+  log "2/9 Claude Code: ok ($(claude --version 2>/dev/null | head -1))"
 else
-  log "2/8 installing Claude Code (official installer)"
+  log "2/9 installing Claude Code (official installer)"
   if $DRY_RUN; then echo "  would run: curl -fsSL https://claude.ai/install.sh | bash" >&2
   else curl -fsSL https://claude.ai/install.sh | bash; fi
 fi
 
 # 3. 憲法の読み込み
 if [ -f "$MINE/constitution.tsv" ]; then
-  log "3/8 your own constitution: taking in the author's changes"
+  log "3/9 your own constitution: taking in the author's changes"
   # 取り込めなくても、構築は止めない。始めるときの確認（constitution_check.sh）が知らせる
-  run "$REPO_DIR/constitution/constitution_mine_update.sh" "$REPO_DIR/constitution" || log "3/8 not taken in; your constitution is unchanged"
+  run "$REPO_DIR/constitution/constitution_mine_update.sh" "$REPO_DIR/constitution" || log "3/9 not taken in; your constitution is unchanged"
   # 読み込みの行が作者の憲法のままなら、利用者の憲法に替える
   [ ! -f "$CLAUDE_MD" ] || run "$REPO_DIR/constitution/constitution_mine_init.sh" "$REPO_DIR/constitution" "$CLAUDE_MD" || true
 fi
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$IMPORT_LINE" "$CLAUDE_MD"; then
-  log "3/8 constitution: ok"
+  log "3/9 constitution: ok"
 else
-  log "3/8 adding the constitution to $CLAUDE_MD"
+  log "3/9 adding the constitution to $CLAUDE_MD"
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$CLAUDE_MD")"
     if [ ! -f "$CLAUDE_MD" ]; then
@@ -119,9 +120,9 @@ else
   fi
 fi
 if [ -f "$SEND_OK" ]; then
-  log "3/8 send-ok list: ok (kept as is)"
+  log "3/9 send-ok list: ok (kept as is)"
 else
-  log "3/8 creating $SEND_OK"
+  log "3/9 creating $SEND_OK"
   if ! $DRY_RUN; then
     mkdir -p "$(dirname "$SEND_OK")"
     cat > "$SEND_OK" <<'S'
@@ -134,9 +135,9 @@ S
   fi
 fi
 if [ -f "$CLAUDE_MD" ] && grep -qxF "$SEND_OK_LINE" "$CLAUDE_MD"; then
-  log "3/8 send-ok list loaded: ok"
+  log "3/9 send-ok list loaded: ok"
 else
-  log "3/8 adding the send-ok list to $CLAUDE_MD"
+  log "3/9 adding the send-ok list to $CLAUDE_MD"
   $DRY_RUN || printf '%s\n' "$SEND_OK_LINE" >> "$CLAUDE_MD"
 fi
 
@@ -154,11 +155,11 @@ case \$- in *i*) echo "JibunDev: To start Claude Code, type  claude_launch.sh to
 $MARK_END
 B
 fi
-log "4/8 tools, browser and PATH: ok"
+log "4/9 tools, browser and PATH: ok"
 
 # 5. 作業用フォルダー
 run mkdir -p "$WORK_DIR"
-log "5/8 work dir: ok"
+log "5/9 work dir: ok"
 
 
 # 6. Linux の自動更新を止める
@@ -166,43 +167,49 @@ log "5/8 work dir: ok"
 #    実例: 2026-12-10 に systemd の自動更新が WSLInterop を消し、同じ PC の別の環境の Windows 連携まで壊した。
 for t in apt-daily.timer apt-daily-upgrade.timer; do
   if systemctl is-enabled "$t" >/dev/null 2>&1 || systemctl is-active "$t" >/dev/null 2>&1; then
-    log "6/8 stopping $t"
+    log "6/9 stopping $t"
     run sudo systemctl disable --now "$t"
   fi
 done
 if dpkg-query -W -f '${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'; then
-  log "6/8 removing unattended-upgrades"
+  log "6/9 removing unattended-upgrades"
   run sudo apt-get remove -y -qq unattended-upgrades
 fi
-log "6/8 automatic Linux updates: off"
+log "6/9 automatic Linux updates: off"
 
 # 7. LLint・Ghost・PLATON。別のソフトウェアなので、それぞれ別のフォルダーに、それぞれのリポジトリのまま置く
 get_part() {  # <名前> <このファイルがあれば本物とみなす>
   local dir="$HOMES_DIR/$1" url="https://github.com/takamitsu-ishioka/$1.git"
   if [ ! -e "$dir" ]; then
-    log "7/8 getting $1"
-    run git clone -q --depth 1 "$url" "$dir" || log "7/8 $1: could not get it. JibunDev works without it. Next: make build"
+    log "7/9 getting $1"
+    run git clone -q --depth 1 "$url" "$dir" || log "7/9 $1: could not get it. JibunDev works without it. Next: make build"
   elif [ -f "$dir/$2" ] && [ -d "$dir/.git" ]; then
     # 利用者が直したところは残す。取り込めないときは、今のまま使う
-    run "$TOOLS_DIR/git_repo_update.sh" "$dir" || log "7/8 $1: could not update it; using it as it is"
-    log "7/8 $1: ok"
+    run "$TOOLS_DIR/git_repo_update.sh" "$dir" || log "7/9 $1: could not update it; using it as it is"
+    log "7/9 $1: ok"
   else
-    log "7/8 $1: $dir is something else; left as it is"
+    log "7/9 $1: $dir is something else; left as it is"
   fi
 }
 get_part llint bin/llint_review.sh
 get_part ghost bin/ghost_ask.sh      # 置くだけ。LAN に公開する道具（ghost-initialize など）は動かさない
 get_part platon SKILL.md
 # PLATON は Claude Code のスキルとしてつなぐ（「PLATON 化して」で使える）。同じ名前のものがあれば触らない
-if [ -L "$PLATON_SKILL" ] || [ -e "$PLATON_SKILL" ]; then log "7/8 PLATON skill: ok (kept as is)"
+if [ -L "$PLATON_SKILL" ] || [ -e "$PLATON_SKILL" ]; then log "7/9 PLATON skill: ok (kept as is)"
 elif [ -f "$HOMES_DIR/platon/SKILL.md" ] || $DRY_RUN; then
-  run mkdir -p "$(dirname "$PLATON_SKILL")"; run ln -s "$HOMES_DIR/platon" "$PLATON_SKILL"; log "7/8 PLATON skill: linked"
+  run mkdir -p "$(dirname "$PLATON_SKILL")"; run ln -s "$HOMES_DIR/platon" "$PLATON_SKILL"; log "7/9 PLATON skill: linked"
 fi
 
 # 8. 会話を始めるときに憲法を確かめる。<repo> が $HOME の下なら $HOME で書く（利用者の名前を設定に書かないため）
 in_home() { case "$1" in "$HOME"/*) printf '$HOME/%s' "${1#"$HOME"/}" ;; *) printf '%s' "$1" ;; esac; }
 C="$(in_home "$REPO_DIR")/constitution"
-if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$C/constitution_check.sh\" \"$C\" hook"; then log "8/8 start check: ok"
-else log "8/8 start check: not added. JibunDev works without it"; fi
+if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$C/constitution_check.sh\" \"$C\" hook"; then log "8/9 start check: ok"
+else log "8/9 start check: not added. JibunDev works without it"; fi
+
+# 9. 会話を詰め直す直前と閉じるときに、対話ログの原本を ~/_dialogue_log/ に保存する
+S="\"$(in_home "$REPO_DIR")/bin/claude_session_save_hook.sh\""
+if run "$REPO_DIR/linux/claude_hook_add.sh" "$SETTINGS" PreCompact 60 "$S" && run "$REPO_DIR/linux/claude_hook_add.sh" "$SETTINGS" SessionEnd 60 "$S"
+then log "9/9 dialogue log: ok"
+else log "9/9 dialogue log: not added. JibunDev works without it"; fi
 
 echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2
