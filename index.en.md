@@ -10,6 +10,8 @@
 
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
 
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will help. Estimates are free. → [Services and contact](services.en.md)
+
 ## Get Started
 
 **[Download (installer for Windows)](https://github.com/takamitsu-ishioka/jibundev/releases/latest)**

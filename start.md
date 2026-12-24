@@ -10,6 +10,8 @@
 
 > 指示より相談、相談より困りごとの説明。
 
+**自分で作れる・直せる気がしなくても、大丈夫です。** どうしたいかを教えてください。作者がお手伝いします。見積もりは無料です。→ [サービスメニューと連絡先](services.md)
+
 ## 必要なものと手順
 
 - **ダウンロード**: [最新版のインストーラー（JibunDev_install.cmd）](https://github.com/takamitsu-ishioka/jibundev/releases/latest)

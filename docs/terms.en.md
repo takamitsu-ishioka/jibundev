@@ -31,5 +31,6 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Contact Us
 
+- If you are not sure you could make or improve something yourself, tell the author what you would like it to do. The author will help. Estimates are free (the work itself is paid; see [Services](../services.en.md)).
 - For questions and advice, please use the [discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions). If you want to tell the author something directly, ask JibunDev's AI and it will draft an email for you.
 - The contact for payments will be posted here when we begin accepting payments.

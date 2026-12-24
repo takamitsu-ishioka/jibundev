@@ -22,6 +22,8 @@
 
 **AI に頼めば、チラシが 1 枚できます。JibunDev なら、次からもチラシを作ってくれる仕組みができます。**
 
+**自分で作れる・直せる気がしなくても、大丈夫です。** どうしたいかを教えてください。作者がお手伝いします。見積もりは無料です。→ [サービスメニューと連絡先](services.md)
+
 ## 始める
 
 **[ダウンロード（Windows 用インストーラー）](https://github.com/takamitsu-ishioka/jibundev/releases/latest)**

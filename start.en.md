@@ -8,6 +8,8 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > Rather than giving instructions, consult the AI; rather than consulting it, simply describe what's troubling you.
 
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will help. Estimates are free. → [Services and contact](services.en.md)
+
 ## What You Need and How to Install
 
 > **Note:** Everything up to opening the terminal is in English, and from there the AI answers in the language you use. Behind the scenes, the AI's constitution and precedents, and some messages from the tools, are still in Japanese. So far, I have only confirmed that JibunDev works on Japanese-language Windows.
