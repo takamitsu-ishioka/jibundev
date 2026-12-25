@@ -40,6 +40,7 @@ for f in "$REPO_DIR"/bin/*.py; do
   item "tool:$n" "[ ! -x '$f' ] && python3 -I -c 'import sys; compile(open(sys.argv[1], encoding=\"utf-8\").read(), sys.argv[1], \"exec\")' '$f'"
 done
 item path           'grep -qF "export PATH=\"$REPO_DIR/bin:" "$HOME/.bashrc"'
+item suspended_note 'grep -qF "$REPO_DIR/linux/job_suspended_explain.bash" "$HOME/.bashrc" && bash -n "$REPO_DIR/linux/job_suspended_explain.bash"'
 item work_dir       '[ -d "$HOME/work" ]'
 item auto_update_off "! systemctl is-enabled apt-daily.timer && ! systemctl is-enabled apt-daily-upgrade.timer && ! dpkg-query -W -f '\${Status}' unattended-upgrades 2>/dev/null | grep -q 'install ok installed'"
 item wsl_interop    "\"$REPO_DIR/bin/wsl_interop_fix.sh\" check"

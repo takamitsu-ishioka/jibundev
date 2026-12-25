@@ -152,6 +152,7 @@ $MARK_BEGIN
 export PATH="$TOOLS_DIR:\$HOME/.local/bin:\$PATH"
 export BROWSER="$BROWSER_SCRIPT"
 case \$- in *i*) echo "JibunDev: To start Claude Code, type  claude_launch.sh today  (help: claude_launch.sh --help)"; echo "  Talk to it in any language. Don't give orders, ask for advice. Better still, just say what troubles you."; echo "  New tab: click the small arrow next to + and choose JibunDev (+ alone may open Windows PowerShell, which cannot run these tools)." ;; esac
+[ ! -f "$REPO_DIR/linux/job_suspended_explain.bash" ] || . "$REPO_DIR/linux/job_suspended_explain.bash"
 $MARK_END
 B
 fi

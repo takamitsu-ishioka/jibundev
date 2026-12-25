@@ -644,3 +644,12 @@
 - 公開先（山田）: 入口は `jibundev.ghost.starship.jp`（starship.jp とは別の EC2、t4g.nano と公開 IPv4 で月 約 7〜8 ドル）。https は Caddy が受け持つ
 - サーバー（2026-12-21）: EC2 `jibundev-ghost`（t3a.nano。道具が x86 のイメージしか引けないので t4g から変えた）、固定 IP、Route 53 の A レコード。組み立ては tools/ghost_server_setup.sh（何度流しても同じ状態）。Caddy には要求ごとの記録を書かせない（訪問者の IP が入るため）
 - 自動更新（山田「A で。」）: Ubuntu のセキュリティの修正だけは自動で入れる（unattended-upgrades、初期の状態のまま）。憲法の「系 更新」とぶつかるが、外に開いたサーバーで穴をふさがない危険の方が大きく、壊れても困るのは Ghost だけと判断した
+
+## 2026-12-25 Ctrl+Z で Claude Code が止まったとき、何が起きたのかを説明する
+
+- 問い（山田）: 「UNIX (Linux) を使い慣れていない人は "suspended って何？" となるのでは？」
+- 段差は 3 つ重なる: 「suspended」という言葉、Windows では「元に戻す」の Ctrl+Z、戻り方の `fg`
+- 捨てた案: Ctrl+Z を押しても止まらないようにする（AI の推奨）／最初の案内に「消えたら fg」と書く
+- 決定（山田）: 「Ctrl+ZはUNIX理解のきっかけになるので残しましょう。で、その場で『今何が起きたのか』を説明する。英語でいいです。」
+- 実装: `linux/job_suspended_explain.bash`。Claude Code の文は変えられないので、bash の側で、止まった直後に出す。Claude Code だけでなく、どのプログラムでも出る
+- 既に入れている人には、`make build` で ~/.bashrc の印の間が書き直されてから効く
