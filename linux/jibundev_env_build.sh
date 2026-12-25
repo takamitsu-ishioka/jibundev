@@ -183,7 +183,7 @@ get_part() {  # <名前> <このファイルがあれば本物とみなす>
   local dir="$HOMES_DIR/$1" url="https://github.com/takamitsu-ishioka/$1.git"
   if [ ! -e "$dir" ]; then
     log "7/9 getting $1"
-    run git clone -q --depth 1 "$url" "$dir" || log "7/9 $1: could not get it. JibunDev works without it. Next: make build"
+    run git clone -q --depth 1 "$url" "$dir" || log "7/9 $1: could not get it. JibunDev works without it. Next: make -C $REPO_DIR build"
   elif [ -f "$dir/$2" ] && [ -d "$dir/.git" ]; then
     # 利用者が直したところは残す。取り込めないときは、今のまま使う
     run "$TOOLS_DIR/git_repo_update.sh" "$dir" || log "7/9 $1: could not update it; using it as it is"
@@ -206,6 +206,10 @@ in_home() { case "$1" in "$HOME"/*) printf '$HOME/%s' "${1#"$HOME"/}" ;; *) prin
 C="$(in_home "$REPO_DIR")/constitution"
 if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$C/constitution_check.sh\" \"$C\" hook"; then log "8/9 start check: ok"
 else log "8/9 start check: not added. JibunDev works without it"; fi
+#    何が新しくなったかを聞かれたとき、どの版からの変更かを Claude が知っているようにする
+R="$(in_home "$REPO_DIR")"
+if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$R/linux/jibundev_version_tell.sh\" \"$R\""; then log "8/9 version: ok"
+else log "8/9 version: not added. JibunDev works without it"; fi
 
 # 9. 会話を詰め直す直前と閉じるときに、対話ログの原本を ~/_dialogue_log/ に保存する
 S="\"$(in_home "$REPO_DIR")/bin/claude_session_save_hook.sh\""
@@ -213,4 +217,4 @@ if run "$REPO_DIR/linux/claude_hook_add.sh" "$SETTINGS" PreCompact 60 "$S" && ru
 then log "9/9 dialogue log: ok"
 else log "9/9 dialogue log: not added. JibunDev works without it"; fi
 
-echo "$BASENAME: done. Next: run 'make check', then start with: cd ~/work && claude_launch.sh today" >&2
+echo "$BASENAME: done. Next: run 'make -C $REPO_DIR check'" >&2

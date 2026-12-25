@@ -80,7 +80,7 @@ log "upgrade finished"
 
 log "checking WSLInterop"
 if "$SCRIPT_DIR/wsl_interop_fix.sh" apply; then
-  echo "$BASENAME: done. Next: run 'make check' in ~/jibundev to confirm the environment." >&2
+  echo "$BASENAME: done. Next: run 'make -C ~/jibundev check' to confirm the environment." >&2
 else
   echo "$BASENAME: upgraded, but Windows programs do not run from WSL. Next: see the message above." >&2
   exit 1

@@ -49,11 +49,12 @@ optional ghost       '[ -x "$(dirname "$REPO_DIR")/ghost/bin/ghost_ask.sh" ]'
 optional platon      '[ -f "$(dirname "$REPO_DIR")/platon/scripts/build.py" ]'
 optional platon_skill '[ -f "$HOME/.claude/skills/platon/SKILL.md" ]'
 optional start_check 'grep -qF "constitution/constitution_check.sh" "$HOME/.claude/settings.json"'
+optional version_tell 'grep -qF "linux/jibundev_version_tell.sh" "$HOME/.claude/settings.json"'
 optional dialogue_log 'grep -qF "bin/claude_session_save_hook.sh" "$HOME/.claude/settings.json"'
 
 if [ "$fail" -eq 0 ]; then
-  echo "$BASENAME: all ok. Next: cd ~/work && claude_launch.sh today" >&2
+  echo "$BASENAME: all ok. Next: open a new JibunDev tab (a tab that is already open keeps the old settings), and there: cd ~/work && claude_launch.sh today" >&2
 else
-  echo "$BASENAME: some items are NG. Next: make build" >&2
+  echo "$BASENAME: some items are NG. Next: make -C $REPO_DIR build" >&2
 fi
 exit "$fail"

@@ -62,7 +62,7 @@ how = (f"JibunDev の憲法を直す・認める・選ぶときの手順（C={c}
        f"(3) ユーザー本人が、画面で認める: $C/constitution_review.sh $L user {signer} 8793 <orig|lang>。"
        f"作者もユーザーも変えた行は、画面で選ぶ: $C/constitution_mine_choose.sh $L $C {signer} 8795。"
        "見るだけなら $C/constitution_view.sh $L <orig|lang>。<orig|lang> は、ユーザーが日本語以外で話していればその言語コード（例: en。原文の下に訳を並べる）、日本語なら orig。"
-       "画面の道具はユーザーを待つので、バックグラウンドで動かす。代わりに答えない。L が無ければ make build。")
+       f"画面の道具はユーザーを待つので、バックグラウンドで動かす。代わりに答えない。L が無ければ make -C {os.path.dirname(c)} build。")
 out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": how}}
 if found:
     m = "JibunDev の憲法に、確かめてほしいことがあります。" + found
