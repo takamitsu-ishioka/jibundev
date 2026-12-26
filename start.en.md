@@ -58,6 +58,6 @@ Then start Claude Code as usual.
 
 ## Pricing
 
-If you find it useful, pay 9,800 yen. If you don't, it's free. There is no time limit and no feature restrictions. Payments will be accepted starting April 1, 2027.
+It is free, with no time limit and no feature restrictions. If you feel like it, a donation is welcome (we are not taking donations yet).
 
 For details, see [Pricing and Terms of Use](docs/terms.en.md).

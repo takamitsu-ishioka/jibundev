@@ -1,0 +1,43 @@
+---
+title: Showcase
+---
+[日本語](showcase.md)
+
+# Showcase
+
+Here are tools the author had AI build on request and uses personally. If one catches your interest, tell me how you would want it to work for you.
+
+<style>
+.item{margin:28px 0;padding:24px 26px;border:1px solid #d0d7de;border-radius:16px}
+.item h2{margin:0 0 4px;border:0;font-size:1.7em}
+.item .catch{margin:0 0 16px;font-size:1.15em;font-weight:700}
+.item img{display:block;width:100%;height:auto;margin:16px 0 4px;border:1px solid #d0d7de;border-radius:10px}
+.item .small{margin:0 0 12px;color:#57606a;font-size:.85em}
+.item .state{display:inline-block;padding:.15em .8em;border-radius:999px;background:#fff3cd;color:#664d03;font-size:.85em;font-weight:700}
+.wish{display:inline-block;padding:.7em 1.6em;border-radius:999px;background:#2f81f7;color:#fff!important;font-weight:700;text-decoration:none}
+</style>
+
+<div class="item">
+<h2 id="sobayonin">Sobayonin (側用人, a lord's personal aide)</h2>
+<p class="catch">It puts only the emails that need a reply in front of you.</p>
+<span class="state">In development, not yet distributed</span>
+<img src="assets/showcase/sobayonin_message.png" alt="The Sobayonin screen. It shows &quot;2 items need a reply,&quot; and one email is being discussed with the AI">
+<p class="small">The emails and appointments on the screen are made-up samples. The tool is in Japanese for now.</p>
+<ul>
+<li><b>No more searching:</b> It leaves out ads, notices, and suspicious emails, and shows only those that need a reply.</li>
+<li><b>Answers "What should I do?":</b> It asks questions you can answer right away, one at a time, and at the end points you to just one thing to do.</li>
+<li><b>Helps with replies:</b> It drafts and polishes the text. Nothing is sent until you press "Send it."</li>
+<li><b>Looks at your screen and guides you:</b> Show it something like a cancellation page, and it tells you where to press next.</li>
+<li><b>Your schedule, too:</b> You can view, add, and edit Google Calendar appointments.</li>
+</ul>
+<img src="assets/showcase/sobayonin_plan.png" alt="The Sobayonin schedule screen. Appointments are listed by day, with buttons to add, edit, delete, and discuss with the AI">
+<p><b>What you should know:</b> Sobayonin runs on your own PC. However, parts of your emails, the screens you show it, and the appointments you discuss are passed to the AI (Anthropic's Claude).</p>
+</div>
+
+## If you think, "I want something like this"
+
+Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will help you. Estimates are free.
+
+<a class="wish" href="services.en.html">Talk to the author →</a>
+
+[Back to the JibunDev top page](index.en.md)

@@ -8,6 +8,8 @@
 
 <p style="margin:20px 0;padding:18px 22px;border-radius:14px;background:#0d1117;color:#e6edf3"><img src="assets/icon/ghost.svg" alt="Ghost" width="72" style="float:left;margin:0 14px 6px 0;background:#fff;border-radius:50%;padding:4px"><b style="font-size:1.3em">Ask the JibunDev Ghost</b><br>Ask the author's AI double whether JibunDev fits your problem. The page is in Japanese; the Ghost answers in your language.<br><a href="ghost.html?lang=en" style="display:inline-block;margin-top:10px;padding:.5em 1.4em;border-radius:999px;background:#2f81f7;color:#fff;font-weight:700;text-decoration:none">Ask →</a></p>
 
+<div style="margin:20px 0;padding:18px 22px;border-radius:14px;border:2px solid #1f5a48;background:#f3f1ea;color:#22302b"><img src="assets/showcase/sobayonin_message.png" alt="The Sobayonin screen" style="width:100%;max-width:340px;border-radius:10px"><br><b style="font-size:1.3em">Showcase</b><br>Tools the author asked AI to build. <b>Sobayonin</b> shows you only the mail that needs your reply.<br><a href="showcase.en.html" style="display:inline-block;margin-top:10px;padding:.5em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none">Take a look →</a></div>
+
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
 
 **Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will help. Estimates are free. → [Services and contact](services.en.md)
@@ -18,7 +20,7 @@
 
 You need Windows 10 or 11 and a paid Claude plan. Windows shows a warning when you open it. See [Getting Started](start.en.md) for details.
 
-If you find it useful, please pay 9,800 yen. If not, it is free. Payments will be accepted from April 1, 2027.
+**It is free.** If you feel like it, a donation is welcome (we are not taking donations yet).
 
 ## Learn More
 

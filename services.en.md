@@ -11,7 +11,7 @@ I help solve a wide range of problems, for individuals and businesses alike.
 | Service | Price (tax included) |
 |---|---:|
 | Consultation and quotes by email | Free |
-| JibunDev (an environment for building your own tools with AI) | 9,800 yen (only if it proves useful) |
+| JibunDev (an environment for building your own tools with AI) | Free (donations welcome) |
 | Solving IT-related problems (minor issues, per issue) | 4,800 yen |
 | Converting Excel/CSV data into web charts | 9,800 yen |
 | Private programming tutoring (1 hour) | 5,000 yen |
@@ -37,7 +37,7 @@ Actual expenses such as environment setup costs, transportation fees, and extern
 
 JibunDev is an environment where you can build your own tools to get rid of everyday inconveniences, by talking things through with AI. You can start using it even if you can't write code.
 
-The price is 9,800 yen (tax included). Pay when you've tried it and found it useful. If it isn't useful to you, it's free. There is no trial period limit and no feature restriction. Payments will be accepted starting April 1, 2027. A paid Claude plan is required separately to use it.
+It is free. There is no trial period limit and no feature restriction. If you feel like it, a donation is welcome (we are not taking donations yet). A paid Claude plan is required separately to use it.
 
 [Product Information and Download](index.en.html) / [Pricing and Terms of Use](docs/terms.en.html)
 

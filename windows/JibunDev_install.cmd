@@ -18,7 +18,7 @@ set "WSL=%SystemRoot%\System32\wsl.exe"
 
 rem ---- 0. Price and terms (a screen with only OK and Cancel, no check boxes. Details: docs/terms.en.md) ----
 set "NOTICE=%TEMP%\jibundev_notice.vbs"
-> "%NOTICE%" echo t = "If you try JibunDev and find it useful, please pay 9,800 yen." ^& vbCrLf ^& "If it isn't useful to you, it's free. There is no time limit and no feature limit." ^& vbCrLf ^& "Payments will be accepted starting April 1, 2027." ^& vbCrLf ^& vbCrLf
+> "%NOTICE%" echo t = "JibunDev is free. There is no time limit and no feature limit." ^& vbCrLf ^& "If you feel like it, a donation is welcome." ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "The fee for the AI (Claude) is separate: you need a paid Claude plan." ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "You are free to modify and redistribute it. Please keep the credit (Author: Kisaburo Yamada)." ^& vbCrLf ^& vbCrLf
 >> "%NOTICE%" echo t = t ^& "From the author: 'JibunDev is about as dangerous as Windows Update. If you're worried, install it on a dedicated PC.'" ^& vbCrLf ^& vbCrLf

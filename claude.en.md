@@ -40,7 +40,7 @@ Claude Code is available only with a paid plan. The author built JibunDev on the
   - Annual billing: 200 dollars paid up front for one year (about 17 dollars per month)
   - Tax is separate. The pricing page lists prices in dollars
 - Payment is by credit card
-- This fee is paid to Anthropic. It is separate from the price of JibunDev
+- This fee is paid to Anthropic. JibunDev itself is free
 - There is a limit on how much you can use (every 5 hours and every week). If you reach the limit, wait a while and then continue
 - Prices may change. Please check the pricing page before signing up
 
