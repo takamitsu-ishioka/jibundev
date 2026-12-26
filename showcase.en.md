@@ -20,7 +20,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <div class="item">
 <h2 id="sobayonin">Sobayonin (側用人, a lord's personal aide)</h2>
 <p class="catch">It puts only the emails that need a reply in front of you.</p>
-<span class="state">In development, not yet distributed</span>
+<span class="state">Free and public. For now, for people who can set it up themselves</span>
 <img src="assets/showcase/sobayonin_message.png" alt="The Sobayonin screen. It shows &quot;2 items need a reply,&quot; and one email is being discussed with the AI">
 <p class="small">The emails and appointments on the screen are made-up samples. The tool is in Japanese for now.</p>
 <ul>
@@ -32,6 +32,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 </ul>
 <img src="assets/showcase/sobayonin_plan.png" alt="The Sobayonin schedule screen. Appointments are listed by day, with buttons to add, edit, delete, and discuss with the AI">
 <p><b>What you should know:</b> Sobayonin runs on your own PC. However, parts of your emails, the screens you show it, and the appointments you discuss are passed to the AI (Anthropic's Claude).</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/sobayonin/blob/main/README.en.md">See it and try it on GitHub →</a></p>
 </div>
 
 ## If you think, "I want something like this"

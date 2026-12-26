@@ -20,7 +20,7 @@ title: ショーケース
 <div class="item">
 <h2 id="側用人">側用人（そばようにん）</h2>
 <p class="catch">返事が要るメールだけを、あなたの前に出します。</p>
-<span class="state">開発中・まだ配っていません</span>
+<span class="state">無料で公開中・今は自分で組み立てられる人向け</span>
 <img src="assets/showcase/sobayonin_message.png" alt="側用人の画面。「返事が要るのは 2 件」と出て、メール 1 通について AI と相談している">
 <p class="small">画面の中のメールと予定は、見本用の作り物です。</p>
 <ul>
@@ -32,6 +32,7 @@ title: ショーケース
 </ul>
 <img src="assets/showcase/sobayonin_plan.png" alt="側用人の予定の画面。日ごとに予定が並び、足す・直す・消す・AI と相談のボタンがある">
 <p><b>知っておいてほしいこと:</b> 側用人は、あなたの PC の中で動きます。ただし、メールの一部と、見せた画面と、相談した予定は、AI（Anthropic の Claude）に渡ります。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/sobayonin">GitHub で見る・使ってみる →</a></p>
 </div>
 
 ## こういうのが欲しい、と思ったら
