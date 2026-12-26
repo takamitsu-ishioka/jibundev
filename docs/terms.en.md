@@ -6,7 +6,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Pricing
 
-- It is free. So are LLint, Ghost and PLATON, which are installed with it, and JibunDevVital.
+- It is free. So are LLint, Ghost and PLATON, which are installed with it, and so are JibunDevVital and Sobayonin, which are distributed separately.
 - There is no trial period and no feature limit. No registration or authentication is required.
 - If you feel like it, a donation is welcome. Whether or not you donate, you can use the same things. JibunDev does not check whether you have donated.
 - We are not taking donations yet. How to donate will be posted here when we begin.
@@ -18,7 +18,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Terms of Use (License)
 
-- JibunDev (the constitution, collection of precedents, tools, and installer), together with LLint, Ghost, and PLATON, which are installed with it, is free to modify and redistribute.
+- JibunDev (the constitution, collection of precedents, tools, and installer), together with LLint, Ghost, and PLATON, which are installed with it, and Sobayonin, is free to modify and redistribute.
 - When you do, you must keep the credit (Author: Kisaburo Yamada).
 - JibunDevVital alone is under AGPL-3.0, because parts of it are based on other people's software.
 - Other software that JibunDev incorporates (such as Ubuntu and Claude Code) is subject to its own terms of use.
