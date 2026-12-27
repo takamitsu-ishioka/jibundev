@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+<title>LifeLog is the time axis</title>
+<desc>Time runs from left to right. At three moments there is one JibunDev onion each. The path that joins them is the LifeLog. One branch ends where a premise broke, and the path goes on another way from the fork. Beyond the onion of today, two dotted branches lead to options not tried yet.</desc>
+<defs>
+<marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#f2f2f2" stroke-width="1.6"/></marker>
+<g id="onion" stroke-width="2.5">
+<circle r="62" fill="#2c313a" stroke="#6f95bd"/>
+<circle cy="7" r="48" fill="#334944" stroke="#53a98b"/>
+<circle cy="15" r="33" fill="#525943" stroke="#dba245"/>
+</g>
+</defs>
+<rect width="1000" height="560" rx="16" fill="#1c1c1c"/>
+<g font-family="system-ui, sans-serif" fill="#f2f2f2" text-anchor="middle">
+<text x="500" y="56" font-size="30" font-weight="bold">LifeLog: the path the onion has taken</text>
+
+<g fill="none" stroke-linecap="round">
+<path d="M192 300H438M562 300H738" stroke="#f0c76b" stroke-width="7"/>
+<path d="M270 300C310 300 310 170 362 170" stroke="#8c8c8c" stroke-width="5"/>
+<path d="M862 300C900 300 895 215 938 215M862 300C900 300 895 385 938 385" stroke="#b9b9b9" stroke-width="4" stroke-dasharray="3 11"/>
+</g>
+<circle cx="270" cy="300" r="10" fill="#f0c76b"/>
+<path d="M368 157L394 183M394 157L368 183" stroke="#e58a7b" stroke-width="6" stroke-linecap="round"/>
+<g fill="#1c1c1c" stroke="#b9b9b9" stroke-width="3.5"><circle cx="950" cy="215" r="11"/><circle cx="950" cy="385" r="11"/></g>
+
+<use href="#onion" x="130" y="300"/><circle cx="130" cy="323" r="17" fill="#735c50" stroke="#b9615c" stroke-width="2.5"/>
+<use href="#onion" x="500" y="300"/><circle cx="500" cy="323" r="17" fill="#8a5a3c" stroke="#e08a4f" stroke-width="2.5"/>
+<use href="#onion" x="800" y="300"/><circle cx="800" cy="323" r="17" fill="#a8652a" stroke="#ffb35c" stroke-width="2.5"/>
+
+<g font-size="21">
+<text x="381" y="134" fill="#e58a7b">A premise broke</text>
+<text x="130" y="398">You, before</text><text x="500" y="398">You, a while ago</text><text x="800" y="398" font-weight="bold">You, now</text>
+<text x="905" y="150" fill="#cfcfcf">Not tried</text><text x="905" y="178" fill="#cfcfcf">yet</text>
+</g>
+<path d="M68 474H932" stroke="#f2f2f2" stroke-width="3" marker-end="url(#tip)"/>
+<text x="500" y="456" font-size="19" fill="#cfcfcf">Time</text>
+<text x="500" y="520" font-size="21">The onion is a cross-section at one moment. Each broken premise changes the world model at its core</text>
+</g>
+</svg>

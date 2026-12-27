@@ -56,6 +56,12 @@ Problem → Premises → Candidates (adopted or rejected, with reasons) → Resu
 
 You are free to rewrite the constitution, too. Six months from now, JibunDev should be your own partner, running on the way you think.
 
+> **The LifeLog is the path you have taken.** What you considered, what you chose and what you gave up stay on record as a tree. Giving something up is not a failure. You found out that one of the things you believed was wrong. Each time you do, your world model changes.
+
+![LifeLog diagram. Time runs from left to right, with one onion at each of three moments. The path joining the onions is the LifeLog. A branch whose premise broke is a dead end, and the path goes on another way from the fork. Beyond the present you are options not tried yet](../docs/life_log.en.svg)
+
+The onion in the diagram is the four layers of JibunDev, with the world model at the core (from the inside: world model, LLint, Ghost, PLATON).
+
 ---
 
 **In the constitution**: Seven (don't make too many rules), Eight (keep a record of your exploration)

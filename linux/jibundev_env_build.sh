@@ -210,6 +210,9 @@ else log "8/9 start check: not added. JibunDev works without it"; fi
 R="$(in_home "$REPO_DIR")"
 if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$R/linux/jibundev_version_tell.sh\" \"$R\""; then log "8/9 version: ok"
 else log "8/9 version: not added. JibunDev works without it"; fi
+#    LifeLog(本人の探索の木)の今の状態と書き足し方を、Claude に知らせる。記録は利用者のもので、~/_life_log/ に置く
+if run "$REPO_DIR/linux/claude_start_hook_add.sh" "$SETTINGS" "\"$R/bin/life_log_tell.sh\" \"\$HOME/_life_log/life_log.jsonl\""; then log "8/9 life log: ok"
+else log "8/9 life log: not added. JibunDev works without it"; fi
 
 # 9. 会話を詰め直す直前と閉じるときに、対話ログの原本を ~/_dialogue_log/ に保存する
 S="\"$(in_home "$REPO_DIR")/bin/claude_session_save_hook.sh\""

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LifeLogExplorer</title>
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#22302b;--dim:#6b756f;--line:#dcd9ce;--main:#1f5a48;--red:#a63a2b}
+@media(prefers-color-scheme:dark){:root{--bg:#161b19;--card:#212826;--ink:#e8ebe6;--dim:#9aa59f;--line:#36403c;--main:#7cc3a9;--red:#e58a7b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 18px 80px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--dim);font-size:14px;margin:2px 0 20px}
+</style>
+</head>
+<body>
+<main>
+<h1>LifeLog</h1>
+<p class="sub">● 通った道　✓ 終えた　○ まだ試していない　✕ やめた　？ 判断待ち<br>枝を押すと、これまでのことと、できることが出ます</p>
+<div id="log"></div>
+</main>
+<script src="/life_log_view.js"></script>
+<script>
+"use strict";
+async function ask(path, body) {
+  let r;
+  try { r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {}); }
+  catch { throw new Error("LifeLogExplorer が止まっています。端末で life_log_explorer.sh を、もう一度実行してください"); }
+  const a = await r.json();
+  if (!r.ok) throw new Error(a.error);
+  return a;
+}
+const view = life_log_view(document.getElementById("log"), {read: () => ask("/api/log"), write: events => ask("/api/log", {events})});
+view.refresh(); setInterval(view.refresh, 5000);
+</script>
+</body>
+</html>
