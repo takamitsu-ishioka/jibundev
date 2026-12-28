@@ -120,6 +120,8 @@ def mark(x):
         return "？"
     if x["status"] == "abandoned":
         return "✕"
+    if x["status"] == "open" and x["title"].startswith("観測"):      # 見えたこと。試すかどうかを決めるものではない
+        return "・"
     if x["status"] == "open" and not x["children"]:
         return "○"
     return "✓" if x["status"] == "done" else "●"

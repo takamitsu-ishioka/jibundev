@@ -8,7 +8,7 @@ from life_log_core import WORDS, BadLog, load, mark, outline, unsigned  # noqa: 
 
 
 def tree(nodes):
-    print("● 通った道  ✓ 終えた  ○ 未探索  ✕ 棄却  ⚡ 前提破壊（＝ここから戻った）  ？ 遷移の提案（ヒトの判断待ち）\n")
+    print("● 通った道  ✓ 終えた  ○ 未探索  ✕ 棄却  ・ 観測したこと  ⚡ 前提破壊（＝ここから戻った）  ？ 遷移の提案（ヒトの判断待ち）\n")
 
     def walk(i, lead, branch, below):
         x = nodes[i]
@@ -42,7 +42,7 @@ def leaves(nodes):
     ends = [(i, x) for i, x in nodes.items() if not x["children"] or x["status"] == "abandoned" or x["proposed"]]
     ends = [(i, x) for i, x in ends if not x["cut"]]
     for title, want in (("？ 遷移の提案（ヒトの判断待ち）", lambda x: x["proposed"]),
-                        ("○ 未探索（まだ行ける）", lambda x: x["status"] == "open" and not x["proposed"]),
+                        ("○ 未探索（まだ行ける）", lambda x: x["status"] == "open" and not x["proposed"] and mark(x) != "・"),
                         ("● 通ったが、次の候補がまだ書かれていない", lambda x: x["status"] in ("chosen", "done") and not x["proposed"]),
                         ("✕ 棄却", lambda x: x["status"] == "abandoned")):
         found = [(i, x) for i, x in ends if want(x)]

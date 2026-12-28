@@ -33,20 +33,28 @@ function life_log_view(box, server) {
   const button = (name, act, main) => { const b = el("button", main ? "ll-go" : "", name); b.type = "button"; b.onclick = act; return b; };
   const row = (...list) => { const r = el("div", "ll-row"); r.append(...list); return r; };
   const minute = ts => (ts || "").slice(0, 16).replace("T", " ");
-  const SIGNS = {"●": "通った道", "✓": "終えた", "○": "まだ試していない", "✕": "やめた", "？": "判断待ち"};
+  const SIGNS = {"●": "通った道", "✓": "終えた", "○": "まだ試していない", "✕": "やめた", "・": "見えたこと", "？": "判断待ち"};
   let nodes = [], by_id = {}, open = null, later = new Set(), folded = new Set(), message = "", bad = false, start = null, sending = false, changed = new Set(), done_here = [];
   const STORE = "life_log_done";                           // この画面で書いた出来事の番号。再読み込みしても取り消せるように、タブが覚える
   try { done_here = JSON.parse(sessionStorage.getItem(STORE)) || []; } catch (e) {}
   const keep_done = () => { try { sessionStorage.setItem(STORE, JSON.stringify(done_here)); } catch (e) {} };
+  // 枝の開け閉めは、このブラウザーに残す。画面を閉じても、PC を再起動しても、前の形で開く
+  const FOLDS = "life_log_folded", keep_folds = () => { try { localStorage.setItem(FOLDS, JSON.stringify([...folded])); } catch (e) {} };
+  const kept_folds = () => { try { const a = JSON.parse(localStorage.getItem(FOLDS)); return Array.isArray(a) ? a : null; } catch (e) { return null; } };
   const top = el("div", "ll-box"), tree = el("div", "ll-tree"); box.replaceChildren(top, tree);
 
   const path = n => { const names = []; for (let p = by_id[n.parent]; p; p = by_id[p.parent]) names.unshift(p.title); return names.join(" › "); };
   const face = n => JSON.stringify([n.title, n.mark, n.status, n.history, n.premises, n.proposed]);
   function take(list) {
+    for (const n of list) if (n.status === "open" && !n.proposed && n.title.startsWith("観測")) n.mark = "・";   // 試すかどうかを決めるものではない
     if (nodes.length) {                                    // 前と違う枝に印を付け、閉じてあれば開く
       changed = new Set(list.filter(n => !by_id[n.id] || face(n) !== face(by_id[n.id])).map(n => n.id));
       const now = Object.fromEntries(list.map(n => [n.id, n]));
       for (const id of changed) for (let p = now[now[id].parent]; p; p = now[p.parent]) folded.delete(p.id);
+    } else if (kept_folds()) { folded = new Set(kept_folds());
+    } else if (list.length > 40) {                          // 大きな木は、はじめは大きな枝だけを見せる
+      const at = Object.fromEntries(list.map(n => [n.id, n])), deep = n => (at[n.parent] ? 1 + deep(at[n.parent]) : 0);
+      for (const n of list) if (n.children.length && deep(n) >= 2) folded.add(n.id);
     }
     nodes = list; by_id = Object.fromEntries(list.map(n => [n.id, n]));
   }
@@ -133,9 +141,9 @@ function life_log_view(box, server) {
       const name = button(n.mark + " " + n.title, () => { if (start) { start = {...start, parent: n.id}; draw(); return; } open = open === n.id ? null : n.id; draw(); });
       name.title = SIGNS[n.mark]; if (n.cut || n.status === "abandoned") name.className = "ll-off";
       name.setAttribute("aria-expanded", String(open === n.id));
-      const fold = kids ? button(shut ? "▸" : "▾", () => { shut ? folded.delete(n.id) : folded.add(n.id); draw(); }) : el("span", "ll-gap");
+      const fold = kids ? button(shut ? "▸" : "▾", () => { shut ? folded.delete(n.id) : folded.add(n.id); keep_folds(); draw(); }) : el("span", "ll-gap");
       if (kids) { fold.className = "ll-fold"; fold.setAttribute("aria-label", (shut ? "開く: " : "閉じる: ") + n.title); }
-      line.append(fold, name); li.append(line);
+      line.append(fold, name); li.append(line); if (kids && shut) { const all = m => m.children.reduce((t, c) => t + 1 + all(by_id[c]), 0); line.append(el("span", "ll-tag", `ほか ${all(n)} 件`)); }
       if (changed.has(n.id)) { name.className += " ll-new"; line.append(el("span", "ll-tag", "いま変わりました")); }
       if (open === n.id && !start) li.append(sheet(n));
       if (kids && !shut) li.append(branch(n.children));
