@@ -35,6 +35,22 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/sobayonin/blob/main/README.en.md">See it and try it on GitHub →</a></p>
 </div>
 
+<div class="item">
+<h2 id="life-recorder">Life Recorder</h2>
+<p class="catch">Where you went today, and what you did there. Your phone remembers.</p>
+<span class="state">In use by the author. Not distributed yet</span>
+<img src="assets/showcase/life_recorder.png" alt="The Life Recorder screens. The same day is shown as a map on the left and as a subway-style diagram on the right">
+<p class="small">The author's own record of December 27, 2026: a map on the left, a subway-style diagram on the right. One button switches between them. The app is in Japanese for now.</p>
+<ul>
+<li><b>Nothing to do:</b> It records your position every minute by itself. You can stop it at any time.</li>
+<li><b>Your day becomes a subway map:</b> The places you stopped at become stations, in order.</li>
+<li><b>Leave a few words:</b> Touch a place and write what you did there.</li>
+<li><b>The record is yours:</b> It is delivered only to your PC at home. The server in between cannot read it.</li>
+</ul>
+<p>It began one evening in a car, when the author asked the AI, "Do you know where I am?" By the end of dinner, it looked like this.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n90d26217ceee">Read the story of that day (note, in Japanese) →</a></p>
+</div>
+
 ## If you think, "I want something like this"
 
 Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will help you. Estimates are free.
