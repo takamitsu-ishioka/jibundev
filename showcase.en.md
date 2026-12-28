@@ -38,7 +38,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <div class="item">
 <h2 id="life-recorder">Life Recorder</h2>
 <p class="catch">Where you went today, and what you did there. Your phone remembers.</p>
-<span class="state">In use by the author. Not distributed yet</span>
+<span class="state">In use by the author. Free to download</span>
 <img src="assets/showcase/life_recorder.png" alt="The Life Recorder screens. The same day is shown as a map on the left and as a subway-style diagram on the right">
 <p class="small">The author's own record of December 27, 2026: a map on the left, a subway-style diagram on the right. One button switches between them. The app is in Japanese for now.</p>
 <ul>
@@ -48,6 +48,8 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <li><b>The record is yours:</b> It is delivered only to your PC at home. The server in between cannot read it.</li>
 </ul>
 <p>It began one evening in a car, when the author asked the AI, "Do you know where I am?" By the end of dinner, it looked like this.</p>
+<p><b>Good to know:</b> It runs on phones with Android 13 or later. To send the record home, you need a PC and a server of your own. Without them, it works on the phone alone.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/life-recorder">See it and try it on GitHub (in Japanese) →</a></p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n90d26217ceee">Read the story of that day (note, in Japanese) →</a></p>
 </div>
 

@@ -38,7 +38,7 @@ title: ショーケース
 <div class="item">
 <h2 id="ライフレコーダー">ライフレコーダー</h2>
 <p class="catch">今日どこへ行き、何をしたか。スマホが覚えています。</p>
-<span class="state">作者が使用中・まだ配っていません</span>
+<span class="state">作者が使用中・無料で配っています</span>
 <img src="assets/showcase/life_recorder.png" alt="ライフレコーダーの画面。左は地図、右は地下鉄の路線図のような絵で、同じ一日の道のりを示している">
 <p class="small">作者の 2026 年 12 月 27 日の記録です。左が地図、右が路線図。ボタン 1 つで切り替わります。</p>
 <ul>
@@ -48,6 +48,8 @@ title: ショーケース
 <li><b>記録は自分のもの:</b> 記録の届け先は、自宅の PC だけです。途中のサーバーには、中身が読めません。</li>
 </ul>
 <p>夕方、車の中で「私の現在位置わかりますか？」と AI に聞いたのが始まりです。夕飯を食べ終わる頃には、この画面になっていました。</p>
+<p><b>知っておいてほしいこと:</b> Android 13 以降のスマホで動きます。自宅の PC に送るには、自分の PC とサーバーの用意が要ります。無くても、スマホの中だけで使えます。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/life-recorder">GitHub で見る・使ってみる →</a></p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n90d26217ceee">生まれた日の話を読む（note）→</a></p>
 </div>
 
