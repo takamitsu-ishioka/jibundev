@@ -53,6 +53,22 @@ title: ショーケース
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n90d26217ceee">生まれた日の話を読む（note）→</a></p>
 </div>
 
+<div class="item">
+<h2 id="自分ネット">JibunNet（自分ネット）</h2>
+<p class="catch">PC とスマホと AI の間で、もう「運び屋」をしない。</p>
+<span class="state">考え方を無料で公開中・道具は、あなたに合わせて AI が作ります</span>
+<ul>
+<li><b>完成品は配りません:</b> 持っている機械も使い方も、人によって違うからです。</li>
+<li><b>困りごとから始める:</b> 「あの PC の画面を写すのが面倒」と話すと、AI があなたの持ち物に合う道を考えて作ります。</li>
+<li><b>道は細く:</b> できることを絞り、使うときだけ開けます。</li>
+<li><b>つないだら、守るものを減らす:</b> 忘れていた鍵やパスワードを見つけて、一緒に片付けます。</li>
+</ul>
+<p>作者の家では、古い Windows 7 の PC をつなぎました。思いついてから、最初のファイルが届くまで約 1 時間です。</p>
+<p><b>知っておいてほしいこと:</b> 作者が確かめたのは、自分の家の組み合わせだけです。ほかの組み合わせでは、AI と試しながら作ることになります。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="docs/jibunnet.html">考え方を読む →</a></p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://zenn.dev/kisaburo_y/articles/jibunnet-first-road">つないだ朝の会話を読む（Zenn）→</a></p>
+</div>
+
 ## こういうのが欲しい、と思ったら
 
 どうしたいかを教えてください。自分で作れる気がしなくても、大丈夫です。作者がお手伝いします。見積もりは無料です。

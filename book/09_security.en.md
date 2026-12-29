@@ -34,6 +34,14 @@ Number 1 is the one that works best. If you don't hold the key at all, it doesn'
 
 And here is one more lesson. **Before you tidy something up, check what its original form was protecting.** The original location was a place where the contents could not be seen from the web. Without saying a word, you had removed that "fence with no explanation attached."
 
+## A Real Example: Once I Connected Them, I Saw What I Needed to Protect
+
+The author wanted to stop carrying files by hand between an old Windows 7 PC and the AI, so the author built an entry point for passing them back and forth. But once it was connected, files containing forgotten keys and passwords turned out to be sitting right next to it.
+
+So the author did more than make the entry point sturdier, and deleted the things no longer in use. Even an old PC with weak defenses has nothing to steal if it holds no secrets.
+
+I've summarized how I think about connecting your own PC, smartphone, and AI in [JibunNet (My Own Net)](../docs/jibunnet.en.md).
+
 ## Protect what needs protecting. Don't protect what doesn't need it.
 
 The "approximation of sets" we saw in the prologue is also a mistake made by those who protect. Because they can't tell the harmful thing (A) apart, they ban the similar thing (B) wholesale. As a result, they end up protecting even what never needed protecting, and the effort that requires is made up for by the labor of the people who use the system.
@@ -52,7 +60,7 @@ I decided how to distribute JibunDev itself based on this same idea. I considere
 ---
 
 **In the Constitution**: Article 6 (Own nothing you need to protect)
-**Precedents**: [003 The Key Stolen in 2 Minutes](../precedents/003_leaked_key.en.md)
+**Precedents**: [003 The Key Stolen in 2 Minutes](../precedents/003_leaked_key.en.md), [007 Notice Mistakes Right Away](../precedents/007_notice_mistakes.en.md)
 
 ## Further reading (the author's articles on note, in Japanese)
 

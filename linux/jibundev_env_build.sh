@@ -13,6 +13,7 @@
 #   7. LLint・Ghost・PLATON を、このリポジトリの隣に入れる
 #      LLint = 憲法を眺める・認める・選ぶ画面（WorldModelExplorer）。Ghost = 自分の分身への質問（bin/jibundev_ghost_ask.sh）。
 #      PLATON = 対話を動くページにする Claude Code のスキル。どれも、LAN への公開や常駐はしない
+#      あわせて、このリポジトリの skills/ にあるスキル（JibunNet = 自分の PC・スマホ・AI のつなぎ方の考え方）もつなぐ
 #   8. 会話を始めるときに憲法を確かめる部品を、Claude Code の設定に足す
 #      7 と 8 は、できなくても構築を止めない（無くても JibunDev は使える）
 # 既存のファイルは消さない。~/.claude/CLAUDE.md に利用者が書いた行も残す。
@@ -49,6 +50,7 @@ MINE="$REPO_DIR/constitution/_mine"
 IMPORT_LINE="@$CONSTITUTION"
 HOMES_DIR="$(dirname "$REPO_DIR")"
 PLATON_SKILL="$HOME/.claude/skills/platon"
+JIBUNNET_SKILL="$HOME/.claude/skills/jibunnet"
 SETTINGS="$HOME/.claude/settings.json"
 SEND_OK="$HOME/.claude/jibundev_send_ok.md"
 SEND_OK_LINE="@$SEND_OK"
@@ -70,6 +72,7 @@ MARK_END="# <<< jibundev <<<"
   echo "$BASENAME: work dir:     $WORK_DIR"
   echo "$BASENAME: parts:        $HOMES_DIR/{llint,ghost,platon} (from github.com/takamitsu-ishioka)"
   echo "$BASENAME: PLATON skill: $PLATON_SKILL (link)"
+  echo "$BASENAME: JibunNet skill: $JIBUNNET_SKILL (link)"
   echo "$BASENAME: start check:  $SETTINGS (adds one SessionStart hook)"
   echo "$BASENAME: dialogue log: $SETTINGS (adds PreCompact and SessionEnd hooks; saves to ~/_dialogue_log/)"
   $DRY_RUN && echo "$BASENAME: (dry-run: nothing will be changed)"
@@ -200,6 +203,9 @@ if [ -L "$PLATON_SKILL" ] || [ -e "$PLATON_SKILL" ]; then log "7/9 PLATON skill:
 elif [ -f "$HOMES_DIR/platon/SKILL.md" ] || $DRY_RUN; then
   run mkdir -p "$(dirname "$PLATON_SKILL")"; run ln -s "$HOMES_DIR/platon" "$PLATON_SKILL"; log "7/9 PLATON skill: linked"
 fi
+# JibunNet は、このリポジトリの中のスキル。同じ名前のものがあれば触らない
+if [ -L "$JIBUNNET_SKILL" ] || [ -e "$JIBUNNET_SKILL" ]; then log "7/9 JibunNet skill: ok (kept as is)"
+else run mkdir -p "$(dirname "$JIBUNNET_SKILL")"; run ln -s "$REPO_DIR/skills/jibunnet" "$JIBUNNET_SKILL"; log "7/9 JibunNet skill: linked"; fi
 
 # 8. 会話を始めるときに憲法を確かめる。<repo> が $HOME の下なら $HOME で書く（利用者の名前を設定に書かないため）
 in_home() { case "$1" in "$HOME"/*) printf '$HOME/%s' "${1#"$HOME"/}" ;; *) printf '%s' "$1" ;; esac; }

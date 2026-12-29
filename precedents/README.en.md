@@ -12,3 +12,4 @@ These are records of applying the constitution to specific problems. They preser
 | [004_cut_the_means.md](004_cut_the_means.en.md) | Cut away the means, and the core of the product becomes visible. |
 | [005_procedure_vs_judgment.md](005_procedure_vs_judgment.en.md) | Procedures are deterministic (programs); judgment is non-deterministic (AI) |
 | [006_ask_the_ghost.md](006_ask_the_ghost.en.md) | Don't ask the person; ask the agent |
+| [007_notice_mistakes.md](007_notice_mistakes.en.md) | You can't eliminate mistakes before you act. Make sure you notice them right after. Before believing "there was nothing," test with something that is bound to be found. |

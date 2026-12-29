@@ -10,3 +10,4 @@
 | [004_cut_the_means.md](004_cut_the_means.md) | 手段を削れば、商品の本体が見える |
 | [005_procedure_vs_judgment.md](005_procedure_vs_judgment.md) | 手順は決定論（プログラム）、判断は非決定論（AI） |
 | [006_ask_the_ghost.md](006_ask_the_ghost.md) | 本人に聞くな、エージェントに聞け |
+| [007_notice_mistakes.md](007_notice_mistakes.md) | やる前にミスは消せない。やった後、すぐ気づけるようにせよ。「無かった」を信じる前に、必ず見つかる物で試せ |

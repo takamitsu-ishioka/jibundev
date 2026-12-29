@@ -53,6 +53,22 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n90d26217ceee">Read the story of that day (note, in Japanese) →</a></p>
 </div>
 
+<div class="item">
+<h2 id="jibunnet">JibunNet (My Own Net)</h2>
+<p class="catch">Stop being the "courier" between your PC, your phone, and AI.</p>
+<span class="state">The idea is available for free · AI builds the tools to fit you</span>
+<ul>
+<li><b>No finished product is handed out:</b> Because the devices people own and the ways they use them differ from person to person.</li>
+<li><b>Start with what bothers you:</b> Say "Copying what's on that PC's screen is a hassle," and AI will think up a path that suits what you have and build it.</li>
+<li><b>Keep the path narrow:</b> Limit what it can do, and open it only when you use it.</li>
+<li><b>Once connected, reduce what you have to protect:</b> Find forgotten keys and passwords and clean them up together.</li>
+</ul>
+<p>At the author's home, an old Windows 7 PC was connected. It took about 1 hour from the initial idea until the first file arrived.</p>
+<p><b>What you should know:</b> The author has only verified the combination in their own home. With other combinations, you will be building it by trial and error with AI.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="docs/jibunnet.en.html">Read the idea →</a></p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://zenn.dev/kisaburo_y/articles/jibunnet-first-road">Read the conversation from the morning it was connected (Zenn, in Japanese) →</a></p>
+</div>
+
 ## If you think, "I want something like this"
 
 Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will help you. Estimates are free.
