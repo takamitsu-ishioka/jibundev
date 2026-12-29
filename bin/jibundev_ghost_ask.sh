@@ -3,6 +3,7 @@
 # 質問は stdin、答えは stdout。LLint が答えを憲法と照らし、食い違いがあれば stderr に「[llint] 」で始まる行を出す。
 # 聞く前に毎回、今の憲法（利用者の憲法 _mine/ があればそちら）の写しを LLint に発行させる。写しは ~/.ghost_constitution に置く。
 #   認めていない行があれば、写しは発行されず、答えない。先に constitution_review.sh で認める。
+# あなたが Ghost に教えた答え（~/_taught/taught.jsonl、あれば）も、写しの横に taught.md として置いて読ませる。憲法と食い違えば憲法を採る。
 # <target_dir> の中身は AI の会社（Anthropic）に送られる。Claude の利用枠も使う（質問 1 回につき、答えるモデルと、照らすモデル 2 つ）。
 # 会話は 1 本で、前の質問を憶えている（~/.ghost_ask）。ほかの人や、ほかの PC からは使えない。LAN には何も公開しない。
 set -euo pipefail
@@ -28,5 +29,10 @@ if ! "$LL/llint_cache_issue.sh" "$D/CLAUDE.md" "$D/constitution.wm.jsonl" "$W/ac
   echo "$BASENAME: your constitution is not accepted line by line; no answer is given. Next: $C/constitution_check.sh $C text" >&2
   exit 1
 fi
+TAUGHT="$HOME/_taught/taught.jsonl"; PRINT="$HOMES/ghost/bin/ghost_taught_print.sh"
+if [ -f "$TAUGHT" ] && [ -x "$PRINT" ]; then
+  "$PRINT" < "$TAUGHT" > "$W/taught.md"
+  cmp -s "$W/taught.md" "$COPY/taught.md" || cp "$W/taught.md" "$COPY/taught.md"  # 変わったときだけ書く（Ghost は更新の時刻を見る）
+else rm -f "$COPY/taught.md"; fi
 rc=0; "$GHOST" "$(id -un)" "$(cd "$1" && pwd)" "$2" "$COPY" || rc=$?
 exit "$rc"
