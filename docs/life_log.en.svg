@@ -27,6 +27,7 @@
 <use href="#onion" x="800" y="300"/><circle cx="800" cy="323" r="17" fill="#a8652a" stroke="#ffb35c" stroke-width="2.5"/>
 
 <g font-size="21">
+<text x="315" y="342" font-size="19" fill="#f0c76b">Back here, then another way</text>
 <text x="381" y="134" fill="#e58a7b">A premise broke</text>
 <text x="130" y="398">You, before</text><text x="500" y="398">You, a while ago</text><text x="800" y="398" font-weight="bold">You, now</text>
 <text x="905" y="150" fill="#cfcfcf">Not tried</text><text x="905" y="178" fill="#cfcfcf">yet</text>

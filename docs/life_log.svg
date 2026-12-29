@@ -27,6 +27,7 @@
 <use href="#onion" x="800" y="300"/><circle cx="800" cy="323" r="17" fill="#a8652a" stroke="#ffb35c" stroke-width="2.5"/>
 
 <g font-size="21">
+<text x="315" y="342" font-size="19" fill="#f0c76b">ここへ戻って、別の道へ</text>
 <text x="381" y="134" fill="#e58a7b">前提が壊れた</text>
 <text x="130" y="398">前の自分</text><text x="500" y="398">少し前の自分</text><text x="800" y="398" font-weight="bold">今の自分</text>
 <text x="905" y="150" fill="#cfcfcf">まだ試して</text><text x="905" y="178" fill="#cfcfcf">いない候補</text>
