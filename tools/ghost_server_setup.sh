@@ -4,6 +4,8 @@
 #   ghost/ platon/ llint/   GitHub の公開リポジトリの clone（毎回 pull する）
 #   constitution/           LLint が発行した憲法の写し（この PC の <constitution_copy_dir> から送る。llint_bin は llint/bin を指す）
 #   material/               資料（tools/ghost_material_build.sh でこの PC で作って送る。毎回作り直す）
+#   material_first/         そのうち、Ghost に初めから渡す入口の文書だけ（紹介・始め方・作ったひと・docs/）。残りは棚にある
+#   shelf.jsonl             公開の棚: 作者の公開済みの記事と文書（<shelf_file>）。Ghost が自分で探して読む
 #   conversations/          問答の記録（サーバーにだけある。不変の一次情報）
 #   bin/ntfy/               作者への知らせ（ntfy_notification_send.sh を送る。.env はヒトが書く）
 # https は Caddy が受け、127.0.0.1:<api_port> の入口（PLATON の platon_web_serve.sh）へ渡す。入口は systemd で動かす。
@@ -16,24 +18,25 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 usage() {
   {
     echo "$BASENAME: $1"
-    echo "usage: $BASENAME <ssh_target> <ssh_key> <domain> <api_port> <constitution_copy_dir> <note_articles_dir> <ntfy_dir>"
-    echo "example: $BASENAME ubuntu@54.95.230.57 ~/.ssh/id_ed25519_jibundev_ghost jibundev.ghost.starship.jp 8787 ~/.ghost_constitution ~/note-article-manager/articles ~/bin/ntfy"
+    echo "usage: $BASENAME <ssh_target> <ssh_key> <domain> <api_port> <constitution_copy_dir> <note_articles_dir> <ntfy_dir> <shelf_file>"
+    echo "example: $BASENAME jibundev-ghost ~/.ssh/id_ed25519_jibundev_ghost jibundev.ghost.starship.jp 8787 ~/.ghost_constitution ~/note-article-manager/articles ~/bin/ntfy ~/projects/ask-author/_shelf.jsonl"
     echo
     awk 'NR>1 && /^#/{sub(/^# ?/,""); print; next} NR>1{exit}' "$0"
   } >&2
 }
 
-if [ "$#" -ne 7 ]; then
+if [ "$#" -ne 8 ]; then
   usage "Wrong number of arguments"
   exit 1
 fi
-target="$1"; key="$2"; domain="$3"; api_port="$4"; copy_dir="$5"; notes_dir="$6"; ntfy_dir="$7"
+target="$1"; key="$2"; domain="$3"; api_port="$4"; copy_dir="$5"; notes_dir="$6"; ntfy_dir="$7"; shelf="$8"
 [ -r "$key" ] || { usage "cannot read ssh key: $key"; exit 1; }
 [[ "$domain" =~ ^[a-z0-9.-]+$ ]] || { usage "bad domain: $domain"; exit 1; }
 [[ "$api_port" =~ ^[0-9]+$ ]] || { usage "bad port: $api_port"; exit 1; }
 [ -r "$copy_dir/llint_issue.json" ] || { usage "no LLint copy in: $copy_dir"; exit 1; }
 [ -d "$notes_dir" ] || { usage "not a directory: $notes_dir"; exit 1; }
 [ -x "$ntfy_dir/ntfy_notification_send.sh" ] || { usage "no ntfy_notification_send.sh in: $ntfy_dir"; exit 1; }
+[ -s "$shelf" ] || { usage "no shelf: $shelf"; exit 1; }
 
 {
   echo "== $BASENAME"
@@ -41,6 +44,7 @@ target="$1"; key="$2"; domain="$3"; api_port="$4"; copy_dir="$5"; notes_dir="$6"
   echo "   https       : https://$domain/ -> 127.0.0.1:$api_port"
   echo "   constitution: $copy_dir"
   echo "   material    : built now from $REPO_DIR and $notes_dir"
+  echo "   shelf       : $shelf ($(wc -l <"$shelf") documents)"
   echo "   page origin : https://jibundev.starship.jp (limits 10 per person, 30 in all, per day)"
 } >&2
 
@@ -68,7 +72,9 @@ E
 
 # 2. 資料・憲法の写し・知らせの道具を送る（受け口は ubuntu の書ける所、そこから ghost へ移す）
 "$REPO_DIR/tools/ghost_material_build.sh" "$notes_dir" "$W/material"
-mkdir -p "$W/constitution" "$W/ntfy"
+mkdir -p "$W/constitution" "$W/ntfy" "$W/material_first"
+cp -r "$W"/material/{index.md,start.md,author.md,docs} "$W/material_first/"
+cp "$shelf" "$W/shelf.jsonl"
 cp "$copy_dir"/CLAUDE.md "$copy_dir"/llint_issue.json "$copy_dir"/*.jsonl "$W/constitution/"
 cp "$ntfy_dir/ntfy_notification_send.sh" "$W/ntfy/"
 [ -f "$ntfy_dir/.env.template" ] && cp "$ntfy_dir/.env.template" "$W/ntfy/"
@@ -79,33 +85,39 @@ rsync -a --delete -e "ssh -i $key" "$W/" "$target:ghost_in/"
 set -euo pipefail
 G=/home/ghost
 sudo rsync -a --delete ~/ghost_in/material/ $G/material/
+sudo rsync -a --delete ~/ghost_in/material_first/ $G/material_first/
+sudo install -o ghost -g ghost -m 600 ~/ghost_in/shelf.jsonl $G/shelf.jsonl.new && sudo mv $G/shelf.jsonl.new $G/shelf.jsonl
 sudo rsync -a --delete ~/ghost_in/constitution/ $G/constitution/
 sudo ln -sfn $G/llint/bin $G/constitution/llint_bin
 sudo rsync -a ~/ghost_in/ntfy/ $G/bin/ntfy/
-sudo chown -R ghost:ghost $G/material $G/constitution $G/bin
+sudo chown -R ghost:ghost $G/material $G/material_first $G/constitution $G/bin
 rm -rf ~/ghost_in
 
+# のろい接続を待ち続けない（小さなサーバーが、黙った接続で埋まるのを防ぐ）。
 # 要求ごとの記録（訪問者の IP が入る）は書かない。ページで「IP は保存しない」と約束しているため。証明書などの記録は残す
-printf '{\n\tlog default {\n\t\texclude http.log.error http.log.access\n\t}\n}\n\n%s {\n\treverse_proxy 127.0.0.1:%s\n}\n' "$DOMAIN" "$PORT" | sudo tee /etc/caddy/Caddyfile >/dev/null
+printf '{\n\tlog default {\n\t\texclude http.log.error http.log.access\n\t}\n\tservers {\n\t\ttimeouts {\n\t\t\tread_header 10s\n\t\t\tread_body 10s\n\t\t}\n\t}\n}\n\n%s {\n\trequest_body {\n\t\tmax_size 16KB\n\t}\n\treverse_proxy 127.0.0.1:%s\n}\n' "$DOMAIN" "$PORT" | sudo tee /etc/caddy/Caddyfile >/dev/null
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1 | tail -1 >&2
 sudo systemctl reload-or-restart caddy
 
 sudo tee /etc/systemd/system/ghost-entrance.service >/dev/null <<U
 [Unit]
-Description=JibunDev Ghost entrance (PLATON platon_web_serve -> Ghost ghost_public_answer)
+Description=JibunDev Ghost entrance (PLATON platon_web_serve -> Ghost ghost_shelf_answer)
 After=network-online.target
 ConditionPathExists=$G/ghost/.env
 
 [Service]
 User=ghost
 WorkingDirectory=$G
-ExecStart=$G/platon/scripts/platon_web_serve.sh $PORT https://jibundev.starship.jp 10 30 $G/bin/ntfy/ntfy_notification_send.sh $G/ghost/bin/ghost_public_answer.sh $G/constitution $G/material claude-sonnet-5-5 $G/conversations
+ExecStart=$G/platon/scripts/platon_web_serve.sh $PORT https://jibundev.starship.jp 10 30 $G/bin/ntfy/ntfy_notification_send.sh $G/ghost/bin/ghost_shelf_answer.sh $G/constitution $G/material_first $G/shelf.jsonl claude-sonnet-5-5 $G/conversations
 Restart=on-failure
 RestartSec=10
 NoNewPrivileges=true
 ProtectSystem=strict
 ReadWritePaths=$G/conversations
 PrivateTmp=true
+TasksMax=100
+# メモリーが足りないときは、答えている 1 件だけが止まる。入口まで止めると、回数の数え直しになる
+OOMPolicy=continue
 
 [Install]
 WantedBy=multi-user.target

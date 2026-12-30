@@ -154,7 +154,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
   // 入口の断りは日本語で返る。英語の表示では、理由の印（error）から英語で出す
   var CONTACT_EN = "Experts: the [discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions). Others: the contact on the [author's page](https://jibundev.starship.jp/author.html).";
   var EN_ERR = {
-    closed: "Questions are paused for now. " + CONTACT_EN,
+    closed: "The money prepaid for the AI has run out, so I cannot answer now. The author has been told. I can answer again once it is topped up. " + CONTACT_EN,
     total: "Today's questions are used up. Please come back tomorrow, or ask the author. " + CONTACT_EN,
     per_ip: "You have used today's questions. Please come back tomorrow, or ask the author. " + CONTACT_EN,
     busy: "The Ghost is answering other questions. Wait a moment and send again.",
@@ -333,6 +333,7 @@ textarea{width:100%;min-height:4.5em;max-height:40vh;resize:vertical;font:inheri
     while ((m = re.exec(text))) {
       appendText(el, text.slice(last, m.index));
       var url = m[2] || m[3], label = m[1] || m[3];
+      try { url = new URL(url).href; } catch (e) { url = ""; } // "/../" で許した所の外へ出るのを防ぐ
       if (OK.test(url)) {
         var a = document.createElement("a"); a.href = url; a.textContent = label;
         a.target = "_blank"; a.rel = "noopener"; el.appendChild(a);
