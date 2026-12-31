@@ -98,7 +98,10 @@ rm -rf ~/ghost_in
 
 # のろい接続を待ち続けない（小さなサーバーが、黙った接続で埋まるのを防ぐ）。
 # 要求ごとの記録（訪問者の IP が入る）は書かない。ページで「IP は保存しない」と約束しているため。証明書などの記録は残す
-printf '{\n\tlog default {\n\t\texclude http.log.error http.log.access\n\t}\n\tservers {\n\t\ttimeouts {\n\t\t\tread_header 10s\n\t\t\tread_body 10s\n\t\t}\n\t}\n}\n\n%s {\n\trequest_body {\n\t\tmax_size 16KB\n\t}\n\treverse_proxy 127.0.0.1:%s\n}\n' "$DOMAIN" "$PORT" | sudo tee /etc/caddy/Caddyfile >/dev/null
+# Caddy は conf.d 方式。本体は全体の設定と site ファイルの読み込みだけ。各サービス（古い ghost と新しい ask front）が自分の site ファイルを置く。
+sudo mkdir -p /etc/caddy/sites
+printf '{\n\tlog default {\n\t\texclude http.log.error http.log.access\n\t}\n\tservers {\n\t\ttimeouts {\n\t\t\tread_header 10s\n\t\t\tread_body 10s\n\t\t}\n\t}\n}\n\nimport /etc/caddy/sites/*.caddy\n' | sudo tee /etc/caddy/Caddyfile >/dev/null
+printf '%s {\n\trequest_body {\n\t\tmax_size 16KB\n\t}\n\treverse_proxy 127.0.0.1:%s\n}\n' "$DOMAIN" "$PORT" | sudo tee /etc/caddy/sites/ghost.caddy >/dev/null
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1 | tail -1 >&2
 sudo systemctl reload-or-restart caddy
 

@@ -53,8 +53,9 @@ if [ "$first_run" -eq 0 ] && [ -n "$new_from" ]; then
   tell "Ghost サーバーに新しい所からのSSHログイン:${new_from}。心当たりが無ければ確認してください。"
 fi
 
-# 2) 想定外の listen ポート
-now_ports="$(ss -ltnH 2>/dev/null | awk '{print $4}' | sed 's/.*://' | sort -un | tr '\n' ' ' | sed 's/ *$//')"
+# 2) 想定外の公開 listen ポート。127.0.0.1/[::1] の loopback は無視する（Caddy の裏で動く入口はここで待つ。外からは届かない）。
+#    脅威は、外から届く公開ポート（0.0.0.0 等）が勝手に開くこと。loopback の裏口は、外から届かないので見張らない。
+now_ports="$(ss -ltnH 2>/dev/null | awk '$4 !~ /^127\./ && $4 !~ /^\[::1\]/ {print $4}' | sed 's/.*://' | sort -un | tr '\n' ' ' | sed 's/ *$//')"
 extra=""
 for p in $now_ports; do case " $KNOWN " in *" $p "*) ;; *) extra="$extra $p" ;; esac; done
 if [ "$first_run" -eq 0 ] && [ -n "$extra" ]; then
