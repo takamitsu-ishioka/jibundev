@@ -69,6 +69,24 @@ title: ショーケース
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://zenn.dev/kisaburo_y/articles/jibunnet-first-road">つないだ朝の会話を読む（Zenn）→</a></p>
 </div>
 
+<div class="item">
+<h2 id="ひこばえ">ひこばえ（JibunDevHikobae）</h2>
+<p class="catch">幹が倒れても、根から次が生える。</p>
+<p>Linux 作業環境まるごとバックアップです。PC が壊れても、新しい Linux で <code>make build</code>、<code>make run</code>。</p>
+<span class="state">作者が使用中・まっさらな Ubuntu で組み立てを確認（2027-01-01）</span>
+<ul>
+<li><b>完成品は配りません:</b> 守りたい物も、使い方も、人によって違うからです。「PC が壊れたら困る」と話すと、AI があなたに合う形で作ります。</li>
+<li><b>まるごと残す:</b> 書類も、道具も、設定も、AI との対話も、1 日 2 回、自動で送ります。送るのは、変わった分だけです。</li>
+<li><b>PC が乗っ取られても残る:</b> PC からは、足すことしかできません。サーバーが毎日とる写しには、PC の鍵では触れません。</li>
+<li><b>鍵は別に包む:</b> パスワードや鍵は、合言葉で暗号化してから送ります。</li>
+<li><b>戻すところまで試す:</b> 控えがあるだけでは、戻せるとは限りません。まっさらな Linux で、本当に組み立ててみます。初回は検査が全部通り、それでも一覧を丸ごと比べると、控え忘れが見つかりました。</li>
+</ul>
+<p>元日の朝 4 時、「公開しないけれど、控えは持っておきたい物」の話から始まりました。1 時間あまりで、専用のサーバーに控えを送れるようになりました。</p>
+<p><b>知っておいてほしいこと:</b> 小さなサーバーを 1 台借りる必要があります（有料）。メールや書類は、暗号化せずにそのサーバーへ置く作りです。作者が確かめたのは、自分の環境だけです。組み立て（<code>make build</code>）は部分ごとに確かめました。<code>make run</code> は、本当に PC が壊れたときに初めて使います。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/home-ide-developer/tree/main/bin/restore">GitHub で道具を見る →</a></p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n1d94a4428e33">その朝の対話を読む（note）→</a></p>
+</div>
+
 ## こういうのが欲しい、と思ったら
 
 どうしたいかを教えてください。自分で作れる気がしなくても、大丈夫です。作者がお手伝いします。見積もりは無料です。

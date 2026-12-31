@@ -69,6 +69,24 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://zenn.dev/kisaburo_y/articles/jibunnet-first-road">Read the conversation from the morning it was connected (Zenn, in Japanese) →</a></p>
 </div>
 
+<div class="item">
+<h2 id="hikobae">Hikobae (JibunDevHikobae)</h2>
+<p class="catch">Even if the trunk falls, new shoots grow from the roots.</p>
+<p>"Hikobae" is the Japanese word for the shoots that grow from a tree stump. A backup of your entire Linux work environment. Even if your PC breaks, on a new Linux machine it's <code>make build</code>, <code>make run</code>.</p>
+<span class="state">In use by the author; build verified on a clean Ubuntu (2027-01-01)</span>
+<ul>
+<li><b>No finished product is distributed:</b> What you want to protect, and how you use it, differ from person to person. Tell an AI "I'd be in trouble if my PC broke," and it will build one that suits you.</li>
+<li><b>Keep everything:</b> Documents, tools, settings, and conversations with AI are all sent automatically twice a day. Only what has changed is sent.</li>
+<li><b>Survives even if your PC is hijacked:</b> The PC can only add. The PC's key cannot touch the copies the server takes every day.</li>
+<li><b>Keys are wrapped separately:</b> Passwords and keys are encrypted with a passphrase before being sent.</li>
+<li><b>Test all the way through restoring:</b> Having a backup doesn't mean you can restore from it. We actually try rebuilding on a clean Linux. The first time, all the checks passed, yet comparing the full file lists revealed things that had been left out of the backup.</li>
+</ul>
+<p>It started at 4 a.m. on New Year's Day, with a conversation about "things I don't want to publish, but want to keep a copy of." In a little over an hour, backups could be sent to a dedicated server.</p>
+<p><b>What you should know:</b> You need to rent one small server (paid). By design, emails and documents are stored on that server without encryption. The author has only verified it in their own environment. The build (<code>make build</code>) was verified part by part. <code>make run</code> will be used for the first time when a PC actually breaks.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/home-ide-developer/tree/main/bin/restore">See the tools on GitHub (in Japanese and English) →</a></p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n1d94a4428e33">Read that morning's conversation (note, in Japanese) →</a></p>
+</div>
+
 ## If you think, "I want something like this"
 
 Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will help you. Estimates are free.
