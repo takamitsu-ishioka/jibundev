@@ -78,6 +78,8 @@ cp "$shelf" "$W/shelf.jsonl"
 cp "$copy_dir"/CLAUDE.md "$copy_dir"/llint_issue.json "$copy_dir"/*.jsonl "$W/constitution/"
 cp "$ntfy_dir/ntfy_notification_send.sh" "$W/ntfy/"
 [ -f "$ntfy_dir/.env.template" ] && cp "$ntfy_dir/.env.template" "$W/ntfy/"
+mkdir -p "$W/sbin"
+cp "$REPO_DIR/tools/ghost_attack_watch.sh" "$W/sbin/"
 rsync -a --delete -e "ssh -i $key" "$W/" "$target:ghost_in/"
 
 # 3. 置き換え、Caddy と systemd を設定して、起動できるなら起動する
@@ -91,6 +93,7 @@ sudo rsync -a --delete ~/ghost_in/constitution/ $G/constitution/
 sudo ln -sfn $G/llint/bin $G/constitution/llint_bin
 sudo rsync -a ~/ghost_in/ntfy/ $G/bin/ntfy/
 sudo chown -R ghost:ghost $G/material $G/material_first $G/constitution $G/bin
+sudo install -o root -g root -m 0755 ~/ghost_in/sbin/ghost_attack_watch.sh /usr/local/sbin/ghost_attack_watch.sh
 rm -rf ~/ghost_in
 
 # のろい接続を待ち続けない（小さなサーバーが、黙った接続で埋まるのを防ぐ）。
@@ -131,6 +134,31 @@ else
   echo "entrance: not started (no $G/ghost/.env yet)" >&2
 fi
 sudo -u ghost $G/constitution/llint_bin/llint_cache_check.sh $G/constitution >&2 || echo "LLINT CHECK FAILED" >&2
+
+# 侵入の見張り（自作、fail2ban は使わない）。冪等: 無ければ入れ、状態が無ければ基準を作る（過去 IP を学習、知らせない）
+WATCH_ARGS="/var/lib/ghost_attack_watch $G/bin/ntfy/ntfy_notification_send.sh $G/ghost/.env \"22 53 80 443 2019 $PORT\""
+sudo tee /etc/systemd/system/ghost-attack-watch.service >/dev/null <<U
+[Unit]
+Description=Ghost server intrusion watch (self-made)
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ghost_attack_watch.sh $WATCH_ARGS
+U
+sudo tee /etc/systemd/system/ghost-attack-watch.timer >/dev/null <<U
+[Unit]
+Description=Run the Ghost intrusion watch every minute
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=60s
+AccuracySec=10s
+[Install]
+WantedBy=timers.target
+U
+sudo mkdir -p /var/lib/ghost_attack_watch
+sudo test -e /var/lib/ghost_attack_watch/.started || sudo bash -c "/usr/local/sbin/ghost_attack_watch.sh $WATCH_ARGS" || true
+sudo systemctl daemon-reload
+sudo systemctl enable -q --now ghost-attack-watch.timer
+echo "attack-watch: on" >&2
 E
 
 echo "$BASENAME: OK." >&2
