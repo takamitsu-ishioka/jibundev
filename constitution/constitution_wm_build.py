@@ -29,7 +29,7 @@ if errors:
     sys.exit("constitution_wm_build: " + "; ".join(errors))
 
 out = [{"kind": "meta", "name": sys.argv[1], "proposed_by": "AI (Claude Code)", "signed_by": signer,
-        "note": ("憲法 CLAUDE.md の書き直し。" + (f"{signer} が 1 行ずつ認めた（最後は {last_date}）。" if signer else "AI の案（認められていない行がある）。") + "正本は署名した一覧（constitution.tsv）。規則は「目的に適うには X が要る」(requires)")},
+        "note": ("憲法 CLAUDE.md の書き直し。" + (f"{signer} が 1 行ずつ認めた（最後は {last_date}）。" if signer else "AI の案（認められていない行がある）。") + "正本は constitution.sexpr。規則は「目的に適うには X が要る」(requires)")},
        {"kind": "prop", "id": "goal", "text": "目的に適う", "conf": 0.0}]
 out += [{"kind": "prop", "id": r["id"], "text": r["text"], "conf": 1.0 if r["kind"] == "fact" else 0.0} for r in kept]
 graphs = []

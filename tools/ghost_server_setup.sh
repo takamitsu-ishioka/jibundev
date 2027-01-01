@@ -37,6 +37,13 @@ target="$1"; key="$2"; domain="$3"; api_port="$4"; copy_dir="$5"; notes_dir="$6"
 [ -d "$notes_dir" ] || { usage "not a directory: $notes_dir"; exit 1; }
 [ -x "$ntfy_dir/ntfy_notification_send.sh" ] || { usage "no ntfy_notification_send.sh in: $ntfy_dir"; exit 1; }
 [ -s "$shelf" ] || { usage "no shelf: $shelf"; exit 1; }
+# 憲法の正本と、そこから作ったファイルと、送る写しが、ズレていないか。ズレていれば、サーバーに触る前に止まる
+# （2026-12-31 に、12-19 の古い写しを送っていた。2027-01-02 に気づいた）
+C="$REPO_DIR/constitution"; fresh="$REPO_DIR/../llint/bin/llint_cache_fresh_check.sh"
+[ -x "$fresh" ] || { echo "$BASENAME: not installed: $fresh" >&2; echo "Next: update llint (git pull)" >&2; exit 1; }
+"$C/constitution_check.sh" "$C" text
+"$fresh" "$copy_dir" "$C/CLAUDE.md" "$C/constitution.wm.jsonl" >&2 \
+  || { echo "$BASENAME: nothing was sent. Next: issue the copy in $copy_dir again, then rerun" >&2; exit 1; }
 
 {
   echo "== $BASENAME"

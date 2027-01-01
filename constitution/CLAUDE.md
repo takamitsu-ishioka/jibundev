@@ -1,4 +1,4 @@
-<!-- constitution/constitution.tsv から constitution_md_build.sh で作ったもの。直接書き換えず、一覧を直して作り直す -->
+<!-- 正本 constitution/constitution.sexpr から constitution_build.sh で作ったもの。直接書き換えず、正本を constitution_edit.sh で直す -->
 
 # JibunDev 憲法
 

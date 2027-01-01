@@ -1,4 +1,4 @@
-# constitution_source_import.sh・constitution_source_export.sh から呼ぶ。憲法の正本（constitution.sexpr）の形は、ここだけで決める。
+# constitution_source_import.sh・constitution_source_export.sh・constitution_edit.sh・constitution_source_cut.sh から呼ぶ。憲法の正本（constitution.sexpr）の形は、ここだけで決める。
 #   (CONSTITUTION (SECTION ("章") 行 ...) ...)
 #   行 = (NAMED ("b18") 中身) か (NAMED ("g9") 中身 (SEE ("判例の名前")))
 #   中身 = 命題 か (IF 前提 命題)。前提 = 命題 か (AND 命題 命題 ...)
@@ -8,7 +8,7 @@
 # 前提は番号で指さず、命題をもう一度書く（読み込むと同じセルになる）。どの行の命題とも一致しない前提は誤りとして止める。
 # S 式の読み書きは LLint のものを使わず、ここに持つ。LLint が無い環境でも憲法を確かめられるようにするため。
 #   同じに読み書きできることは、constitution_source_test.sh で LLint の C++ の芯と突き合わせて確かめる。
-import csv, io, re, sys
+import csv, io, json, re, sys
 
 
 class SexprError(Exception):
@@ -90,8 +90,11 @@ def read_trees(path):
         return dict(l.rstrip("\n").split("\t", 1) for l in f if l.strip())
 
 
-def to_source(src, trees):
-    rows = [{c: r.get(c) or "" for c in COLS} for r in csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE)]
+def list_rows(src):
+    return [{c: r.get(c) or "" for c in COLS} for r in csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE)]
+
+
+def to_source(rows, trees):
     body = {}
     for r in rows:
         if r["kind"] not in KINDS or r["id"] in body:
@@ -152,6 +155,56 @@ def to_rows(t):
     return out
 
 
+def write(rows, trees):
+    """行の並びを正本の形で出す。書いたものを読み戻し、元の行と同じかを確かめてから出す。"""
+    out = pretty(to_source(rows, trees))
+    back = to_rows(parse_one(out))
+    for a, b in zip(rows, back):
+        if any(a[c] != b[c] for c in COLS):
+            die(f"{a['id']} cannot be written as an S-expression (a \\ just before a quote, or at the end?)")
+    print(out)
+
+
+def edit(rows, lines):
+    """直し方を 1 つずつ行に当てる。形の説明は constitution_edit.sh。"""
+    for n, l in enumerate(lines, 1):
+        if not l.strip():
+            continue
+        try:
+            e = json.loads(l)
+            op, ids = e["op"], [r["id"] for r in rows]
+            if op == "put":
+                new = {c: e["row"].get(c) or "" for c in COLS}
+                if any(not isinstance(v, str) or "\t" in v or "\n" in v for v in new.values()):
+                    die(f"edit {n}: a value has a tab or a newline, or is not text")
+                if new["id"] in ids:
+                    rows[ids.index(new["id"])] = new
+                elif e["after"] is None:
+                    rows.insert(0, new)
+                else:
+                    rows.insert(ids.index(e["after"]) + 1, new)
+                continue
+            at = ids.index(e["id"])
+            if op == "text":
+                if e.get("old", rows[at]["text"]) != rows[at]["text"]:
+                    die(f"edit {n}: {e['id']} changed after you read it")
+                if "\t" in e["text"] or "\n" in e["text"]:
+                    die(f"edit {n}: the sentence has a tab or a newline")
+                rows[at] = dict(rows[at], text=e["text"])
+            elif op == "rename":
+                if e["to"] in ids:
+                    die(f"edit {n}: {e['to']} is already used")
+                swap = lambda i: e["to"] if i == e["id"] else i
+                rows = [dict(r, id=swap(r["id"]), **{"from": "+".join(map(swap, r["from"].split("+")))}) for r in rows]
+            elif op == "remove":
+                del rows[at]
+            else:
+                die(f"edit {n}: unknown op: {op}")
+        except (KeyError, TypeError, AttributeError, ValueError) as x:
+            die(f"edit {n}: not a known edit, or no such id ({type(x).__name__}: {x})")
+    return rows
+
+
 def show(rows):
     return "\t".join(COLS) + "\n" + "".join("\t".join(r[c] for c in COLS) + "\n" for r in rows)
 
@@ -159,13 +212,12 @@ def show(rows):
 try:
     src = sys.stdin.buffer.read().decode("utf-8")
     if sys.argv[1] == "import":
-        t = to_source(src, read_trees(sys.argv[2]))
-        want = [{c: r.get(c) or "" for c in COLS} for r in csv.DictReader(io.StringIO(src), delimiter="\t", quoting=csv.QUOTE_NONE)]
-        back = to_rows(parse_one(pretty(t)))   # 書いたものを読み戻し、元の一覧と同じかを確かめてから出す
-        for a, b in zip(want, back):
-            if any(a[c] != b[c] for c in COLS):
-                die(f"{a['id']} cannot be written as an S-expression (a \\ just before a quote, or at the end?)")
-        print(pretty(t))
+        write(list_rows(src), read_trees(sys.argv[2]))
+    elif sys.argv[1] == "edit":   # 今の正本の木が先。無い文だけ、渡された木を使う
+        now = to_rows(parse_one(src))
+        trees = {**read_trees(sys.argv[3]), **{r["text"]: to_string(r["tree"]) for r in now if not is_terminal(r["tree"])}}
+        with open(sys.argv[2], encoding="utf-8") as f:
+            write(edit([{c: r[c] for c in COLS} for r in now], f), trees)
     elif sys.argv[2] == "tsv":
         sys.stdout.write(show(to_rows(parse_one(src))))
     elif sys.argv[2] == "tree":

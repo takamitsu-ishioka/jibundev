@@ -5,7 +5,7 @@
 # kind: fact = 事実。rule = 規則。「目的に適うには X が要る」(requires) にする。permit = 許可。LLint に型が無いので .wm に入れず、stderr に出す
 # 書き直し（命題への分け方）は AI の案。署名は 1 行ずつ: <accept.jsonl>（LLint の llint_review.sh が足す記録）に、
 # 今の文を認めた（ok）か、ヒトが直した文（fix）が一覧に入っている行だけが「認めた」になる。全部の行が認められているときだけ署名者を入れる。
-# 直した行の署名だけが外れるので、読み直すのはその行だけ（constitution_review.sh）。正本は署名した一覧で、CLAUDE.md と .wm はそこから作る。
+# 直した行の署名だけが外れるので、読み直すのはその行だけ（constitution_review.sh）。正本は constitution.sexpr で、一覧・CLAUDE.md・.wm はそこから作る（constitution_build.sh）。
 # constitution.signature.tsv は、1 行ずつの記録に移る前（2026-12-18）の一括署名の履歴。
 set -euo pipefail
 BASENAME="$(basename "$0")"

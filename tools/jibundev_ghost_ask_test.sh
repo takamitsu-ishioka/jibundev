@@ -23,7 +23,7 @@ t "written only when it changes" 'touch -d 2020-01-01 "$W/.ghost_constitution/ta
 rm -r "$W/_taught"; t "nothing taught any more: it is gone" 'ask > /dev/null; [ ! -e "$W/.ghost_constitution/taught.md" ]'
 t "the exit code is Ghost's" '(export FAKE_RC=3; ask > /dev/null; [ $? = 3 ])'
 C="$W/jibundev/constitution"; echo "@$C/CLAUDE.md" > "$W/.claude/CLAUDE.md"; "$C/constitution_mine_init.sh" "$C" "$W/.claude/CLAUDE.md" 2>/dev/null
-sed -i 's/ユーザーの多くはプログラマーではない/ユーザーは私一人である/' "$C/_mine/constitution.tsv"; "$C/constitution_mine_build.sh" "$C" "$C/_mine" 2>/dev/null
+echo '{"op":"text","id":"p2","text":"ユーザーは私一人である"}' | "$C/constitution_edit.sh" "$C/_mine" "$C/constitution.sexpr" my_constitution "$C/_mine/accept.jsonl" 2>/dev/null
 t "your own, not accepted yet: no answer" '[ -z "$(ask)" ] && grep -q "not accepted" "$W/err"'
 echo '{"ts":"2026-12-20T00:00:00+09:00","signer":"me","id":"p2","text":"ユーザーは私一人である","answer":"ok"}' >> "$C/_mine/accept.jsonl"; "$C/constitution_mine_build.sh" "$C" "$C/_mine" 2>/dev/null
 t "your own, accepted: Ghost reads yours" 'ask > /dev/null && grep -q ユーザーは私一人である "$W/.ghost_constitution/CLAUDE.md"'

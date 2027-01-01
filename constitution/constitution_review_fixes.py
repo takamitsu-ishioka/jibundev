@@ -1,7 +1,7 @@
 # constitution_review.sh から呼ぶ。
 # 引数なし: この回の答え（JSON Lines、stdin）から「直す」の答えを TSV（id、今の文、直した文）で出す。同じ行を何度も直したら最後のもの。
-# apply <fixes.tsv>: 一覧（constitution.tsv、stdin）の text を直した文に替えて stdout に出す。
-import csv, json, sys
+# edits: その TSV（stdin）を、constitution_edit.sh に渡す直し方（JSON Lines）にする。今の文が答えたときと違えば、そこで止まる。
+import json, sys
 
 if len(sys.argv) == 1:
     fixes = {}
@@ -14,13 +14,6 @@ if len(sys.argv) == 1:
             sys.exit(f"constitution_review_fixes: {i}: the fix has a tab or a newline. Next: answer it again without them")
         print(f"{i}\t{old}\t{new}")
 else:
-    fixes = {r[0]: (r[1], r[2]) for r in csv.reader(open(sys.argv[2], encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE)}
-    rd = csv.DictReader(sys.stdin, delimiter="\t", quoting=csv.QUOTE_NONE)
-    w = csv.DictWriter(sys.stdout, fieldnames=rd.fieldnames, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar=None, lineterminator="\n")
-    w.writeheader()
-    for r in rd:
-        if r["id"] in fixes:
-            if r["text"] != fixes[r["id"]][0]:
-                sys.exit(f"constitution_review_fixes: {r['id']}: the list changed after you answered. Next: run constitution_review.sh again")
-            r["text"] = fixes[r["id"]][1]
-        w.writerow(r)
+    for l in sys.stdin:
+        i, old, new = l.rstrip("\n").split("\t")
+        print(json.dumps({"op": "text", "id": i, "old": old, "text": new}, ensure_ascii=False))

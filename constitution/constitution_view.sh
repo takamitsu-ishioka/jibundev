@@ -15,10 +15,11 @@ if [ "$#" -ne 2 ] || [ ! -x "$1/llint_view.sh" ] || ! [[ "$2" =~ ^(orig|[a-z]{2}
   exit 2
 fi
 W="$DIR/_review"; mkdir -p "$W"
-TSV="$DIR/constitution.tsv"; cat "$DIR/constitution.accept.jsonl" > "$W/accept.view.jsonl"
-if [ -f "$DIR/_mine/constitution.tsv" ]; then TSV="$DIR/_mine/constitution.tsv"; cat "$DIR/_mine/accept.jsonl" >> "$W/accept.view.jsonl"; fi
-echo "input : $TSV" >&2; echo "output: $W/view.html" >&2
-"$DIR/constitution_review_input.sh" < "$TSV" 2>/dev/null > "$W/view.json"
+SRC="$DIR/constitution.sexpr"; cat "$DIR/constitution.accept.jsonl" > "$W/accept.view.jsonl"
+if [ -f "$DIR/_mine/constitution.sexpr" ]; then SRC="$DIR/_mine/constitution.sexpr"; cat "$DIR/_mine/accept.jsonl" >> "$W/accept.view.jsonl"; fi
+echo "input : $SRC" >&2; echo "output: $W/view.html" >&2
+"$DIR/constitution_source_export.sh" tsv < "$SRC" > "$W/now.tsv"
+"$DIR/constitution_review_input.sh" < "$W/now.tsv" 2>/dev/null > "$W/view.json"
 if [ "$2" != orig ]; then
   "$DIR/constitution_translate.sh" "$2" < "$W/view.json" > "$W/view.tr.json" && mv "$W/view.tr.json" "$W/view.json" \
     || echo "$BASENAME: the translation failed; showing the original only" >&2

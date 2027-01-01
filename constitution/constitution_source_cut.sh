@@ -14,10 +14,10 @@ if [ "$#" -ne 3 ] || [ ! -x "${1:-}/llint_prop_tree.sh" ] || [ ! -f "${2:-}" ]; 
 fi
 W="$(mktemp -d)"; trap 'rm -r -- "$W"' EXIT
 X="$SCRIPT_DIR/constitution_source_export.sh"
-"$X" uncut < "$2" > "$W/uncut"; "$X" tsv < "$2" > "$W/tsv"; "$X" tree < "$2" > "$W/trees"
+"$X" uncut < "$2" > "$W/uncut"
 [ -s "$W/uncut" ] || { echo "$BASENAME: every sentence is cut. Next: nothing to do" >&2; exit 0; }
 echo "input/output: $2 ($(wc -l < "$W/uncut") sentences to cut with $3)" >&2
-"$1/llint_prop_tree.sh" "$3" < "$W/uncut" >> "$W/trees" || { echo "$BASENAME: some sentences could not be cut; nothing was changed. Next: run it again" >&2; exit 1; }
-"$SCRIPT_DIR/constitution_source_import.sh" "$W/trees" < "$W/tsv" > "$W/new"
-at="$(stat -c %Y "$2")"; cat "$W/new" > "$2"; touch -d "@$at" "$2"   # 文は変わらないので、一覧より新しいことにしない
+"$1/llint_prop_tree.sh" "$3" < "$W/uncut" > "$W/trees" || { echo "$BASENAME: some sentences could not be cut; nothing was changed. Next: run it again" >&2; exit 1; }
+python3 -I "$SCRIPT_DIR/constitution_source.py" edit /dev/null "$W/trees" < "$2" > "$W/new"   # 文は直さず、木だけを入れる
+cat "$W/new" > "$2"
 echo "$BASENAME: OK. Next: look at git diff, then commit" >&2

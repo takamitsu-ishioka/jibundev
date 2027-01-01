@@ -16,13 +16,13 @@ for n, r in enumerate(rows, 2):
         out.append("- " + sentence(r))
     elif k == "example":
         if prev not in ("rule", "fact", "permit", "example"):
-            sys.exit(f"constitution_md_build: line {n}: an example must follow a list item. Next: move it in constitution.tsv")
+            sys.exit(f"constitution_md_build: line {n}: an example must follow a list item. Next: move it in constitution.sexpr")
         out.append("  - 例: " + sentence(r))
     else:
-        sys.exit(f"constitution_md_build: line {n}: unknown kind: {k}. Next: fix constitution.tsv")
+        sys.exit(f"constitution_md_build: line {n}: unknown kind: {k}. Next: fix constitution.sexpr")
     prev = k
 while out and out[-1] == "":
     out.pop()
-print("<!-- constitution/constitution.tsv から constitution_md_build.sh で作ったもの。直接書き換えず、一覧を直して作り直す -->\n")
+print("<!-- 正本 constitution/constitution.sexpr から constitution_build.sh で作ったもの。直接書き換えず、正本を constitution_edit.sh で直す -->\n")
 print("\n".join(out))
 print(f"constitution_md_build: {len(rows)} rows. Next: compare with the current CLAUDE.md before replacing it", file=sys.stderr)
