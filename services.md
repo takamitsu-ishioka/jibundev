@@ -11,8 +11,7 @@
 
 何を頼めばよいか分からない方は、何に困っているのかをお知らせいただくだけで結構です。個人・法人を問いません。
 
-**値段は、受け取ったあなたが決めてください。** 0 円でもかまいません。  
-払いたくなったら、[GitHub Sponsors](https://github.com/sponsors/takamitsu-ishioka) からどうぞ。
+**無料です。** 気が向いたら、[ご寄付](https://github.com/sponsors/takamitsu-ishioka)をください。
 
 次は自分で作りたくなったら、[JibunDev](index.md) を使ってください。無料です（AI の Claude の有料プランは別に要ります）。
 
@@ -90,5 +89,3 @@ Linux、UNIX、C、C++、PHP、Java、JavaScript、Python、bash、SQL、Postgre
 そんな仕事をしたいと思っています。
 
 **連絡先：y.kisaburo@gmail.com**
-
-値段は、受け取ったあなたが決めてください。

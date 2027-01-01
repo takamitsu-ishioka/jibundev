@@ -8,7 +8,7 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > Rather than giving instructions, consult the AI; rather than consulting it, simply describe what's troubling you.
 
-**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you. You decide the price after you receive it (zero is fine). → [How to ask, and contact](services.en.md)
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you. → [How to ask, and contact](services.en.md)
 
 ## What You Need and How to Install
 

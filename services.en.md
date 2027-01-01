@@ -11,8 +11,7 @@ I decide whether to take it on. If I am short of time, or not the right person f
 
 If you're not sure what to ask for, simply tell me what problem you're facing. Individuals and businesses are both welcome.
 
-**You decide the price after you receive it.** Zero is fine.  
-If you feel like paying, please use [GitHub Sponsors](https://github.com/sponsors/takamitsu-ishioka).
+**It is free.** If you feel like it, [a donation](https://github.com/sponsors/takamitsu-ishioka) is welcome.
 
 If you want to build the next one yourself, use [JibunDev](index.en.md). It is free (a paid plan for the AI, Claude, is required separately).
 
@@ -90,5 +89,3 @@ And seeing that, I become a little happier too.
 That is the kind of work I want to do.
 
 **Contact: y.kisaburo@gmail.com**
-
-You decide the price after you receive it.

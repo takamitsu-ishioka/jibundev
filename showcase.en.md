@@ -112,7 +112,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 
 ## If you think, "I want something like this"
 
-Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will build it with you. You decide the price after you receive it (zero is fine).
+Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will build it with you.
 
 <a class="wish" href="services.en.html">Talk to the author →</a>
 
