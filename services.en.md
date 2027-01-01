@@ -6,20 +6,15 @@ Your problems are my work.
 
 ## 1. How to Ask
 
-**Tell me what is troubling you. I will build a tool with you, free of charge.**  
-If I am short of time, or not the right person for it, I will honestly say no.
+**Tell me what is troubling you. I will build a tool with you.**  
+I decide whether to take it on. If I am short of time, or not the right person for it, I will honestly say no.
 
 If you're not sure what to ask for, simply tell me what problem you're facing. Individuals and businesses are both welcome.
 
-If the tool proves useful and you want to build the next one yourself, use [JibunDev](index.en.md). It is free (a paid plan for the AI, Claude, is required separately).  
-If you feel like it, [a donation](https://github.com/sponsors/takamitsu-ishioka) is welcome.
+**You decide the price after you receive it.** Zero is fine.  
+If you feel like paying, please use [GitHub Sponsors](https://github.com/sponsors/takamitsu-ishioka).
 
-### If You Have a Job You Want to Pay For
-
-Write to me with the details. Whether I take it, and the price, are agreed case by case.
-
-- Before work begins, we will agree on the deliverables, acceptance criteria, and fees.
-- If I cannot solve the agreed-upon problem, I will not charge you for the work.
+If you want to build the next one yourself, use [JibunDev](index.en.md). It is free (a paid plan for the AI, Claude, is required separately).
 
 ### Contact
 
@@ -96,4 +91,4 @@ That is the kind of work I want to do.
 
 **Contact: y.kisaburo@gmail.com**
 
-Asking me, and building a tool together, are free of charge.
+You decide the price after you receive it.

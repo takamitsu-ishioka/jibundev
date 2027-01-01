@@ -12,7 +12,7 @@
 
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
 
-**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you, free of charge. → [How to ask, and contact](services.en.md)
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you. You decide the price after you receive it (zero is fine). → [How to ask, and contact](services.en.md)
 
 ## Get Started
 

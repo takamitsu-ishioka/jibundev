@@ -33,5 +33,5 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Contact Us
 
-- If you are not sure you could make or improve something yourself, tell the author what you would like it to do. The author will build the tool with you, free of charge. If the author is short of time or not the right person, the author will say no. If you want to pay for a job, the terms are agreed case by case (see [How to ask](../services.en.md)).
+- If you are not sure you could make or improve something yourself, tell the author what you would like it to do. The author will build the tool with you. The author decides whether to take it on, and will say no if short of time or not the right person. The person who receives the tool decides the price. Zero is fine. There is no price list and no estimate (see [How to ask](../services.en.md)).
 - For questions and advice, please use the [discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions). If you want to tell the author something directly, ask JibunDev's AI and it will draft an email for you.
