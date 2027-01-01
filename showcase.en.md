@@ -14,10 +14,13 @@ Here are tools the author had AI build on request and uses personally. If one ca
 .item img{display:block;width:100%;height:auto;margin:16px 0 4px;border:1px solid #d0d7de;border-radius:10px}
 .item .small{margin:0 0 12px;color:#57606a;font-size:.85em}
 .item .state{display:inline-block;padding:.15em .8em;border-radius:999px;background:#fff3cd;color:#664d03;font-size:.85em;font-weight:700}
+.item .date{display:inline-block;margin:0 8px 10px 0;padding:.2em .9em;border-radius:8px;background:#1f5a48;color:#fff;font-size:1.05em;font-weight:700;letter-spacing:.03em}
+.item .born{display:inline-block;margin:0 0 10px;padding:.2em .9em;border-radius:8px;background:#ffd3e4;color:#6d0f3a;font-size:1.05em;font-weight:700}
 .wish{display:inline-block;padding:.7em 1.6em;border-radius:999px;background:#2f81f7;color:#fff!important;font-weight:700;text-decoration:none}
 </style>
 
 <div class="item">
+<div><span class="date">Released 2026-12-26</span><span class="born">Idea 12-25 22:18 → Released 12-26 12:32</span></div>
 <h2 id="sobayonin">Sobayonin (側用人, a lord's personal aide)</h2>
 <p class="catch">It puts only the emails that need a reply in front of you.</p>
 <span class="state">Free and public. For now, for people who can set it up themselves</span>
@@ -36,6 +39,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 </div>
 
 <div class="item">
+<div><span class="date">Released 2026-12-28</span><span class="born">Idea 12-27 17:39 → Released 12-28 18:00</span></div>
 <h2 id="life-recorder">Life Recorder</h2>
 <p class="catch">Where you went today, and what you did there. Your phone remembers.</p>
 <span class="state">In use by the author. Free to download</span>
@@ -54,6 +58,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 </div>
 
 <div class="item">
+<div><span class="date">Released 2026-12-29</span><span class="born">Idea 12-29 05:41 → Released 12-29 16:03</span></div>
 <h2 id="jibunnet">JibunNet (My Own Net)</h2>
 <p class="catch">Stop being the "courier" between your PC, your phone, and AI.</p>
 <span class="state">The idea is available for free · AI builds the tools to fit you</span>
@@ -70,6 +75,7 @@ Here are tools the author had AI build on request and uses personally. If one ca
 </div>
 
 <div class="item">
+<div><span class="date">Released 2027-01-01</span><span class="born">Idea 01-01 03:27 → Released 01-01 08:53</span></div>
 <h2 id="hikobae">Hikobae (JibunDevHikobae)</h2>
 <p class="catch">Even if the trunk falls, new shoots grow from the roots.</p>
 <p>"Hikobae" is the Japanese word for the shoots that grow from a tree stump. A backup of your entire Linux work environment. Even if your PC breaks, on a new Linux machine it's <code>make build</code>, <code>make run</code>.</p>
@@ -81,10 +87,27 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <li><b>Keys are wrapped separately:</b> Passwords and keys are encrypted with a passphrase before being sent.</li>
 <li><b>Test all the way through restoring:</b> Having a backup doesn't mean you can restore from it. We actually try rebuilding on a clean Linux. The first time, all the checks passed, yet comparing the full file lists revealed things that had been left out of the backup.</li>
 </ul>
-<p>It started at 4 a.m. on New Year's Day, with a conversation about "things I don't want to publish, but want to keep a copy of." In a little over an hour, backups could be sent to a dedicated server.</p>
+<p>It started at half past three in the morning on New Year's Day, with a conversation about "things I don't want to publish, but want to keep a copy of." In a little over two hours, backups could be sent to a dedicated server.</p>
 <p><b>What you should know:</b> You need to rent one small server (paid). By design, emails and documents are stored on that server without encryption. The author has only verified it in their own environment. The build (<code>make build</code>) was verified part by part. <code>make run</code> will be used for the first time when a PC actually breaks.</p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/home-ide-developer/tree/main/bin/restore">See the tools on GitHub (in Japanese and English) →</a></p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n1d94a4428e33">Read that morning's conversation (note, in Japanese) →</a></p>
+</div>
+
+<div class="item">
+<div><span class="date">Released 2027-01-01</span><span class="born">Idea 01-01 10:10 → Released 01-01 10:23</span></div>
+<h2 id="yuhitsu">Yuhitsu</h2>
+<p class="catch">AI writes your LINE message. You send it.</p>
+<p>A "yuhitsu" was the secretary who wrote letters for a samurai lord. The author descends from a family of yuhitsu who served the Hirosaki domain; the name comes from there. LINE is the messaging app most people in Japan use.</p>
+<span class="state">In use by the author; free and public; for now, for people who can set it up themselves</span>
+<ul>
+<li><b>From talking it over to a draft:</b> Tell the AI on your PC "How should I reply to them?", and you can write the message together, with the background taken into account.</li>
+<li><b>It arrives on your phone:</b> Tap the notification and the text appears. Hand it to LINE, choose the person, and send. No retyping.</li>
+<li><b>It never sends by itself:</b> This tool has no power to send anything on LINE. The one who presses the send button is always you.</li>
+<li><b>Nobody on the way can read it:</b> The text is sealed on your PC. Only your PC and your phone have the key.</li>
+</ul>
+<p>It started on the morning of New Year's Day, when the author asked an AI, "Is there a way to control LINE on my phone from over there?" Twenty-six minutes later, a sealed draft was in LINE.</p>
+<p><b>What you should know:</b> The author has only verified it on their own Android phone. What you discuss while writing goes to the company of the AI you use. This is a personal work, not connected with LY Corporation.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/line-draft">See it on GitHub (in Japanese) →</a></p>
 </div>
 
 ## If you think, "I want something like this"

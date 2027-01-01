@@ -14,10 +14,13 @@ title: ショーケース
 .item img{display:block;width:100%;height:auto;margin:16px 0 4px;border:1px solid #d0d7de;border-radius:10px}
 .item .small{margin:0 0 12px;color:#57606a;font-size:.85em}
 .item .state{display:inline-block;padding:.15em .8em;border-radius:999px;background:#fff3cd;color:#664d03;font-size:.85em;font-weight:700}
+.item .date{display:inline-block;margin:0 8px 10px 0;padding:.2em .9em;border-radius:8px;background:#1f5a48;color:#fff;font-size:1.05em;font-weight:700;letter-spacing:.03em}
+.item .born{display:inline-block;margin:0 0 10px;padding:.2em .9em;border-radius:8px;background:#ffd3e4;color:#6d0f3a;font-size:1.05em;font-weight:700}
 .wish{display:inline-block;padding:.7em 1.6em;border-radius:999px;background:#2f81f7;color:#fff!important;font-weight:700;text-decoration:none}
 </style>
 
 <div class="item">
+<div><span class="date">2026-12-26 公開</span><span class="born">着想 12-25 22:18 → 公開 12-26 12:32</span></div>
 <h2 id="側用人">側用人（そばようにん）</h2>
 <p class="catch">返事が要るメールだけを、あなたの前に出します。</p>
 <span class="state">無料で公開中・今は自分で組み立てられる人向け</span>
@@ -36,6 +39,7 @@ title: ショーケース
 </div>
 
 <div class="item">
+<div><span class="date">2026-12-28 公開</span><span class="born">着想 12-27 17:39 → 公開 12-28 18:00</span></div>
 <h2 id="ライフレコーダー">ライフレコーダー</h2>
 <p class="catch">今日どこへ行き、何をしたか。スマホが覚えています。</p>
 <span class="state">作者が使用中・無料で配っています</span>
@@ -54,6 +58,7 @@ title: ショーケース
 </div>
 
 <div class="item">
+<div><span class="date">2026-12-29 公開</span><span class="born">着想 12-29 05:41 → 公開 12-29 16:03</span></div>
 <h2 id="自分ネット">JibunNet（自分ネット）</h2>
 <p class="catch">PC とスマホと AI の間で、もう「運び屋」をしない。</p>
 <span class="state">考え方を無料で公開中・道具は、あなたに合わせて AI が作ります</span>
@@ -70,6 +75,7 @@ title: ショーケース
 </div>
 
 <div class="item">
+<div><span class="date">2027-01-01 公開</span><span class="born">着想 01-01 03:27 → 公開 01-01 08:53</span></div>
 <h2 id="ひこばえ">ひこばえ（JibunDevHikobae）</h2>
 <p class="catch">幹が倒れても、根から次が生える。</p>
 <p>Linux 作業環境まるごとバックアップです。PC が壊れても、新しい Linux で <code>make build</code>、<code>make run</code>。</p>
@@ -81,10 +87,27 @@ title: ショーケース
 <li><b>鍵は別に包む:</b> パスワードや鍵は、合言葉で暗号化してから送ります。</li>
 <li><b>戻すところまで試す:</b> 控えがあるだけでは、戻せるとは限りません。まっさらな Linux で、本当に組み立ててみます。初回は検査が全部通り、それでも一覧を丸ごと比べると、控え忘れが見つかりました。</li>
 </ul>
-<p>元日の朝 4 時、「公開しないけれど、控えは持っておきたい物」の話から始まりました。1 時間あまりで、専用のサーバーに控えを送れるようになりました。</p>
+<p>元日の朝 3 時半、「公開しないけれど、控えは持っておきたい物」の話から始まりました。2 時間あまりで、専用のサーバーに控えを送れるようになりました。</p>
 <p><b>知っておいてほしいこと:</b> 小さなサーバーを 1 台借りる必要があります（有料）。メールや書類は、暗号化せずにそのサーバーへ置く作りです。作者が確かめたのは、自分の環境だけです。組み立て（<code>make build</code>）は部分ごとに確かめました。<code>make run</code> は、本当に PC が壊れたときに初めて使います。</p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/home-ide-developer/tree/main/bin/restore">GitHub で道具を見る →</a></p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://note.com/kisaburo_y/n/n1d94a4428e33">その朝の対話を読む（note）→</a></p>
+</div>
+
+<div class="item">
+<div><span class="date">2027-01-01 公開</span><span class="born">着想 01-01 10:10 → 公開 01-01 10:23</span></div>
+<h2 id="祐筆">祐筆（ゆうひつ）</h2>
+<p class="catch">LINE の文は AI が書く。送るのは、あなた。</p>
+<p>祐筆は、殿様の手紙を代わりに書いた役の名前です。作者は、弘前藩の祐筆の家系です。名前は、そこから取りました。</p>
+<span class="state">作者が使用中・無料で公開中・今は自分で組み立てられる人向け</span>
+<ul>
+<li><b>相談から下書きまで:</b> PC の AI に「あの人に、どう返そう」と話すと、いきさつを踏まえた文を一緒に作れます。</li>
+<li><b>スマホに届く:</b> 知らせを押すと、文が出ます。LINE に渡し、相手を選んで送ります。書き写しは要りません。</li>
+<li><b>勝手に送らない:</b> この道具には、LINE に送る力がありません。送信のボタンを押すのは、いつもあなたです。</li>
+<li><b>途中では読めない:</b> 文は PC で封をします。開ける鍵は、あなたの PC とスマホだけが持ちます。</li>
+</ul>
+<p>元日の朝、「スマホの LINE を、そっちから制御する方法はありますかね？」と AI に聞いたのが始まりです。26 分後には、封をした下書きが LINE に入っていました。</p>
+<p><b>知っておいてほしいこと:</b> 作者が確かめたのは、自分の Android のスマホだけです。文を作る相談の中身は、使う AI の会社に渡ります。LINE ヤフー株式会社とは関係のない、個人の作品です。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/line-draft">GitHub で見る・使ってみる →</a></p>
 </div>
 
 ## こういうのが欲しい、と思ったら
