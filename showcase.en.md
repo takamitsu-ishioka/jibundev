@@ -96,16 +96,16 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <div class="item">
 <div><span class="date">Released 2027-01-01</span><span class="born">Idea 01-01 10:10 → Released 01-01 10:23</span></div>
 <h2 id="yuhitsu">Yuhitsu</h2>
-<p class="catch">AI writes your LINE message. You send it.</p>
+<p class="catch">AI writes the message. You send it.</p>
 <p>A "yuhitsu" was the secretary who wrote letters for a samurai lord. The author descends from a family of yuhitsu who served the Hirosaki domain; the name comes from there. LINE is the messaging app most people in Japan use.</p>
 <span class="state">In use by the author; free and public; for now, for people who can set it up themselves</span>
 <ul>
 <li><b>From talking it over to a draft:</b> Tell the AI on your PC "How should I reply to them?", and you can write the message together, with the background taken into account.</li>
-<li><b>It arrives on your phone:</b> Tap the notification and the text appears. Hand it to LINE, choose the person, and send. No retyping.</li>
-<li><b>It never sends by itself:</b> This tool has no power to send anything on LINE. The one who presses the send button is always you.</li>
+<li><b>It arrives on your phone:</b> Tap the notification and the text appears. Press the button, choose the app to hand it to, such as LINE or ChatGPT, and send. No retyping.</li>
+<li><b>It never sends by itself:</b> This tool has no power to send anything in any app. The one who presses the send button is always you.</li>
 <li><b>Nobody on the way can read it:</b> The text is sealed on your PC. Only your PC and your phone have the key.</li>
 </ul>
-<p>It started on the morning of New Year's Day, when the author asked an AI, "Is there a way to control LINE on my phone from over there?" Twenty-six minutes later, a sealed draft was in LINE.</p>
+<p>It started on the morning of New Year's Day, when the author asked an AI, "Is there a way to control LINE on my phone from over there?" Twenty-six minutes later, a sealed draft was in LINE. Within the same day, it could hand text to ChatGPT too. It was Yuhitsu that got ChatGPT to read the story of how Yuhitsu was born.</p>
 <p><b>What you should know:</b> The author has only verified it on their own Android phone. What you discuss while writing goes to the company of the AI you use. This is a personal work, not connected with LY Corporation.</p>
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/line-draft">See it on GitHub (in Japanese) →</a></p>
 </div>
