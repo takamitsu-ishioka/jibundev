@@ -9,7 +9,7 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 - It is free. So are LLint, Ghost and PLATON, which are installed with it, and so are JibunDevVital and Sobayonin, which are distributed separately.
 - There is no trial period and no feature limit. No registration or authentication is required.
 - If you feel like it, a donation is welcome. Whether or not you donate, you can use the same things. JibunDev does not check whether you have donated.
-- We are not taking donations yet. How to donate will be posted here when we begin.
+- Donations are accepted through [GitHub Sponsors](https://github.com/sponsors/takamitsu-ishioka). You can give just once, and you can choose the amount yourself. You need a GitHub account.
 - Before December 26, 2026, the price was "9,800 yen if it proves useful." From that day on, it is free.
 
 ## AI Usage Fees
@@ -33,5 +33,5 @@ When a user asks a question, JibunDev's AI reads this document and answers from 
 
 ## Contact Us
 
-- If you are not sure you could make or improve something yourself, tell the author what you would like it to do. The author will help. Estimates are free (the work itself is paid; see [Services](../services.en.md)).
+- If you are not sure you could make or improve something yourself, tell the author what you would like it to do. The author will build the tool with you, free of charge. If the author is short of time or not the right person, the author will say no. If you want to pay for a job, the terms are agreed case by case (see [How to ask](../services.en.md)).
 - For questions and advice, please use the [discussion board](https://github.com/takamitsu-ishioka/jibundev/discussions). If you want to tell the author something directly, ask JibunDev's AI and it will draft an email for you.

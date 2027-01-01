@@ -27,4 +27,4 @@ Instead, when you tell JibunDev's AI what's troubling you, it works out with you
 
 The conversation from when an old Windows 7 PC was connected at the author's home is published as is. [Connecting my own PCs and reducing what I have to protect (Zenn, in Japanese)](https://zenn.dev/kisaburo_y/articles/jibunnet-first-road)
 
-It's fine if you don't feel you can do it yourself. Just tell us what you'd like to do. Estimates are free. → [Contact](../services.en.md)
+It's fine if you don't feel you can do it yourself. Just tell us what you'd like to do. We will build it together, free of charge. → [Contact](../services.en.md)

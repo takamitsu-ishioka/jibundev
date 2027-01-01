@@ -23,7 +23,7 @@
 | `docs/terms.md` | 料金と利用条件。AI が質問に答えるときに読む。インストールの最初の画面はこれを短くしたもの |
 | `index.md` | 紹介ページ（GitHub Pages の表紙）。配布・入門書・事例集・質問への入口 |
 | `book/` | 入門書『実行可能な哲学書』（`README.md` が表紙と目次） |
-| `start.md`・`claude.md`・`author.md`・`services.md` | 紹介ページから行くページ（始め方、Claude の説明、作ったひと、サービスメニュー） |
+| `start.md`・`claude.md`・`author.md`・`services.md` | 紹介ページから行くページ（始め方、Claude の説明、作ったひと、相談のしかた） |
 | `intro_source/`・`intro/` | 紹介ページの頭で再生する紹介（PLATON）。台本と組み立ての道具、組み立てた結果 |
 | `paper/` | 論文の原稿と、投稿の作業場所 |
 | `assets/`・`_includes/`・`_config.yml`・`CNAME` | 紹介ページのアイコン・カードの絵・計測と、GitHub Pages の設定 |

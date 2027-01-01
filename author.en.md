@@ -11,7 +11,7 @@ JibunDev is my working environment and way of thinking, packaged in a form that 
 - X (Twitter): [@kisaburo_y](https://twitter.com/kisaburo_y)
 - note: [https://note.com/kisaburo_y](https://note.com/kisaburo_y)
 - Detailed background: [https://www.starship.jp/](https://www.starship.jp/)
-- Service menu and profile: [here](services.en.html)
+- How to ask, and profile: [here](services.en.html)
 
 ## A Word from the Author
 

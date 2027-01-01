@@ -12,7 +12,7 @@
 
 **If you ask AI, you get one flyer. With JibunDev, you get a system that will keep making flyers for you from then on.**
 
-**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will help. Estimates are free. → [Services and contact](services.en.md)
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you, free of charge. → [How to ask, and contact](services.en.md)
 
 ## Get Started
 
@@ -20,7 +20,7 @@
 
 You need Windows 10 or 11 and a paid Claude plan. Windows shows a warning when you open it. See [Getting Started](start.en.md) for details.
 
-**It is free.** If you feel like it, a donation is welcome (we are not taking donations yet).
+**It is free.** If you feel like it, [a donation](https://github.com/sponsors/takamitsu-ishioka) is welcome.
 
 ## Learn More
 

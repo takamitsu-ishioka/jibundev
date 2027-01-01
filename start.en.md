@@ -8,7 +8,7 @@ You don't need to know how to program. Rather than telling the AI "do it this wa
 
 > Rather than giving instructions, consult the AI; rather than consulting it, simply describe what's troubling you.
 
-**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will help. Estimates are free. → [Services and contact](services.en.md)
+**Not sure you could make or improve it yourself? That is fine.** Tell me what you would like it to do, and I, the author, will build it with you, free of charge. → [How to ask, and contact](services.en.md)
 
 ## What You Need and How to Install
 
@@ -58,6 +58,6 @@ Then start Claude Code as usual.
 
 ## Pricing
 
-It is free, with no time limit and no feature restrictions. If you feel like it, a donation is welcome (we are not taking donations yet).
+It is free, with no time limit and no feature restrictions. If you feel like it, [a donation](https://github.com/sponsors/takamitsu-ishioka) is welcome.
 
 For details, see [Pricing and Terms of Use](docs/terms.en.md).
