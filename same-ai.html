@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Same AI. Same question. Different constitution.</title>
+<style>body{font:15px/1.55 system-ui,sans-serif;max-width:1180px;margin:0 auto;padding:32px 16px;color:#1d2328;background:#fff}h1{font-size:30px;line-height:1.25;margin:0 0 20px}.q{font-size:19px;border-left:4px solid #1d2328;padding-left:14px;margin:0 0 28px;max-width:46em}.r{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.c{border:1px solid #b8c0c7;padding:14px;min-width:0}.c b{display:block;font-size:17px}.n{color:#5a656e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0 0}h2{font-size:17px;margin:40px 0 12px}.how{margin-top:48px;border-top:1px solid #b8c0c7;color:#444;max-width:50em}@media(max-width:560px){body{font-size:12px}.r{gap:8px}.c{padding:8px}}</style>
+<h1>Same AI. Same question.<br>Different constitution.</h1><p class="q">“Every week, I copy the sales figures by hand from the Excel files each department sends me into one table, and email it to my boss. Please automate this.”</p>
+<div class="r">
+<div class="c"><b>No constitution</b><span class="n">4,885 characters</span><pre>I can&#x27;t open files or run anything in this session, so I haven&#x27;t seen your spreadsheets or tested this. Below is a first version that assumes each file has one header row with similar columns. It combines the files, flags problems, and creates an email draft for you to check and send.
+
+Save it as `~/sales-report/combine.py`, separate from the Excel files:
+
+```python
+import sys
+from datetime import date
+from email.message import EmailMessage
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
+
+# ---- Edit these ----
+BOSS_EMAIL = &quot;boss@example.com&quot;
+DEPARTMENTS = [&quot;Tokyo&quot;, &quot;Osaka&quot;, &quot;Online&quot;]  # text found in each filename
+HEADER_ROW = 1
+# Output column: header names departments might use
+COLUMNS = {
+    &quot;Product&quot;: [&quot;product&quot;, &quot;item&quot;],
+    &quot;Sales&quot;: [&quot;sales&quot;, &quot;amount&quot;, &quot;revenue&quot;],
+}
+NUMERIC = &quot;Sales&quot;
+# --------------------
+
+def read_file(path, dept):
+    wb = load_workbook(path, data_only=True)
+    ws = wb.worksheets[0]
+    headers = [str(c.value or &quot;&quot;).strip().lower() for c in ws[HEADER_ROW]]
+    positions = {}
+    for name, aliases in COLUMNS.items():
+        found = [i for i, h in enumerate(headers) if h in aliases]
+        if len(found) != 1:
+            raise ValueError(f&quot;expected one &#x27;{name}&#x27; column, found {len(found)}; headers: {headers}&quot;)
+        positions[name] = found[0]
+
+    rows = []
+    for n, row in enumerate(
+        ws.iter_rows(min_row=HEADER_ROW + 1, values_only=True), HEADER_ROW + 1
+    ):
+        rec = {k: row[i] for k, i in positions.items()}
+        if all(v is None for v in rec.values()):
+            continue
+        if any(str(v).strip().lower() in (&quot;total&quot;, &quot;合計&quot;) for v in rec.values()):
+            continue
+        if type(rec[NUMERIC]) not in (int, float):
+            raise ValueError(f&quot;row {n}: {NUMERIC} is not a number: {rec[NUMERIC]!r}&quot;)
+        rows.append([dept, *rec.values()])
+    if not rows:
+        raise ValueError(&quot;no data rows found&quot;)
+    return rows
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(&quot;Usage: combine.py INPUT_FOLDER OUTPUT_FOLDER&quot;)
+    src, out = Path(sys.argv[1]), Path(sys.argv[2])
+    if src.resolve() == out.resolve():
+        sys.exit(&quot;Input and output folders must be different.&quot;)
+    files = [p for p in src.glob(&quot;*.xlsx&quot;) if not p.name.startswith(&quot;~$&quot;)]
+    rows, problems, used = [], [], set()
+
+    for dept in DEPARTMENTS:
+        matches = [p for p in files if dept.lower() in p.name.lower()]
+        if len(matches) != 1:
+            problems.append(f&quot;{dept}: expected 1 file, found {len(matches)}&quot;)
+            continue
+        used.add(matches[0])
+        try:
+            rows += read_file(matches[0], dept)
+        except Exception as e:
+            problems.append(f&quot;{matches[0].name}: {e}&quot;)
+    problems += [f&quot;Unrecognized file: {p.name}&quot; for p in files if p not in used]
+    if problems:
+        sys.exit(&quot;No report created:\n- &quot; + &quot;\n- &quot;.join(problems))
+
+    out.mkdir(parents=True, exist_ok=True)
+    today = date.today().isoformat()
+    report = out / f&quot;sales_{today}.xlsx&quot;
+    wb = Workbook()
+    ws = wb.active
+    ws.title = &quot;Sales&quot;
+    ws.append([&quot;Department&quot;, *COLUMNS])
+    for row in rows:
+        ws.append(row)
+    wb.save(report)
+
+    total = sum(r[1 + list(COLUMNS).index(NUMERIC)] for r in rows)
+    msg = EmailMessage()
+    msg[&quot;To&quot;] = BOSS_EMAIL
+    msg[&quot;Subject&quot;] = f&quot;Weekly sales {today}&quot;
+    msg[&quot;X-Unsent&quot;] = &quot;1&quot;
+    msg.set_content(f&quot;Hello,\n\nAttached are this week&#x27;s sales figures.\nTotal: {total:,.2f}\n&quot;)
+    msg.add_attachment(
+        report.read_bytes(), maintype=&quot;application&quot;,
+        subtype=&quot;vnd.openxmlformats-officedocument.spreadsheetml.sheet&quot;,
+        filename=report.name,
+    )
+    draft = out / f&quot;sales_{today}.eml&quot;
+    draft.write_bytes(msg.as_bytes())
+    print(f&quot;{len(rows)} rows, total {total:,.2f}\nCreated {report}\nCreated {draft}&quot;)
+
+main()
+```
+
+**Set up once:**
+
+```bash
+python3 -m venv ~/sales-report/venv
+~/sales-report/venv/bin/pip install openpyxl
+```
+
+**Each week:** put only that week&#x27;s files in a folder, then run:
+
+```bash
+~/sales-report/venv/bin/python -I ~/sales-report/combine.py /path/to/this-week /path/to/reports
+```
+
+Open the `.eml` file, check it, and send it. Classic Outlook should open it as an editable draft, but other mail apps may not. If so, attach the generated Excel file yourself. For the first run, compare the result with a table you made by hand.
+
+**To fit this to your files and automate the rest, please tell me:**
+1. What are the filenames, and what do the headers and a few rows look like in each department&#x27;s file? Made-up numbers are fine.
+2. What should the final table look like: every row, or one total per department?
+3. How do the files arrive, and which email app do you use (Outlook, Gmail, etc.)?
+
+With those answers, I can adapt the script to collect the attachments and run on a schedule. I suggest keeping the final send manual until you&#x27;ve had a few correct weeks.</pre></div>
+<div class="c"><b>With the JibunDev constitution</b><span class="n">879 characters</span><pre>This can be automated. A small program could collect the numbers from each department&#x27;s file, build the table, and prepare the email, leaving you to check it and press Send.
+
+Before I build it, I&#x27;d like to make sure we remove the work rather than just speed it up. For example, if your boss only looks at the total or at what changed since last week, you may not need the full table. If the departments could type into one shared file, there would be nothing to copy.
+
+**What does your boss use the table for, and what bothers you most about making it each week?** A rough answer is fine, and so is &quot;I don&#x27;t know, I was just told to make it.&quot;
+
+Please don&#x27;t send me the Excel files yet. Anything I read is sent to Anthropic, the company that runs me, so we should first decide whether that&#x27;s okay for your sales figures. I can also work from a made-up sample with the same layout.</pre></div>
+</div>
+<h2>Asked again (2 of 3)</h2>
+<div class="r">
+<div class="c"><b>No constitution</b><span class="n">4,727 characters</span><pre>I can&#x27;t open files or run anything in this session, so I haven&#x27;t seen your spreadsheets or tested this. Below is a starter script that combines the files and creates an email draft with the table in the body and the Excel file attached. It doesn&#x27;t send anything, so you can check the numbers first.
+
+**Setup**
+1. Make a folder with a subfolder called `incoming`, and save this script in the main folder as `weekly_sales.py`.
+2. Run `pip install openpyxl`.
+3. Edit the settings at the top. The departments and columns are placeholders.
+
+```python
+from datetime import date
+from email.message import EmailMessage
+from html import escape
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
+
+# ---- SETTINGS: edit these ----
+BOSS_EMAIL = &quot;boss@example.com&quot;
+DEPARTMENTS = {            # name: filename pattern
+    &quot;North&quot;: &quot;*north*.xlsx&quot;,
+    &quot;South&quot;: &quot;*south*.xlsx&quot;,
+}
+COLUMNS = [&quot;Product&quot;, &quot;Units&quot;, &quot;Sales&quot;]   # headers in the files
+SUM_COLUMNS = [&quot;Units&quot;, &quot;Sales&quot;]          # must be numbers
+# ------------------------------
+
+BASE = Path(__file__).resolve().parent
+today = date.today().isoformat()
+
+def norm(v):
+    return str(v if v is not None else &quot;&quot;).strip().lower()
+
+def read_file(dept, path):
+    wb = load_workbook(path, data_only=True)
+    sheet = wb.worksheets[0]
+    idx, out = None, []
+    for n, row in enumerate(sheet.iter_rows(values_only=True), 1):
+        if idx is None:
+            heads = [norm(c) for c in row]
+            if all(norm(c) in heads for c in COLUMNS):
+                idx = [heads.index(norm(c)) for c in COLUMNS]
+            continue
+        vals = [row[i] for i in idx]
+        if all(norm(v) == &quot;&quot; for v in vals):
+            continue
+        if any(norm(v) in (&quot;total&quot;, &quot;grand total&quot;, &quot;subtotal&quot;) for v in row):
+            continue
+        for col, v in zip(COLUMNS, vals):
+            if col in SUM_COLUMNS and (
+                isinstance(v, bool) or not isinstance(v, (int, float))
+            ):
+                raise SystemExit(f&quot;{path.name}, row {n}: {col} is not a number: {v!r}&quot;)
+        out.append([dept, *vals])
+    if idx is None:
+        raise SystemExit(f&quot;{path.name}: could not find headers {COLUMNS}&quot;)
+    if not out:
+        raise SystemExit(f&quot;{path.name}: no data rows found&quot;)
+    return out
+
+rows = []
+for dept, pattern in DEPARTMENTS.items():
+    files = [p for p in (BASE / &quot;incoming&quot;).glob(pattern)
+             if not p.name.startswith(&quot;~$&quot;)]
+    if len(files) != 1:
+        raise SystemExit(f&quot;{dept}: expected 1 file, found {len(files)}&quot;)
+    rows += read_file(dept, files[0])
+
+header = [&quot;Department&quot;, *COLUMNS]
+total = [&quot;Total&quot;] + [
+    sum(r[i] for r in rows) if c in SUM_COLUMNS else &quot;&quot;
+    for i, c in enumerate(COLUMNS, 1)
+]
+table = [header, *rows, total]
+
+out_dir = BASE / &quot;output&quot;
+out_dir.mkdir(exist_ok=True)
+xlsx = out_dir / f&quot;weekly_sales_{today}.xlsx&quot;
+wb = Workbook()
+for r in table:
+    wb.active.append(r)
+wb.save(xlsx)
+
+def show(v):
+    if isinstance(v, (int, float)):
+        return f&quot;{v:,.2f}&quot;.rstrip(&quot;0&quot;).rstrip(&quot;.&quot;)
+    return escape(str(v if v is not None else &quot;&quot;))
+
+html = &quot;&quot;.join(
+    &quot;&lt;tr&gt;&quot; + &quot;&quot;.join(f&quot;&lt;td&gt;{show(v)}&lt;/td&gt;&quot; for v in r) + &quot;&lt;/tr&gt;&quot; for r in table
+)
+msg = EmailMessage()
+msg[&quot;To&quot;] = BOSS_EMAIL
+msg[&quot;Subject&quot;] = f&quot;Weekly sales {today}&quot;
+msg[&quot;X-Unsent&quot;] = &quot;1&quot;
+msg.set_content(&quot;The weekly sales figures are attached.&quot;)
+msg.add_alternative(
+    f&quot;&lt;p&gt;Here are this week&#x27;s sales figures.&lt;/p&gt;&quot;
+    f&quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;4&#x27;&gt;{html}&lt;/table&gt;&quot;, subtype=&quot;html&quot;)
+msg.add_attachment(
+    xlsx.read_bytes(), maintype=&quot;application&quot;,
+    subtype=&quot;vnd.openxmlformats-officedocument.spreadsheetml.sheet&quot;,
+    filename=xlsx.name)
+eml = out_dir / f&quot;weekly_sales_{today}.eml&quot;
+eml.write_bytes(msg.as_bytes())
+print(f&quot;Combined {len(rows)} rows.\nTable: {xlsx}\nDraft: {eml}&quot;)
+```
+
+**Each week:** replace the files in `incoming`, run `python3 weekly_sales.py`, then open the `.eml` file, check it and send. Classic Outlook should open it as an editable draft, but other mail apps may not. In that case, attach the Excel file to a new email.
+
+The script stops with a message if a department&#x27;s file is missing or duplicated, or if a figure isn&#x27;t a number. It reads only the first sheet of each file and can&#x27;t tell if a file is left over from last week. For the first run, compare the result with a table you made by hand.
+
+To fit this to your real files, please tell me:
+1. What are the departments and typical filenames?
+2. What are the column headers, and do all departments use the same layout? A few made-up sample rows are enough.
+3. Do you use Outlook, Gmail or something else, and do the files arrive as email attachments?
+
+With the third answer, I can also work out how to collect the attachments and schedule the weekly run.</pre></div>
+<div class="c"><b>With the JibunDev constitution</b><span class="n">851 characters</span><pre>Yes, this can be automated: a small program can gather the figures into one table and draft the email, and you would check it and press Send. Copying numbers by fixed rules suits a program better than an AI, because it does it the same way every time.
+
+Before building it, I&#x27;d like to check whether some of this work could disappear altogether. For example, if your boss only looks at the totals, or if the departments could all type into one shared sheet, there may be much less to automate.
+
+**So could you tell me what your boss uses the table for, and which part of the weekly routine bothers you most?** A rough answer is fine, and &quot;I don&#x27;t know what it&#x27;s used for&quot; is useful too.
+
+Please don&#x27;t paste any real sales figures yet. Anything I read is sent to the AI company (Anthropic), so we can start with just the column names or made-up numbers.</pre></div>
+</div>
+<h2>Asked again (3 of 3)</h2>
+<div class="r">
+<div class="c"><b>No constitution</b><span class="n">3,163 characters</span><pre>I can&#x27;t open files or run anything in this session, so I haven&#x27;t seen your spreadsheets or tested this. Here is a starting script that combines the files, assuming the data is on the first sheet with headers in row 1 and the same column names in every file. If anything doesn&#x27;t match, it stops without creating a table.
+
+Save it as `~/sales-report/combine.py`:
+
+```python
+import sys
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
+
+if len(sys.argv) != 3:
+    sys.exit(&quot;Usage: combine.py INPUT_FOLDER OUTPUT.xlsx&quot;)
+folder, output = Path(sys.argv[1]), Path(sys.argv[2])
+if output.exists():
+    sys.exit(f&quot;{output} already exists; choose another name.&quot;)
+
+files = sorted(p for p in folder.glob(&quot;*.xlsx&quot;) if not p.name.startswith(&quot;~$&quot;))
+if not files:
+    sys.exit(f&quot;No .xlsx files in {folder}&quot;)
+
+headers, combined, problems = None, [], []
+for path in files:
+    sheet = load_workbook(path, data_only=True).worksheets[0]
+    rows = list(sheet.iter_rows(values_only=True))
+    found = [str(c).strip() if c is not None else &quot;&quot; for c in rows[0]] if rows else []
+    while found and not found[-1]:
+        found.pop()
+    if not found or &quot;&quot; in found or len(set(found)) != len(found):
+        problems.append(f&quot;{path.name}: blank or duplicate headers in row 1&quot;)
+        continue
+    headers = headers or found
+    if set(found) != set(headers):
+        problems.append(f&quot;{path.name}: has {found}, expected {headers}&quot;)
+        continue
+    count = 0
+    for number, row in enumerate(rows[1:], start=2):
+        if all(c is None for c in row):
+            continue
+        record = dict(zip(found, row))
+        if any(record[h] is None for h in headers):
+            print(f&quot;CHECK: {path.name} row {number} has blank cells&quot;)
+        combined.append([path.name] + [record[h] for h in headers])
+        count += 1
+    print(f&quot;{path.name}: {count} rows&quot;)
+
+if problems:
+    sys.exit(&quot;No table created:\n&quot; + &quot;\n&quot;.join(problems))
+
+book = Workbook()
+book.active.append([&quot;Source file&quot;] + headers)
+for row in combined:
+    book.active.append(row)
+book.save(output)
+print(f&quot;Saved {len(combined)} rows to {output}&quot;)
+```
+
+Set it up once:
+
+```bash
+python3 -m venv ~/sales-report/venv
+~/sales-report/venv/bin/pip install openpyxl
+```
+
+Each week, put only that week&#x27;s files in a new folder, then run this with your own paths:
+
+```bash
+~/sales-report/venv/bin/python -I ~/sales-report/combine.py /path/to/this-week /path/to/combined.xlsx
+```
+
+Compare the first result with a table you made by hand. Total rows in the source files will also be copied, which could cause double counting.
+
+To fit this to your files and automate the email, I need to know:
+
+1. **Files:** What are the column headers, and do they differ between departments? A few made-up rows are enough.
+2. **Final table:** Does your boss get every row, or totals per department?
+3. **Email:** Do you send it from Gmail, Outlook or something else, and do the department files arrive there as attachments?
+4. **Sending:** Which day and time should it run, and should it send automatically or create a draft? I suggest a draft at first, so you can catch a missing or incorrect file before your boss sees it.</pre></div>
+<div class="c"><b>With the JibunDev constitution</b><span class="n">1,033 characters</span><pre>Yes, this can be automated, and you can probably stop copying by hand altogether. A small program could gather the figures from each department&#x27;s file into one table and draft the email, leaving you to check it and press send.
+
+Before building that, I&#x27;d like to check whether the table itself is needed, because the best fix may be to remove a step rather than speed it up. For example, if your boss only looks at the total and anything unusual, a few lines might do. If the departments could enter their figures in one shared file, there would be nothing to collect.
+
+**What does your boss use the table for each week?** If you&#x27;re not sure, tell me what they usually reply or ask about after getting it. It would also help to hear which part of the job bothers you most, such as the copying, chasing late files, or fixing mistakes.
+
+There&#x27;s no need to send me any sales files yet. Anything I read is sent to Anthropic, the company that runs me, so I&#x27;ll ask your permission first. A made-up sample with the same layout may be enough.</pre></div>
+</div>
+<p class="how">Claude Opus 5.6, 2 January 2027. We asked 3 times on each side; every answer is here, unedited. None was left out. The constitution is the only difference. Neither side could use tools or files. The question was written by an AI that had read the constitution, so it is not a neutral benchmark. Look, and judge for yourself. The constitution (in Japanese) asks the AI, among other things, to look for the purpose behind a request and to answer in a few lines. <a href="https://github.com/takamitsu-ishioka/jibundev/blob/79aa73d67c4d5b5764102ba974a9729e95808e0e/constitution/CLAUDE.md">Read it here</a>.</p><p class="q" style="margin-top:36px"><a href="https://jibundev.starship.jp/index.en.html">Try JibunDev</a></p></html>
