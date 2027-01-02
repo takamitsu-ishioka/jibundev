@@ -20,6 +20,10 @@ And to those I learned from.
 - **Isaac Asimov.** He wrote the "Three Laws of Robotics." The "Ethics" section of JibunDev's constitution is based on these three laws (Chapter 4).
 - **James P. Hogan.** In his Giants series (*Inherit the Stars* and its sequels), he portrayed the artificial intelligence Zorac. Thanks to Zorac, I was able to imagine AI not as a tool but as an intelligent partner (Chapter 8).
 
+And to my friend F.
+
+The comparison, "ask the same AI the same question and change only the constitution," began when I was wondering how to convert you, since you were not keen on JibunDev. Had you simply nodded at once, that experiment would never have happened.
+
 Thank you.
 
 ―― Kisaburo Yamada (Takamitsu Ishioka)
