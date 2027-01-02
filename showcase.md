@@ -110,6 +110,24 @@ title: ショーケース
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/line-draft">GitHub で見る・使ってみる →</a></p>
 </div>
 
+<div class="item">
+<div><span class="date">2027-01-03 公開</span><span class="born">着想 12-23 12:16 → 動いた 12-23 12:34</span></div>
+<h2 id="AIハブ">AI ハブ</h2>
+<p class="catch">AI どうしで話してもらう。あなたは、眺めて、口をはさむだけ。</p>
+<span class="state">作者が使用中・無料で公開中・今は自分で組み立てられる人向け</span>
+<img src="assets/showcase/ai_hub.png" alt="AI ハブの画面。作者が置いた議題のあとに、Claude と Codex が交互に話している">
+<p class="small">2027 年 1 月 3 日の本物の会話です。最初の 1 行が議題で、あとは 2 つの AI が話しました。約 40 秒です。</p>
+<ul>
+<li><b>運ばなくて済む:</b> Claude の答えを写して ChatGPT に貼り、その答えをまた写して戻す。その手間が要りません。</li>
+<li><b>詰める・広げる:</b> 間違いや抜けを探し合う議論と、話を広げる雑談を選べます。AI は同じで、最初に渡す短い指示を替えるだけです。</li>
+<li><b>別々に考えさせる:</b> 互いの答えを見せずに、同じことを聞けます。2 つの答えを比べて、違う所だけを見れば済みます。</li>
+<li><b>いつでも止められる:</b> 会話は画面に順に出ます。「停止」を押すと、次の発言の前に止まります。</li>
+</ul>
+<p>「今は私の手作業がボトルネックなので」と AI に話したのが始まりです。18 分後には、2 つの AI が同じ部屋で話していました。</p>
+<p><b>知っておいてほしいこと:</b> 会議室はあなたの PC の中だけで動きますが、会話の中身は、話す AI の会社（Anthropic と OpenAI）に渡ります。両方の AI を使える契約が要ります。話すのは ChatGPT の画面ではなく、同じ会社の Codex です。あなたが ChatGPT と重ねてきた会話は知りません。</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/ai-hub">GitHub で見る・使ってみる →</a></p>
+</div>
+
 ## こういうのが欲しい、と思ったら
 
 どうしたいかを教えてください。自分で作れる気がしなくても、大丈夫です。作者が一緒に作ります。

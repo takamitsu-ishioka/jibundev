@@ -110,6 +110,24 @@ Here are tools the author had AI build on request and uses personally. If one ca
 <p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/line-draft">See it on GitHub (in Japanese) →</a></p>
 </div>
 
+<div class="item">
+<div><span class="date">Released 2027-01-03</span><span class="born">Idea 12-23 12:16 → Working 12-23 12:34</span></div>
+<h2 id="ai-hub">AI Hub</h2>
+<p class="catch">Let the AIs talk to each other. You just watch, and cut in when you like.</p>
+<span class="state">In use by the author; free and public; for now, for people who can set it up themselves</span>
+<img src="assets/showcase/ai_hub.png" alt="The AI Hub screen. After the topic set by the author, Claude and Codex take turns talking, in Japanese">
+<p class="small">A real conversation from January 3, 2027, in Japanese. The first line is the topic: what happens if an old Windows 7 PC becomes the home's "sound and video control room"? The two AIs said the rest, in about 40 seconds.</p>
+<ul>
+<li><b>No more carrying:</b> No copying Claude's answer into ChatGPT, then copying that answer back again.</li>
+<li><b>Dig or widen:</b> Choose a debate that hunts for mistakes and gaps, or a chat that lets ideas spread. The AIs are the same; only the short instruction given first changes.</li>
+<li><b>Let them think apart:</b> Ask both the same thing without showing either one the other's answer. Compare the two, and look only at where they differ.</li>
+<li><b>Stop any time:</b> The conversation appears on screen as it happens. Press the stop button, and it ends before the next turn.</li>
+</ul>
+<p>It started when the author told an AI, "Right now, my manual work is the bottleneck." Eighteen minutes later, two AIs were talking in the same room.</p>
+<p><b>What you should know:</b> The meeting room runs only inside your PC, but what is said goes to the companies of the AIs that talk (Anthropic and OpenAI). You need a plan for both. The one talking is not the ChatGPT screen but Codex, from the same company. It does not know the conversations you have built up with ChatGPT.</p>
+<p><a style="display:inline-block;padding:.6em 1.4em;border-radius:999px;background:#1f5a48;color:#fff;font-weight:700;text-decoration:none" href="https://github.com/takamitsu-ishioka/ai-hub">See it on GitHub (in Japanese) →</a></p>
+</div>
+
 ## If you think, "I want something like this"
 
 Tell me what you'd like to do. It's fine even if you don't feel you could build it yourself. The author will build it with you.
