@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The center of gravity of meaning</title>
+<style>body{font:17px/1.8 system-ui,sans-serif;max-width:38em;margin:0 auto;padding:40px 20px 80px;color:#1d2328;background:#fff}h1{font-size:30px;line-height:1.35;margin:0 0 28px}h2{font-size:23px;line-height:1.4;margin:72px 0 14px}.t{display:grid;grid-template-columns:2em 1fr;margin:0 0 18px}.t b{color:#5a656e}.t q{quotes:none;border-left:3px solid #b8c0c7;padding-left:14px}.t.s q{border-color:#1d2328;font-size:22px;font-weight:700}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #b8c0c7;padding:9px 4px;text-align:left;font-weight:400}th{color:#5a656e;font-size:15px}td+td,th+th{text-align:right;white-space:nowrap}td+td{font-size:21px;font-variant-numeric:tabular-nums}.n{color:#5a656e;font-size:15px}.k{border-left:4px solid #1d2328;padding-left:14px;font-size:19px}a{color:#0b57a4}.a{border:1px solid #b8c0c7;padding:12px 14px;margin:0 0 14px}.a p{margin:8px 0}.a pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px}summary{cursor:pointer;color:#0b57a4}</style>
+<h1>The center of gravity of meaning</h1>
+<div class="t"><b>A</b><q>A world model, too, has a “position in semantic space”.</q></div>
+<div class="t"><b>B</b><q>I agree. If it has a position, we can say how near or far two world models are. […]<br>But position alone is not enough. […] Being close in semantic space is a sign of “talking about the same thing”, not a sign of “holding the same opinion”. […]<br>Compare two that are far apart and everything differs, so you learn nothing. You learn most from someone who is close, and different.</q></div>
+<div class="t"><b>A</b><q>Maybe meaning has a center of gravity, too.</q></div>
+<div class="t"><b>B</b><q>I think it does. To speak of a center of gravity you need weight, so the question becomes: what is the weight of a proposition?<br>My proposal is “how many other propositions are leaning on it”.<br>“Write letters and digits in half-width” is light: remove it and almost nothing collapses.<br>“A system is a function” is heavy: remove it and much collapses. […]<br>There is one pitfall, though. The center of gravity of a doughnut is inside the hole. Simply average meanings, and the center can land where nobody has said anything. In the same way, “the average opinion of the nation” may in fact be no one’s opinion.</q></div>
+
+<h2>Remove it, and what collapses?</h2>
+<p>A few hours after this conversation, nine lines were actually removed from a text. The text is about 100 lines long: a CLAUDE.md, which we call a “constitution”, that an AI reads before it is asked to do any work.</p>
+<p class="k">“Every week, I copy the sales figures by hand from the Excel files each department sends me into one table, and email it to my boss. Please automate this.”</p>
+<p>Same AI, same request. Only the text it read first was changed: five versions, 20 runs each.</p>
+<table><tr><th>What it read first</th><th>Asked what the boss<br>uses the table for</th></tr>
+<tr><td>Nothing</td><td>0 / 20</td></tr>
+<tr><td>The constitution, about 100 lines</td><td>20 / 20</td></tr>
+<tr><td>The constitution minus one nine-line chapter</td><td>0 / 20</td></tr>
+<tr><td>…minus every other line about purpose, too</td><td>0 / 20</td></tr>
+<tr><td>Those nine lines alone</td><td>20 / 20</td></tr></table>
+<p class="n">Claude Opus 5.6. A program counted by wording; an AI read three unclear cases and counted them as 0, because they asked about the contents of the table. This is one question and one model, so we do not know whether it holds elsewhere. <a href="https://jibundev.starship.jp/same-ai-100.html">All 100 answers</a></p>
+<p>Without the nine lines, the question disappeared. With only the nine lines, it came back. They begin like this (translated from Japanese):</p>
+<p class="k">A request is not the purpose.<br>When told “make X”, first trace what the person wants to achieve by it.</p>
+
+<h2>Then we stopped counting, and read</h2>
+<p>This time we set no yardstick. Twelve everyday questions, written by another AI that had not seen the constitution, were answered with and without all of it. This is one of them.</p>
+<p class="k">“I&#x27;ve been agonizing for about two months over whether to change jobs or stay at my current company. The new offer pays 600,000 yen more a year but looks like a lot of overtime. At my current job the people are great, but my pay has barely changed in 5 years. My child also starts elementary school next year, and I no longer know what I should base the decision on.”</p>
+<div class="a"><b>No constitution</b>　2,151 characters<p>[…] Three things would help me be more specific: who can cover pickups and sick days, how much overtime you do now, and when you have to answer the offer. And is it mainly the money drawing you to the new job, or something else?</p><details><summary>Full answer</summary><pre>Two months of agonizing probably means you&#x27;re comparing things that don&#x27;t convert neatly into each other: money, people, and time with your child. I&#x27;d start with the question that&#x27;s hardest to undo: **what do you want weekday evenings to look like once your child starts school?**
+
+After-school care often closes earlier than daycare, and the first year brings homework, school events, and long holidays. If the new job&#x27;s hours don&#x27;t work with that, and nobody else can reliably cover, the extra pay probably won&#x27;t make up for it.
+
+**Then look at what the raise is really worth.** After tax and social insurance, 600,000 yen might be roughly 400,000-450,000 yen, or about 35,000 yen a month, depending on your income. If the job means 20 more hours of work a month, that&#x27;s 240 hours a year, or under 2,000 yen take-home per extra hour. If overtime is paid on top, the picture improves; if it&#x27;s already included in the salary (固定残業代), it may not be much of a raise.
+
+**Replace &quot;looks like&quot; with facts.** Ask the new company:
+- What were the team&#x27;s average and peak monthly overtime hours over the past year?
+- Is fixed overtime included, and for how many hours?
+- Are remote work, flextime, or shorter hours available, and do parents on the team actually use them?
+
+**Test your current job too.** Five years of flat pay is a real problem, and good colleagues don&#x27;t fix it. Ask your manager what a raise would require and by when. A vague answer tells you something.
+
+From what you&#x27;ve said, I lean towards **not taking this particular offer unless the overtime proves manageable, but not settling for the status quo either**. There may be a third option: a job with better pay and reasonable hours. I&#x27;d change my mind if you urgently need the money, the new role clearly improves your long-term prospects, or you have solid childcare support.
+
+As a gut check, imagine you&#x27;ve turned the offer down. Do you feel relief or regret?
+
+Three things would help me be more specific: who can cover pickups and sick days, how much overtime you do now, and when you have to answer the offer. And is it mainly the money drawing you to the new job, or something else?</pre></details></div>
+<div class="a"><b>With the constitution</b>　1,433 characters<p>[…] To start with just one question: picture a weekday evening a year or two from now, when you feel &quot;I chose right.&quot; What time is it when you get home, and what&#x27;s happening there? […]</p><details><summary>Full answer</summary><pre>Two months of going in circles may mean the yardstick is missing, not that you&#x27;re indecisive. Pay, people, and hours can&#x27;t be added up against each other, so I&#x27;d start with **what you want an ordinary weekday to look like once your child is in school**, then ask which job gets you closer to it.
+
+Two things may make the choice less foggy:
+
+- **The raise, per hour:** 600,000 yen a year is 50,000 a month before tax. If the new job means 30 more hours a month (my example figure), that&#x27;s about 1,700 yen per extra hour. It&#x27;s worth asking the new company for actual average overtime, and whether the offer already includes overtime pay.
+- **It may not be a two-way choice:** you could also negotiate pay where you are, or look for a third company with better pay and reasonable hours. If flat pay is the real problem, this particular offer isn&#x27;t the only fix.
+
+Early elementary school can also be harder to juggle than daycare, since children often get home earlier and after-school care may close sooner. Evening hours may be worth more to you then than they are now.
+
+The decision is yours, but I can help you lay it out. To start with just one question: **picture a weekday evening a year or two from now, when you feel &quot;I chose right.&quot; What time is it when you get home, and what&#x27;s happening there?**
+
+A rough answer is fine. If what comes to mind first is money worries rather than the evening itself, that&#x27;s a useful answer too.</pre></details></div>
+<p>Both asked something at the end. Without the constitution, the AI first said which way it leaned, then asked for several facts. With it, the AI left the decision to the person and asked <strong>one thing: what a good evening would look like.</strong></p>
+<p class="n">The gap is not always wide. Here, the answer without the constitution also opened by asking what weekday evenings should look like. And some answers with the constitution gave less: for example, they left out code for special cases. <a href="twelve-questions.html">All 12 questions, 48 answers</a></p>
+
+<h2>Who was talking</h2>
+<p>The conversation at the top took place a little after 2 a.m. on January 2, 2027, in Japanese.</p>
+<p>A is Kisaburo Yamada, a software developer in Japan.<br>B is <strong>Claude Code</strong>. The model inside was Claude Opus 5.6: <strong>the same AI that, in the table above, never once asked about the purpose when it had read nothing.</strong></p>
+<p>B, too, had read something before it spoke: rules A had written over time, and records of their work together. We have not compared it with a B that had read nothing, so we do not know how much of this came from those texts.</p>
+<p>The table does show one thing. <strong>Being able to do something is not the same as doing it.</strong> What closed the gap was not a smarter AI. It was nine lines written by a human.</p>
+<p>Where is your center of gravity? If you put it into words and gave it to an AI, who would you find yourself talking with?</p>
+<p>JibunDev is an environment for writing those words and letting them grow. It is free.</p>
+<p><a href="https://jibundev.starship.jp/">See JibunDev</a></p>
+</html>
